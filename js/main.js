@@ -143,4 +143,9 @@ document.addEventListener('DOMContentLoaded', () => {
       item.classList.add('nav-item-visible');
     }, 100 * (index + 1));
   });
+
+  /* Lucide Icons Init */
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
 });
