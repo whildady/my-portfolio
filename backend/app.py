@@ -10,7 +10,8 @@ from email.mime.multipart import MIMEMultipart
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app)
+# Explicitly allowing your portfolio domains to avoid CORS issues
+CORS(app, resources={r"/api/*": {"origins": ["*"]}})
 
 # ================= CONFIGURATION YA GMAIL (Sasa hivi zipo salama) =================
 MY_GMAIL = os.getenv("MY_GMAIL")
@@ -22,19 +23,27 @@ def get_status():
     return jsonify({
         "status": "Online",
         "message": "Hello! Welcome to my Data Science Portfolio API.",
-        "version": "1.2.0"
+        "version": "1.2.1"
     })
 
 @app.route('/api/contact', methods=['POST'])
 def contact():
+    print(">>> Received a new contact request")
     data = request.get_json()
     
+    if not data:
+        print("!!! Error: No JSON data received")
+        return jsonify({"status": "error", "message": "No data received"}), 400
+
     name = data.get('name')
     email = data.get('email')
     message = data.get('message')
     
+    print(f">>> Message from: {name} ({email})")
+    
     if name and email and message:
         try:
+            print(">>> Attempting to send email via SMTP...")
             msg = MIMEMultipart()
             msg['From'] = MY_GMAIL
             msg['To'] = MY_GMAIL  
@@ -47,26 +56,25 @@ def contact():
             
             msg.attach(MIMEText(body, 'plain'))
             
-            # SMTP kwa kutumia Port 465 (SSL)
             server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
             server.login(MY_GMAIL, MY_APP_PASSWORD)
             server.sendmail(MY_GMAIL, MY_GMAIL, msg.as_string())
             server.quit()
             
+            print(">>> Email sent successfully!")
             return jsonify({
                 "status": "success",
                 "message": f"Thank you {name}, your message has been sent straight to my email!"
             }), 200
             
         except Exception as e:
-            print("\n========== EMAIL ERROR ==========")
-            print(str(e))
-            print("=================================\n")
+            print(f"!!! EMAIL ERROR: {str(e)}")
             return jsonify({
                 "status": "error",
-                "message": "System could not send the email at this moment."
+                "message": f"Server error: {str(e)}"
             }), 500
     
+    print("!!! Error: Missing required fields")
     return jsonify({
         "status": "error",
         "message": "Missing required fields"

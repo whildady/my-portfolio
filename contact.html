@@ -169,16 +169,16 @@
 
         if (response.ok) {
           responseStatus.style.color = '#4CAF50';
-          responseStatus.innerText = data.message;
+          responseStatus.innerText = '✅ ' + (data.message || 'Message sent successfully!');
           document.getElementById('portfolioContactForm').reset();
         } else {
           responseStatus.style.color = '#f44336';
-          responseStatus.innerText = 'Error: ' + data.message;
+          responseStatus.innerText = '❌ Error: ' + (data.message || 'Server rejected the message.');
         }
       } catch (error) {
-        console.error('Error sending message:', error);
+        console.error('Fetch error:', error);
         responseStatus.style.color = '#f44336';
-        responseStatus.innerText = 'Could not send message. Please try again later!';
+        responseStatus.innerText = '⚠️ Network Error: Could not reach the server. Please check your internet connection or try again later.';
       }
     });
   </script>
