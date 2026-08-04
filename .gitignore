@@ -1,0 +1,18 @@
+# Environments
+.conda/
+env/
+venv/
+ENV/
+.env
+
+# Backend Secrets
+backend/.env
+
+# IDE and System Files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Artifacts
+.artifacts/
