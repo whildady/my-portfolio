@@ -146,44 +146,51 @@
   <button class="back-to-top" aria-label="Back to top">↑</button>
 
   <script src="js/main.js"></script>
-  <script>
+
   <!-- EmailJS SDK -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <script>
-    (function() {
-      // Initialize EmailJS with your Public Key
-      emailjs.init("sy1y8GUSruyXvRZsE");
-    })();
+    window.onload = function() {
+      // Initialize EmailJS
+      if (typeof emailjs !== 'undefined') {
+        emailjs.init("sy1y8GUSruyXvRZsE");
+        console.log("EmailJS Initialized");
+      }
 
-    document.getElementById('portfolioContactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
+      const contactForm = document.getElementById('portfolioContactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
 
-      const responseStatus = document.getElementById('formResponse');
-      const submitBtn = e.target.querySelector('button');
+          const responseStatus = document.getElementById('formResponse');
+          const submitBtn = e.target.querySelector('button');
 
-      responseStatus.style.display = 'block';
-      responseStatus.style.color = '#06b6d4';
-      responseStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending message...';
-      submitBtn.disabled = true;
+          if (!responseStatus || !submitBtn) return;
 
-      // Send form using EmailJS
-      // Service ID: service_vugpxih
-      // Template ID: template_141z5ix
-      emailjs.sendForm('service_vugpxih', 'template_141z5ix', this)
-        .then(function() {
-          responseStatus.style.color = '#4CAF50';
-          responseStatus.innerText = '✅ Message sent successfully! I will get back to you soon.';
-          document.getElementById('portfolioContactForm').reset();
-        }, function(error) {
-          console.error('EmailJS Error:', error);
-          responseStatus.style.color = '#f44336';
-          responseStatus.innerText = '❌ Failed to send message. Please try again or contact me directly via email.';
-        })
-        .finally(() => {
-          submitBtn.disabled = false;
+          // Onyesha spinner
+          responseStatus.style.display = 'block';
+          responseStatus.style.color = '#06b6d4';
+          responseStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending message...';
+          submitBtn.disabled = true;
+
+          // Send using EmailJS
+          emailjs.sendForm('service_vugpxih', 'template_141z5ix', e.target)
+            .then(function() {
+              responseStatus.style.color = '#4CAF50';
+              responseStatus.innerText = '✅ Message sent successfully! I will get back to you soon.';
+              contactForm.reset();
+            }, function(error) {
+              console.error('EmailJS Error:', error);
+              responseStatus.style.color = '#f44336';
+              responseStatus.innerText = '❌ Failed to send: ' + JSON.stringify(error);
+            })
+            .finally(() => {
+              submitBtn.disabled = false;
+            });
         });
-    });
+      }
+    };
   </script>
 
 </body>
