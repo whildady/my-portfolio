@@ -158,14 +158,8 @@
 
       responseStatus.style.display = 'block';
       responseStatus.style.color = '#06b6d4';
-      responseStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Initializing secure connection...';
+      responseStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending message... Please wait (Server might be waking up).';
       submitBtn.disabled = true;
-
-      // Timeout helper
-      const wakeUpTimer = setTimeout(() => {
-        responseStatus.style.color = '#ff9800';
-        responseStatus.innerHTML = '<i class="fas fa-clock"></i> Server is waking up (Free Tier)... Please wait up to 60 seconds.';
-      }, 4000);
 
       try {
         const response = await fetch('https://jimson-portfolio-api.onrender.com/api/contact', {
@@ -174,7 +168,6 @@
           body: JSON.stringify({ name, email, message })
         });
 
-        clearTimeout(wakeUpTimer);
         const data = await response.json();
 
         if (response.ok) {
@@ -186,10 +179,9 @@
           responseStatus.innerText = '❌ Error: ' + (data.message || 'Server rejected the message.');
         }
       } catch (error) {
-        clearTimeout(wakeUpTimer);
         console.error('Fetch error:', error);
         responseStatus.style.color = '#f44336';
-        responseStatus.innerText = '⚠️ Connection failed. Please try one more time - the server might have just finished waking up!';
+        responseStatus.innerText = '⚠️ Connection failed. The server might be offline or still waking up. Please try again in a few seconds.';
       } finally {
         submitBtn.disabled = false;
       }

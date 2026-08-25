@@ -43,7 +43,7 @@ def contact():
     
     if name and email and message:
         try:
-            print(">>> Attempting to send email via SMTP...")
+            print(">>> Attempting to send email via SMTP (Port 587)...")
             msg = MIMEMultipart()
             msg['From'] = MY_GMAIL
             msg['To'] = MY_GMAIL  
@@ -56,7 +56,9 @@ def contact():
             
             msg.attach(MIMEText(body, 'plain'))
             
-            server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
+            # Kutumia Port 587 ambayo ni bora kwa Cloud Platforms kama Render
+            server = smtplib.SMTP('smtp.gmail.com', 587)
+            server.starttls() 
             server.login(MY_GMAIL, MY_APP_PASSWORD)
             server.sendmail(MY_GMAIL, MY_GMAIL, msg.as_string())
             server.quit()
