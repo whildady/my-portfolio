@@ -2638,7 +2638,7 @@ textarea:focus-visible {
   opacity: 0.55;
 }
 
-/* Navbar Utilities (Command Palette + Theme Toggle) */
+/* Navbar Utilities (Command Palette) */
 .nav-right {
   display: flex;
   align-items: center;
@@ -2667,6 +2667,13 @@ textarea:focus-visible {
   transition: all var(--transition);
 }
 
+.nav-cmd-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--accent-light);
+}
+
 .nav-cmd-btn:hover {
   border-color: var(--accent);
   background: rgba(16, 185, 129, 0.12);
@@ -2680,26 +2687,6 @@ textarea:focus-visible {
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.1);
   color: #94a3b8;
-}
-
-.nav-theme-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f8fafc;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-
-.nav-theme-btn:hover {
-  border-color: var(--accent);
-  background: rgba(16, 185, 129, 0.15);
-  transform: rotate(15deg);
 }
 
 /* Floating Hero Skill Badges */
@@ -3126,6 +3113,29 @@ textarea:focus-visible {
   outline: none;
 }
 
+.cmd-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.cmd-close-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fff;
+}
+
 .cmd-list {
   max-height: 320px;
   overflow-y: auto;
@@ -3329,114 +3339,62 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
-/* Light Theme Overrides */
-[data-theme="light"] body,
-[data-theme="light"] .dark-bg {
-  background: #f1f5f9;
-  color: #0f172a;
+.ai-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.55rem 0.8rem;
 }
 
-[data-theme="light"] .dark-bg::before,
-[data-theme="light"] .dark-bg::after {
-  opacity: 0.35;
+.ai-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  animation: ai-bounce 1.2s infinite ease-in-out;
 }
 
-[data-theme="light"] .main-nav {
-  background: rgba(255, 255, 255, 0.88);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+.ai-typing span:nth-child(2) {
+  animation-delay: 0.2s;
 }
 
-[data-theme="light"] .nav-brand,
-[data-theme="light"] .big-name,
-[data-theme="light"] .dark-section .section-title,
-[data-theme="light"] .service-card h3,
-[data-theme="light"] .spotlight-body h3,
-[data-theme="light"] .bento-card h3,
-[data-theme="light"] .bento-clock {
-  color: #0f172a;
+.ai-typing span:nth-child(3) {
+  animation-delay: 0.4s;
 }
 
-[data-theme="light"] .dark-section .section-title {
-  background: none;
-  -webkit-text-fill-color: #0f172a;
+@keyframes ai-bounce {
+  0%, 80%, 100% { transform: scale(0.75); opacity: 0.45; }
+  40% { transform: scale(1.1); opacity: 1; }
 }
 
-[data-theme="light"] .nav-links a {
-  color: #334155;
+.ai-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
 }
 
-[data-theme="light"] .nav-links a:hover,
-[data-theme="light"] .nav-links a.active {
-  color: #0f172a;
+.ai-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 50px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
+  font-size: 0.73rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition);
 }
 
-[data-theme="light"] .nav-toggle span {
-  background: #0f172a;
-}
-
-[data-theme="light"] .nav-cmd-btn,
-[data-theme="light"] .nav-theme-btn {
-  background: rgba(15, 23, 42, 0.06);
-  border-color: rgba(15, 23, 42, 0.14);
-  color: #0f172a;
-}
-
-[data-theme="light"] .hero-tagline,
-[data-theme="light"] .dark-section .section-subtitle,
-[data-theme="light"] .service-card p,
-[data-theme="light"] .spotlight-body p,
-[data-theme="light"] .bento-card p,
-[data-theme="light"] .stat-label {
-  color: #475569;
-}
-
-[data-theme="light"] .hero-role {
-  color: #059669;
-}
-
-[data-theme="light"] .btn-outline,
-[data-theme="light"] .btn-download,
-[data-theme="light"] .social-link,
-[data-theme="light"] .back-btn {
-  color: #0f172a;
-  border-color: rgba(15, 23, 42, 0.22);
-  background: rgba(255, 255, 255, 0.7);
-}
-
-[data-theme="light"] .stat-card,
-[data-theme="light"] .service-card,
-[data-theme="light"] .spotlight-card,
-[data-theme="light"] .bento-card {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-}
-
-[data-theme="light"] .bento-status-row {
-  background: #f8fafc;
-  border-color: rgba(15, 23, 42, 0.08);
-  color: #0f172a;
-}
-
-[data-theme="light"] .bento-mini-btn {
-  background: #f8fafc;
-  border-color: rgba(15, 23, 42, 0.15);
-  color: #0f172a;
-}
-
-[data-theme="light"] .spotlight-tags span {
-  background: #f1f5f9;
-  color: #334155;
-  border-color: rgba(15, 23, 42, 0.08);
-}
-
-[data-theme="light"] .tech-marquee {
-  background: rgba(255, 255, 255, 0.75);
-  border-color: rgba(15, 23, 42, 0.08);
-}
-
-[data-theme="light"] .extra-dark {
-  background: #e2e8f0;
+.ai-action-link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 @media (max-width: 900px) {
@@ -3455,13 +3413,15 @@ textarea:focus-visible {
 }
 
 @media (max-width: 768px) {
-  [data-theme="light"] .nav-links {
-    background: rgba(255, 255, 255, 0.97);
-    border-color: rgba(15, 23, 42, 0.12);
-  }
-
-  [data-theme="light"] .nav-links a {
-    color: #1e293b;
+  .nav-cmd-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
   }
 
   .nav-cmd-label,
@@ -3487,6 +3447,25 @@ textarea:focus-visible {
   .ai-drawer {
     right: 1rem;
     bottom: 4.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .cmd-backdrop {
+    padding: 6vh 0.75rem 1rem;
+  }
+
+  .cmd-input-wrap {
+    padding: 0.75rem 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-drawer {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    max-width: none;
   }
 }
 

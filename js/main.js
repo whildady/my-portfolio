@@ -160,26 +160,11 @@ function fallbackCopy(text, cb) {
   if (cb) cb();
 }
 
-function applyTheme(theme) {
-  const next = theme === 'light' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  try {
-    localStorage.setItem('portfolio-theme', next);
-  } catch {}
-  document.querySelectorAll('.nav-theme-btn').forEach(btn => {
-    btn.setAttribute('aria-label', next === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-    btn.title = next === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
-    btn.textContent = next === 'light' ? '☾' : '☀';
-  });
-}
-
-// Apply saved theme early to avoid flash
+// Always keep the single signature dark theme
 try {
-  const savedTheme = localStorage.getItem('portfolio-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  }
+  localStorage.removeItem('portfolio-theme');
 } catch {}
+document.documentElement.removeAttribute('data-theme');
 
 function initNeuralCanvas() {
   const canvas = document.getElementById('neuralCanvas');
@@ -224,9 +209,8 @@ function initNeuralCanvas() {
 
   function frame() {
     ctx.clearRect(0, 0, width, height);
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const nodeColor = isLight ? 'rgba(5, 150, 105, 0.45)' : 'rgba(52, 211, 153, 0.55)';
-    const lineRgb = isLight ? '15, 118, 110' : '16, 185, 129';
+    const nodeColor = 'rgba(52, 211, 153, 0.55)';
+    const lineRgb = '16, 185, 129';
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
@@ -267,21 +251,206 @@ function initNeuralCanvas() {
   requestAnimationFrame(frame);
 }
 
-function getAssistantReply(query) {
-  const q = query.toLowerCase();
-  if (q.includes('project') || q.includes('work') || q.includes('egm') || q.includes('landlord') || q.includes('churn') || q.includes('fraud')) {
-    return 'Jimson has built 7+ projects: EGM MUSIC ACADEMY (live Firestore EdTech app), Smart Landlord AI (live Gemini API PropTech platform), Tanzania Telecom Customer Churn ML (Python/Scikit-learn/MySQL), Fraud Detection System, Customer Segmentation (K-Means/SQL), Cloud Web App (Flask/AWS/Render), and Hackathon Prototypes. Check Competencies -> Projects to open full case studies!';
+function getAssistantResponse(query) {
+  const raw = query.trim();
+  const q = raw.toLowerCase();
+  const hasWord = words => words.some(w => new RegExp('\\b' + w + '\\b', 'i').test(q));
+  const hasAny = words => words.some(w => q.includes(w));
+  const isSwahili = hasAny([
+    'mambo', 'habari', 'niaje', 'ujambo', 'hujambo', 'za saa', 'vipi', 'salama', 'shikamoo',
+    'asante', 'shukrani', 'kwaheri', 'poa', 'sawa', 'safi', 'nani', 'wapi', 'miradi',
+    'kazi', 'ujuzi', 'elimu', 'chuo', 'vyeti', 'uzoefu', 'lugha', 'ajira', 'bei',
+    'mawasiliano', 'namba', 'simu', 'unaweza', 'naomba', 'tengeneza', 'msaada'
+  ]);
+
+  // 1. Greetings & Small Talk
+  if (
+    hasWord(['hi+', 'hey+', 'hello', 'hola', 'yo', 'mambo', 'habari', 'salam', 'niaje', 'ujambo', 'hujambo', 'vipi', 'salama', 'shikamoo']) ||
+    hasAny(['good morning', 'good afternoon', 'good evening', 'how are you', 'how r u', "what's up", 'whats up', 'za saa'])
+  ) {
+    if (isSwahili) {
+      return {
+        text: 'Mambo! Karibu sana kwenye portfolio ya Jimson John. Mimi ni msaidizi wake wa AI — unaweza kuniuliza kuhusu miradi yake (kama Smart Landlord AI au Telecom Churn ML), ujuzi wa 2026 (Python, GenAI, AWS, Flask), uzoefu (CRDB & Kinondoni), CV, au mawasiliano ya moja kwa moja.',
+        actions: [
+          { label: 'Miradi (7)', href: 'about.html#projects' },
+          { label: 'Pakua CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
+          { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true }
+        ]
+      };
+    }
+    return {
+      text: "Hey there! Welcome to Jimson John's portfolio. I'm Jimson's AI assistant — ask me about his live projects, 2026 AI & Cloud stack, CRDB/Kinondoni experience, downloadable CV, or how to reach him directly!",
+      actions: [
+        { label: 'Explore Projects', href: 'about.html#projects' },
+        { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
+        { label: 'Contact', href: 'contact.html' }
+      ]
+    };
   }
-  if (q.includes('skill') || q.includes('stack') || q.includes('tech') || q.includes('python') || q.includes('ai') || q.includes('cloud') || q.includes('aws')) {
-    return 'Core 2026 stack: Python (Pandas, NumPy, Scikit-learn), Generative AI & LLMs (Gemini API, LangChain, RAG), Cloud & MLOps (AWS SageMaker/Lambda/S3, Docker, GitHub Actions, Render, Vercel), and Web/DB (Flask, FastAPI, MySQL, PostgreSQL, Firestore, Redis, JS, PHP, Stata, R).';
+
+  // 2. Thanks / Positive / Goodbye
+  if (hasWord(['thanks', 'thank', 'asante', 'shukrani', 'bye', 'goodbye', 'kwaheri', 'poa', 'sawa', 'ok', 'okay', 'nice', 'awesome', 'great', 'cool', 'safi'])) {
+    if (isSwahili) {
+      return {
+        text: 'Karibu sana! Ukipenda kuwasiliana na Jimson moja kwa moja kwa mradi au ushirikiano, unaweza kutumia WhatsApp au ukurasa wa Contact.',
+        actions: [
+          { label: 'WhatsApp (+255 738 050 514)', href: 'https://wa.me/255738050514', external: true },
+          { label: 'Tuma Ujumbe', href: 'contact.html' }
+        ]
+      };
+    }
+    return {
+      text: "You're very welcome! If you'd like to collaborate with Jimson or discuss a role, feel free to grab his CV or message him directly.",
+      actions: [
+        { label: 'WhatsApp Chat', href: 'https://wa.me/255738050514', external: true },
+        { label: 'Contact Page', href: 'contact.html' }
+      ]
+    };
   }
-  if (q.includes('cv') || q.includes('resume') || q.includes('education') || q.includes('experience') || q.includes('crdb') || q.includes('kinondoni') || q.includes('language')) {
-    return 'Jimson John Kitinusa is pursuing a BSc in Data Science at Eastern Africa Statistical Training Centre (EASTC), completed field training at Kinondoni Municipal Council and professional training at CRDB Bank, and is fluent in English, Kiswahili, and French. You can download his CV directly via the Download CV button!';
+
+  // 3. Individual Project Deep-Dives
+  if (hasAny(['egm', 'music'])) {
+    return {
+      text: 'EGM MUSIC ACADEMY is a live EdTech web platform automating student enrollment, scheduling, and course tracking with real-time Google Firestore synchronization.',
+      actions: [
+        { label: 'Visit Live Site', href: 'https://egm-music.wuaze.com/', external: true },
+        { label: 'Full Case Study', href: 'about.html?case=egm-music#projects' }
+      ]
+    };
   }
-  if (q.includes('contact') || q.includes('email') || q.includes('whatsapp') || q.includes('hire') || q.includes('available') || q.includes('reach')) {
-    return 'You can reach Jimson via Email (jimsonjohn014@gmail.com), WhatsApp (+255 738 050 514), GitHub (github.com/whildady), or the Contact page form. He is based in Dar es Salaam, Tanzania and open to global remote or local roles.';
+  if (hasAny(['landlord', 'property', 'smart landlord'])) {
+    return {
+      text: 'Smart Landlord AI is a live PropTech platform powered by Google Gemini API and Firebase for automated document data extraction and property portfolio analytics.',
+      actions: [
+        { label: 'Visit Live Site', href: 'http://smartlandlord.great-site.net', external: true },
+        { label: 'Full Case Study', href: 'about.html?case=smart-landlord#projects' }
+      ]
+    };
   }
-  return 'Hi! Ask me about Jimson’s projects (like Smart Landlord AI or Telecom Churn ML), technical skills (Python, GenAI, AWS, Flask), education & CRDB/Kinondoni experience, languages, CV download, or contact info!';
+  if (hasAny(['churn', 'telecom', 'telco'])) {
+    return {
+      text: 'Tanzania Telecom Customer Churn Prediction is an end-to-end ML pipeline (Python, Scikit-learn, Pandas, MySQL) built to identify high-risk subscribers early for proactive retention.',
+      actions: [
+        { label: 'Open Case Study', href: 'about.html?case=telecom-churn#projects' }
+      ]
+    };
+  }
+  if (hasAny(['fraud'])) {
+    return {
+      text: 'The Fraud Detection System uses supervised ML, class-imbalance handling, and domain feature engineering in Python to flag anomalous financial transactions with minimal false positives.',
+      actions: [
+        { label: 'Open Case Study', href: 'about.html?case=fraud-detection#projects' }
+      ]
+    };
+  }
+  if (hasAny(['segment', 'cluster', 'kmeans', 'k-means'])) {
+    return {
+      text: 'The Customer Segmentation Engine combines SQL behavioral aggregation with K-Means clustering to group customers into high-value, loyal, at-risk, and dormant personas.',
+      actions: [
+        { label: 'Open Case Study', href: 'about.html?case=customer-segmentation#projects' }
+      ]
+    };
+  }
+
+  // 4. General Projects
+  if (hasAny(['project', 'portfolio', 'miradi', 'hackathon']) || hasWord(['work', 'kazi'])) {
+    return {
+      text: isSwahili
+        ? 'Jimson amejenga miradi 7+ ikijumuisha: EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Tanzania Telecom Churn ML, Fraud Detection System, Customer Segmentation, Cloud Web App (Flask/AWS/Render), na Hackathon Prototypes.'
+        : 'Jimson has built 7+ projects across Data Science, Cloud, and Web Engineering: EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Tanzania Telecom Churn ML, Fraud Detection, Customer Segmentation, Cloud Web App (Flask/AWS/Render), and Hackathon Prototypes.',
+      actions: [
+        { label: isSwahili ? 'Angalia Miradi Yote' : 'View All 7 Projects', href: 'about.html#projects' }
+      ]
+    };
+  }
+
+  // 5. Who is Jimson / Location
+  if (hasAny(['who is', 'about jimson', 'location', 'where is', 'dar es salaam', 'tanzania', 'background', 'bio']) || hasWord(['who', 'nani', 'wapi', 'jimson'])) {
+    return {
+      text: isSwahili
+        ? 'Jimson John Kitinusa ni Data Scientist, GenAI & ML Engineer, na Cloud Architect anayepatikana Dar es Salaam, Tanzania (EAT / UTC+3). Anafanya kazi na timu za ndani na za kimataifa (remote) kwa Kiingereza, Kiswahili, na Kifaransa.'
+        : 'Jimson John Kitinusa is a Data Scientist, GenAI & ML Engineer, and Cloud Architect based in Dar es Salaam, Tanzania (UTC+3). He collaborates locally and globally across English, Kiswahili, and French teams.',
+      actions: [
+        { label: 'Competencies', href: 'about.html' },
+        { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
+      ]
+    };
+  }
+
+  // 6. Languages
+  if (hasAny(['language', 'english', 'swahili', 'kiswahili', 'french', 'kifaransa', 'lugha'])) {
+    return {
+      text: isSwahili
+        ? 'Jimson anazungumza na kuandika kwa ufasaha lugha tatu: Kiingereza (Fluent), Kiswahili (Fluent), na Kifaransa (Fluent) — tayari kwa timu za kimataifa.'
+        : 'Jimson is fluent in three languages (speaking, reading, and writing): English, Kiswahili, and French — ideal for international and cross-regional teams.',
+      actions: [
+        { label: 'View Competencies', href: 'about.html' }
+      ]
+    };
+  }
+
+  // 7. Skills & 2026 Tech Stack
+  if (hasAny(['skill', 'stack', 'tech', 'python', 'machine learning', 'genai', 'llm', 'gemini', 'langchain', 'rag', 'cloud', 'aws', 'docker', 'mlops', 'flask', 'fastapi', 'sql', 'mysql', 'postgres', 'firestore', 'stata', 'php', 'ujuzi']) || hasWord(['ai', 'ml'])) {
+    return {
+      text: isSwahili
+        ? 'Ujuzi mkuu wa 2026: Python (Pandas, NumPy, Scikit-learn), GenAI & LLMs (Gemini, LangChain, RAG), Cloud & MLOps (AWS SageMaker/Lambda/S3, Docker, GitHub Actions, Render, Vercel), na Web/Database (Flask, FastAPI, MySQL, PostgreSQL, Firestore, Redis, R, Stata, PHP, C++).'
+        : '2026 Tech Stack: Python (Pandas, NumPy, Scikit-learn), GenAI & LLMs (Gemini, LangChain, RAG), Cloud & MLOps (AWS SageMaker/Lambda/S3, Docker, GitHub Actions, Render, Vercel), and Web/Database (Flask, FastAPI, MySQL, PostgreSQL, Firestore, Redis, R, Stata, PHP, C++).',
+      actions: [
+        { label: 'Full Skill Matrix', href: 'about.html' }
+      ]
+    };
+  }
+
+  // 8. Education, Experience, CRDB, Kinondoni
+  if (hasAny(['education', 'degree', 'eastc', 'school', 'university', 'chuo', 'elimu', 'experience', 'crdb', 'kinondoni', 'training', 'intern', 'cert', 'vyeti', 'uzoefu'])) {
+    return {
+      text: isSwahili
+        ? 'Jimson anasoma Shahada ya Data Science (BSc) katika Eastern Africa Statistical Training Centre (EASTC). Amefanya mafunzo kwa vitendo Kinondoni Municipal Council (Statistics Dept) na mafunzo ya kitaaluma CRDB Bank, pamoja na AWS Cloud Practitioner & Web Dev Bootcamps.'
+        : 'Jimson is pursuing a BSc in Data Science at Eastern Africa Statistical Training Centre (EASTC), completed Statistics Practical Training at Kinondoni Municipal Council and Professional Training at CRDB Bank, plus AWS Cloud Practitioner and Web Dev Bootcamps.',
+      actions: [
+        { label: 'Download CV (DOCX)', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
+        { label: 'Timeline & Certs', href: 'about.html' }
+      ]
+    };
+  }
+
+  // 9. CV / Resume
+  if (hasWord(['cv', 'resume']) || hasAny(['download'])) {
+    return {
+      text: isSwahili
+        ? 'Unaweza kupakua CV kamili ya Jimson John Kitinusa moja kwa moja kwa kubofya kitufe hapa chini!'
+        : "You can download Jimson John Kitinusa's full Curriculum Vitae directly below!",
+      actions: [
+        { label: 'Download Jimson CV (DOCX)', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
+      ]
+    };
+  }
+
+  // 10. Contact / Hire / WhatsApp / Email / GitHub
+  if (hasAny(['contact', 'email', 'mail', 'whatsapp', 'phone', 'call', 'namba', 'simu', 'github', 'hire', 'ajira', 'freelance', 'price', 'cost', 'bei', 'available', 'remote', 'mawasiliano', 'reach'])) {
+    return {
+      text: isSwahili
+        ? 'Wasiliana na Jimson moja kwa moja: Email ni jimsonjohn014@gmail.com, WhatsApp ni +255 738 050 514, na GitHub ni github.com/whildady. Anapatikana kwa miradi ya freelance na ajira (Dar es Salaam & Global Remote).'
+        : 'Reach Jimson directly: Email jimsonjohn014@gmail.com, WhatsApp +255 738 050 514, or GitHub github.com/whildady. Available for full-time roles, consulting, and remote collaborations!',
+      actions: [
+        { label: 'Copy Email', copy: 'jimsonjohn014@gmail.com' },
+        { label: 'WhatsApp Chat', href: 'https://wa.me/255738050514', external: true },
+        { label: 'Contact Form', href: 'contact.html' }
+      ]
+    };
+  }
+
+  // 11. Smart Friendly Fallback
+  return {
+    text: isSwahili
+      ? `Nimekusikia ("${raw}")! Bado ninajifunza maswali mapya — jaribu kuniuliza kuhusu Miradi, Ujuzi (Python/AI/Cloud), Uzoefu (CRDB/Kinondoni), CV, au Mawasiliano.`
+      : `Thanks for asking ("${raw}")! Try asking me about Jimson's projects (e.g. Smart Landlord AI or Telecom Churn), 2026 tech stack, CRDB/Kinondoni experience, CV, or contact details.`,
+    actions: [
+      { label: 'Projects', href: 'about.html#projects' },
+      { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
+      { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true }
+    ]
+  };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -289,18 +458,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.nav-toggle');
   const progressBar = document.querySelector('.scroll-progress');
   const backToTop = document.querySelector('.back-to-top');
-
-  /* Sync theme toggle icon on load */
-  applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-
-  document.querySelectorAll('.nav-theme-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      const next = current === 'light' ? 'dark' : 'light';
-      applyTheme(next);
-      showToast(next === 'light' ? 'Light theme enabled' : 'Dark theme enabled');
-    });
-  });
 
   /* Neural particle background */
   initNeuralCanvas();
@@ -747,16 +904,17 @@ document.addEventListener('DOMContentLoaded', () => {
       <button type="button" class="case-modal-close" style="width:28px;height:28px;font-size:1rem;" aria-label="Close assistant">&times;</button>
     </div>
     <div class="ai-messages" id="aiMessages">
-      <div class="ai-msg bot">Hello! Ask me about Jimson’s Data Science projects, 2026 AI/Cloud stack, CRDB/Kinondoni experience, or CV.</div>
+      <div class="ai-msg bot">Hello / Mambo! Ask me anything about Jimson’s projects, 2026 AI &amp; Cloud skills, CRDB/Kinondoni experience, CV, or contact info.</div>
     </div>
     <div class="ai-chips">
-      <button type="button" class="ai-chip" data-ask="Top projects?">Top projects?</button>
-      <button type="button" class="ai-chip" data-ask="2026 tech stack?">2026 stack?</button>
+      <button type="button" class="ai-chip" data-ask="Hi!">Say Hi</button>
+      <button type="button" class="ai-chip" data-ask="Top projects?">Top Projects</button>
+      <button type="button" class="ai-chip" data-ask="2026 tech stack?">2026 Skills</button>
       <button type="button" class="ai-chip" data-ask="Experience &amp; CV?">Experience &amp; CV</button>
-      <button type="button" class="ai-chip" data-ask="How to contact?">Contact</button>
+      <button type="button" class="ai-chip" data-ask="How to contact?">Contact / WhatsApp</button>
     </div>
     <form class="ai-input-row" id="aiForm">
-      <input type="text" id="aiInput" placeholder="Ask about skills, projects, CV..." autocomplete="off">
+      <input type="text" id="aiInput" placeholder="Say hi or ask about skills, projects, CV..." autocomplete="off">
       <button type="submit">Send</button>
     </form>
   `;
@@ -768,6 +926,45 @@ document.addEventListener('DOMContentLoaded', () => {
   const aiInput = aiDrawer.querySelector('#aiInput');
   const aiClose = aiDrawer.querySelector('.case-modal-close');
 
+  function renderBotReply(res) {
+    const bMsg = document.createElement('div');
+    bMsg.className = 'ai-msg bot';
+
+    const txt = document.createElement('div');
+    txt.textContent = res.text;
+    bMsg.appendChild(txt);
+
+    if (Array.isArray(res.actions) && res.actions.length) {
+      const row = document.createElement('div');
+      row.className = 'ai-action-row';
+      res.actions.forEach(act => {
+        if (act.copy) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ai-action-link';
+          btn.textContent = act.label;
+          btn.addEventListener('click', () => copyTextWithToast(act.copy, 'Email copied'));
+          row.appendChild(btn);
+        } else if (act.href) {
+          const link = document.createElement('a');
+          link.className = 'ai-action-link';
+          link.href = act.href;
+          link.textContent = act.label;
+          if (act.download) link.setAttribute('download', act.download);
+          if (act.external) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+          }
+          row.appendChild(link);
+        }
+      });
+      bMsg.appendChild(row);
+    }
+
+    aiMessages.appendChild(bMsg);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+  }
+
   function sendAiQuery(text) {
     const clean = text.trim();
     if (!clean) return;
@@ -776,11 +973,16 @@ document.addEventListener('DOMContentLoaded', () => {
     uMsg.textContent = clean;
     aiMessages.appendChild(uMsg);
 
-    const bMsg = document.createElement('div');
-    bMsg.className = 'ai-msg bot';
-    bMsg.textContent = getAssistantReply(clean);
-    aiMessages.appendChild(bMsg);
+    const typing = document.createElement('div');
+    typing.className = 'ai-msg bot ai-typing';
+    typing.innerHTML = '<span></span><span></span><span></span>';
+    aiMessages.appendChild(typing);
     aiMessages.scrollTop = aiMessages.scrollHeight;
+
+    setTimeout(() => {
+      typing.remove();
+      renderBotReply(getAssistantResponse(clean));
+    }, 300);
   }
 
   aiLauncher.addEventListener('click', () => {
@@ -806,7 +1008,6 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Copy Email (jimsonjohn014@gmail.com)', tag: 'Action', action: () => copyTextWithToast('jimsonjohn014@gmail.com', 'Email copied') },
     { label: 'Chat on WhatsApp (+255 738 050 514)', tag: 'External', action: () => window.open('https://wa.me/255738050514', '_blank', 'noopener,noreferrer') },
     { label: 'Open GitHub (github.com/whildady)', tag: 'External', action: () => window.open('https://github.com/whildady', '_blank', 'noopener,noreferrer') },
-    { label: 'Toggle Dark / Light Theme', tag: 'Theme', action: () => { const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; applyTheme(cur === 'light' ? 'dark' : 'light'); } },
     { label: 'Open Ask Jimson AI Assistant', tag: 'AI', action: () => { aiDrawer.classList.add('open'); if (aiInput) aiInput.focus(); } },
     { label: 'Case Study: EGM MUSIC ACADEMY', tag: 'Project', action: () => openCaseOrGo('egm-music') },
     { label: 'Case Study: Smart Landlord AI', tag: 'Project', action: () => openCaseOrGo('smart-landlord') },
@@ -831,8 +1032,9 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="cmd-modal">
       <div class="cmd-input-wrap">
         <span style="color:#34d399;font-family:'Roboto Mono',monospace;">&gt;_</span>
-        <input type="text" class="cmd-input" id="cmdInput" placeholder="Type a command or search projects, CV, theme...">
+        <input type="text" class="cmd-input" id="cmdInput" placeholder="Search pages, projects, CV, contact...">
         <span class="kbd-hint">ESC</span>
+        <button type="button" class="cmd-close-btn" aria-label="Close search">&times;</button>
       </div>
       <div class="cmd-list" id="cmdList"></div>
       <div class="cmd-footer">
@@ -845,6 +1047,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cmdInput = cmdBackdrop.querySelector('#cmdInput');
   const cmdList = cmdBackdrop.querySelector('#cmdList');
+  const cmdCloseBtn = cmdBackdrop.querySelector('.cmd-close-btn');
   let filteredCmds = COMMANDS.slice();
   let selectedIdx = 0;
 
@@ -892,6 +1095,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeCmd() {
     cmdBackdrop.classList.remove('open');
   }
+
+  if (cmdCloseBtn) cmdCloseBtn.addEventListener('click', closeCmd);
 
   document.querySelectorAll('.nav-cmd-btn').forEach(btn => {
     btn.addEventListener('click', openCmd);
