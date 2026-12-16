@@ -259,40 +259,105 @@ function getAssistantResponse(query) {
   const isSwahili = hasAny([
     'mambo', 'habari', 'niaje', 'ujambo', 'hujambo', 'za saa', 'vipi', 'salama', 'shikamoo',
     'asante', 'shukrani', 'kwaheri', 'poa', 'sawa', 'safi', 'nani', 'wapi', 'miradi',
-    'kazi', 'ujuzi', 'elimu', 'chuo', 'vyeti', 'uzoefu', 'lugha', 'ajira', 'bei',
-    'mawasiliano', 'namba', 'simu', 'unaweza', 'naomba', 'tengeneza', 'msaada'
+    'kazi', 'ujuzi', 'elimu', 'chuo', 'vyeti', 'uzoefu', 'lugha', 'ajira', 'bei', 'malipo',
+    'mawasiliano', 'namba', 'simu', 'unaweza', 'naomba', 'tengeneza', 'msaada', 'saa ngapi',
+    'muda', 'nakili', 'futa', 'tafuta', 'kwanini', 'mchakato', 'malengo', 'unafanya', 'nini',
+    'je ', 'taja', 'eleza', 'niambie', 'samahani', 'hali ya', 'seva', 'mtandao'
   ]);
 
-  // 1. Greetings & Small Talk
+  // 1. Live Actions (Clear Chat, Copy Email, Open Search, Live Render API Ping, Live EAT Time)
+  if (hasAny(['clear chat', 'reset chat', 'futa chat']) || hasWord(['clear', 'reset'])) {
+    return {
+      text: isSwahili
+        ? 'Mazungumzo yamesafishwa! Niulize chochote kuhusu portfolio ya Jimson John.'
+        : 'Conversation cleared! Ask me anything about Jimson John’s portfolio.',
+      effect: 'clear-chat'
+    };
+  }
+
+  if (hasAny(['copy email', 'nakili email'])) {
+    return {
+      text: isSwahili
+        ? 'Email ya Jimson (jimsonjohn014@gmail.com) imenakiliwa kwenye clipboard!'
+        : "Jimson's email (jimsonjohn014@gmail.com) has been copied to your clipboard!",
+      effect: 'copy-email',
+      actions: [
+        { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true },
+        { label: 'Contact Page', href: 'contact.html' }
+      ]
+    };
+  }
+
+  if (hasAny(['open search', 'command palette', 'tafuta'])) {
+    return {
+      text: isSwahili
+        ? 'Nimefungua dirisha la Search (Command Palette) — andika jina la mradi, ukurasa, au CV!'
+        : 'Opening the quick Command Palette search — type any page, project, or action!',
+      effect: 'open-search'
+    };
+  }
+
+  if (hasAny(['ping api', 'api status', 'live api', 'check api', 'render', 'server', 'backend', 'hali ya api', 'seva']) || hasWord(['api', 'online'])) {
+    return {
+      text: isSwahili
+        ? 'Ninapima seva ya Flask Backend API ya Jimson iliyoko Render sasa hivi...'
+        : 'Pinging Jimson’s live Flask Backend API on Render right now...',
+      effect: 'ping-api'
+    };
+  }
+
+  if (hasAny(['what time', 'current time', 'timezone', 'saa ngapi', 'muda gani']) || hasWord(['time', 'clock'])) {
+    let eatNow = 'UTC+3 (EAT)';
+    try {
+      eatNow = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Dar_es_Salaam',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date()) + ' EAT (UTC+3)';
+    } catch {}
+    return {
+      text: isSwahili
+        ? `Saa ya sasa kwa Jimson (Dar es Salaam, Tanzania) ni ${eatNow}. Anapatikana kwa kazi za ndani na remote kimataifa.`
+        : `Current local time for Jimson in Dar es Salaam, Tanzania is ${eatNow}. He collaborates smoothly with local and global remote teams.`,
+      actions: [
+        { label: 'WhatsApp Direct', href: 'https://wa.me/255738050514', external: true },
+        { label: 'Contact Form', href: 'contact.html' }
+      ]
+    };
+  }
+
+  // 2. Greetings & Small Talk
   if (
     hasWord(['hi+', 'hey+', 'hello', 'hola', 'yo', 'mambo', 'habari', 'salam', 'niaje', 'ujambo', 'hujambo', 'vipi', 'salama', 'shikamoo']) ||
     hasAny(['good morning', 'good afternoon', 'good evening', 'how are you', 'how r u', "what's up", 'whats up', 'za saa'])
   ) {
     if (isSwahili) {
       return {
-        text: 'Mambo! Karibu sana kwenye portfolio ya Jimson John. Mimi ni msaidizi wake wa AI — unaweza kuniuliza kuhusu miradi yake (kama Smart Landlord AI au Telecom Churn ML), ujuzi wa 2026 (Python, GenAI, AWS, Flask), uzoefu (CRDB & Kinondoni), CV, au mawasiliano ya moja kwa moja.',
+        text: 'Mambo! Mimi ni msaidizi wa AI wa Jimson John. Ninaweza kukueleza kuhusu miradi yake 7+, ujuzi wa 2026 (Python, GenAI, AWS, Flask), uzoefu wa CRDB & Kinondoni, kupima live Render API, kunakili email, au kukupa CV yake!',
         actions: [
           { label: 'Miradi (7)', href: 'about.html#projects' },
-          { label: 'Pakua CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
-          { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true }
+          { label: 'Pima Live API', cmd: 'ping-api' },
+          { label: 'Pakua CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
         ]
       };
     }
     return {
-      text: "Hey there! Welcome to Jimson John's portfolio. I'm Jimson's AI assistant — ask me about his live projects, 2026 AI & Cloud stack, CRDB/Kinondoni experience, downloadable CV, or how to reach him directly!",
+      text: "Hey there! I'm Jimson's AI assistant. I can walk you through his 7+ live & ML projects, 2026 GenAI/Cloud stack, CRDB & Kinondoni experience, ping his live Render API, copy his email, or share his CV!",
       actions: [
         { label: 'Explore Projects', href: 'about.html#projects' },
-        { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
-        { label: 'Contact', href: 'contact.html' }
+        { label: 'Ping Live API', cmd: 'ping-api' },
+        { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
       ]
     };
   }
 
-  // 2. Thanks / Positive / Goodbye
+  // 3. Thanks / Positive / Goodbye
   if (hasWord(['thanks', 'thank', 'asante', 'shukrani', 'bye', 'goodbye', 'kwaheri', 'poa', 'sawa', 'ok', 'okay', 'nice', 'awesome', 'great', 'cool', 'safi'])) {
     if (isSwahili) {
       return {
-        text: 'Karibu sana! Ukipenda kuwasiliana na Jimson moja kwa moja kwa mradi au ushirikiano, unaweza kutumia WhatsApp au ukurasa wa Contact.',
+        text: 'Karibu sana! Ukipenda kuwasiliana na Jimson moja kwa moja kwa mradi au ushirikiano, tumia WhatsApp au ukurasa wa Contact.',
         actions: [
           { label: 'WhatsApp (+255 738 050 514)', href: 'https://wa.me/255738050514', external: true },
           { label: 'Tuma Ujumbe', href: 'contact.html' }
@@ -300,7 +365,7 @@ function getAssistantResponse(query) {
       };
     }
     return {
-      text: "You're very welcome! If you'd like to collaborate with Jimson or discuss a role, feel free to grab his CV or message him directly.",
+      text: "You're very welcome! Whenever you're ready to collaborate or hire Jimson, feel free to download his CV or send a message.",
       actions: [
         { label: 'WhatsApp Chat', href: 'https://wa.me/255738050514', external: true },
         { label: 'Contact Page', href: 'contact.html' }
@@ -308,8 +373,35 @@ function getAssistantResponse(query) {
     };
   }
 
-  // 3. Individual Project Deep-Dives
-  if (hasAny(['egm', 'music'])) {
+  // 4. Recruiter Pitch / Why Hire Jimson / Strengths
+  if (hasAny(['why hire', 'why jimson', 'pitch', 'strength', 'roi', 'value', 'what can you do', 'what does he do', 'kwanini', 'faida', 'unafanya nini', 'uwezo'])) {
+    return {
+      text: isSwahili
+        ? 'Kwanini Jimson John? Anaunganisha Data Science/ML (Python, Scikit-learn, SQL), Generative AI (Gemini, LangChain, RAG), na Cloud Engineering (AWS, Flask, FastAPI, Render) — akiwa na uzoefu wa vitendo CRDB Bank na Kinondoni Municipal Council, pamoja na ufasaha wa Kiingereza, Kiswahili, na Kifaransa.'
+        : 'Why hire Jimson? He bridges Data Science & ML (Python, Scikit-learn, SQL), Generative AI (Gemini, LangChain, RAG), and Cloud Engineering (AWS, Flask, FastAPI) — backed by real institutional experience at CRDB Bank & Kinondoni Municipal Council and fluency in English, Kiswahili, and French.',
+      actions: [
+        { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
+        { label: 'View Projects', href: 'about.html#projects' },
+        { label: 'Hire / Contact', href: 'contact.html' }
+      ]
+    };
+  }
+
+  // 5. Client Service Matcher ("I need a website / ML / chatbot / dashboard")
+  if (hasAny(['need a website', 'build a web', 'build an app', 'make a site', 'need ml', 'need ai', 'chatbot', 'dashboard', 'power bi', 'tengeneza', 'nahitaji web', 'nahitaji mfumo', 'nahitaji app'])) {
+    return {
+      text: isSwahili
+        ? 'Ndiyo, Jimson hutengeneza mifumo ya Web Full-Stack (kama EGM MUSIC ACADEMY), majukwaa ya AI/Gemini (kama Smart Landlord), mifumo ya ML (Churn & Fraud), na APIs za Flask/FastAPI. Tuma maelezo mafupi ya mradi wako kupitia WhatsApp au Contact Form!'
+        : 'Yes! Jimson builds full-stack web apps (like EGM MUSIC ACADEMY), Gemini AI platforms (like Smart Landlord AI), predictive ML models (Churn & Fraud), and Flask/FastAPI cloud backends. Share your project scope via WhatsApp or the Contact form!',
+      actions: [
+        { label: 'WhatsApp Project Scope', href: 'https://wa.me/255738050514', external: true },
+        { label: 'Contact Form', href: 'contact.html' }
+      ]
+    };
+  }
+
+  // 6. Individual Project Deep-Dives
+  if (hasAny(['egm', 'music academy'])) {
     return {
       text: 'EGM MUSIC ACADEMY is a live EdTech web platform automating student enrollment, scheduling, and course tracking with real-time Google Firestore synchronization.',
       actions: [
@@ -351,12 +443,20 @@ function getAssistantResponse(query) {
       ]
     };
   }
+  if (hasAny(['hackathon', 'cloud web'])) {
+    return {
+      text: 'Jimson has also built a Cloud-Native Full-Stack Web App (Flask REST API + AWS/Render/Vercel) and rapid Agile Hackathon prototypes for community and enterprise challenges.',
+      actions: [
+        { label: 'View All Projects', href: 'about.html#projects' }
+      ]
+    };
+  }
 
-  // 4. General Projects
-  if (hasAny(['project', 'portfolio', 'miradi', 'hackathon']) || hasWord(['work', 'kazi'])) {
+  // 7. General Projects & ML Pipeline
+  if (hasAny(['project', 'portfolio', 'miradi', 'pipeline']) || hasWord(['work', 'kazi'])) {
     return {
       text: isSwahili
-        ? 'Jimson amejenga miradi 7+ ikijumuisha: EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Tanzania Telecom Churn ML, Fraud Detection System, Customer Segmentation, Cloud Web App (Flask/AWS/Render), na Hackathon Prototypes.'
+        ? 'Jimson amejenga miradi 7+: EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Tanzania Telecom Churn ML, Fraud Detection System, Customer Segmentation, Cloud Web App (Flask/AWS/Render), na Hackathon Prototypes.'
         : 'Jimson has built 7+ projects across Data Science, Cloud, and Web Engineering: EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Tanzania Telecom Churn ML, Fraud Detection, Customer Segmentation, Cloud Web App (Flask/AWS/Render), and Hackathon Prototypes.',
       actions: [
         { label: isSwahili ? 'Angalia Miradi Yote' : 'View All 7 Projects', href: 'about.html#projects' }
@@ -364,7 +464,30 @@ function getAssistantResponse(query) {
     };
   }
 
-  // 5. Who is Jimson / Location
+  // 8. Working Process / Methodology, Ethos, Roadmap
+  if (hasAny(['process', 'methodology', 'how do you work', 'ethos', 'ethics', 'values', 'privacy', 'mchakato', 'maadili'])) {
+    return {
+      text: isSwahili
+        ? 'Mfumo wake wa kazi una hatua 4: 01 Discovery → 02 Strategy → 03 Development → 04 Deployment, ukiongozwa na maadili matatu: Precision Driven (usahihi wa data), Value Centric (ROI ya biashara), na Ethics First (faragha na AI salama).'
+        : 'Jimson follows a 4-stage engineering process (01 Discovery → 02 Strategy → 03 Development → 04 Deployment) guided by 3 core values: Precision Driven, Value Centric (Business ROI), and Ethics First (data privacy & responsible AI).',
+      actions: [
+        { label: 'Home Overview', href: 'index.html' }
+      ]
+    };
+  }
+
+  if (hasAny(['roadmap', 'future', 'learning', 'spark', 'edge ai', 'big data', 'malengo'])) {
+    return {
+      text: isSwahili
+        ? 'Ramani yake ya 2026: GenAI & LLMs (Gemini & LangChain sasa), MLOps (model deployment & monitoring), na Big Data Ops (Apache Spark & real-time streaming).'
+        : '2026 Technical Roadmap: NOW — GenAI & LLMs (Gemini & LangChain); 2026 — MLOps (deployment & monitoring); NEXT — Big Data Ops (Apache Spark & high-throughput streaming).',
+      actions: [
+        { label: 'View Roadmap', href: 'about.html' }
+      ]
+    };
+  }
+
+  // 9. Who is Jimson / Location
   if (hasAny(['who is', 'about jimson', 'location', 'where is', 'dar es salaam', 'tanzania', 'background', 'bio']) || hasWord(['who', 'nani', 'wapi', 'jimson'])) {
     return {
       text: isSwahili
@@ -377,7 +500,7 @@ function getAssistantResponse(query) {
     };
   }
 
-  // 6. Languages
+  // 10. Languages
   if (hasAny(['language', 'english', 'swahili', 'kiswahili', 'french', 'kifaransa', 'lugha'])) {
     return {
       text: isSwahili
@@ -389,8 +512,8 @@ function getAssistantResponse(query) {
     };
   }
 
-  // 7. Skills & 2026 Tech Stack
-  if (hasAny(['skill', 'stack', 'tech', 'python', 'machine learning', 'genai', 'llm', 'gemini', 'langchain', 'rag', 'cloud', 'aws', 'docker', 'mlops', 'flask', 'fastapi', 'sql', 'mysql', 'postgres', 'firestore', 'stata', 'php', 'ujuzi']) || hasWord(['ai', 'ml'])) {
+  // 11. Skills & 2026 Tech Stack
+  if (hasAny(['skill', 'stack', 'tech', 'python', 'machine learning', 'genai', 'llm', 'gemini', 'langchain', 'rag', 'cloud', 'aws', 'docker', 'mlops', 'flask', 'fastapi', 'sql', 'mysql', 'postgres', 'firestore', 'stata', 'php', 'c++', 'ujuzi', 'soft skill'])) {
     return {
       text: isSwahili
         ? 'Ujuzi mkuu wa 2026: Python (Pandas, NumPy, Scikit-learn), GenAI & LLMs (Gemini, LangChain, RAG), Cloud & MLOps (AWS SageMaker/Lambda/S3, Docker, GitHub Actions, Render, Vercel), na Web/Database (Flask, FastAPI, MySQL, PostgreSQL, Firestore, Redis, R, Stata, PHP, C++).'
@@ -400,9 +523,19 @@ function getAssistantResponse(query) {
       ]
     };
   }
+  if (hasWord(['ai', 'ml'])) {
+    return {
+      text: isSwahili
+        ? 'Kwenye AI & ML, Jimson hutumia Python (Scikit-learn, Pandas, NumPy), Generative AI (Gemini API, LangChain, RAG), na MLOps kwa mifumo kama Smart Landlord AI, Telecom Churn, na Fraud Detection.'
+        : 'In AI & ML, Jimson builds with Python (Scikit-learn, Pandas, NumPy), Generative AI (Gemini API, LangChain, RAG), and MLOps across Smart Landlord AI, Telecom Churn, and Fraud Detection.',
+      actions: [
+        { label: 'View ML Explorer', href: 'about.html' }
+      ]
+    };
+  }
 
-  // 8. Education, Experience, CRDB, Kinondoni
-  if (hasAny(['education', 'degree', 'eastc', 'school', 'university', 'chuo', 'elimu', 'experience', 'crdb', 'kinondoni', 'training', 'intern', 'cert', 'vyeti', 'uzoefu'])) {
+  // 12. Education, Experience, CRDB, Kinondoni, Hobbies, Referees
+  if (hasAny(['education', 'degree', 'eastc', 'school', 'university', 'moshi', 'kasita', 'chuo', 'elimu', 'experience', 'crdb', 'kinondoni', 'training', 'intern', 'cert', 'vyeti', 'uzoefu'])) {
     return {
       text: isSwahili
         ? 'Jimson anasoma Shahada ya Data Science (BSc) katika Eastern Africa Statistical Training Centre (EASTC). Amefanya mafunzo kwa vitendo Kinondoni Municipal Council (Statistics Dept) na mafunzo ya kitaaluma CRDB Bank, pamoja na AWS Cloud Practitioner & Web Dev Bootcamps.'
@@ -414,7 +547,26 @@ function getAssistantResponse(query) {
     };
   }
 
-  // 9. CV / Resume
+  if (hasAny(['hobby', 'hobbies', 'keyboard', 'interest', 'michezo', 'burudani'])) {
+    return {
+      text: isSwahili
+        ? 'Nje ya coding na data, Jimson anapenda kupiga Keyboard (muziki), Sanaa (Arts), na kutazama filamu.'
+        : 'Outside of code and data, Jimson enjoys playing the keyboard, visual arts, and watching movies.'
+    };
+  }
+
+  if (hasAny(['referee', 'reference', 'mdhamini', 'wadhamini'])) {
+    return {
+      text: isSwahili
+        ? 'Wadhamini wa kitaaluma na kikazi wa Jimson (kutoka EASTC na Consultant Agency) wameorodheshwa kwa ukamilifu ndani ya CV yake inayopakuliwa.'
+        : "Jimson's academic and professional referees (from EASTC and Consultant Agency) are included inside his downloadable Curriculum Vitae.",
+      actions: [
+        { label: 'Download CV (DOCX)', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
+      ]
+    };
+  }
+
+  // 13. CV / Resume
   if (hasWord(['cv', 'resume']) || hasAny(['download'])) {
     return {
       text: isSwahili
@@ -426,12 +578,12 @@ function getAssistantResponse(query) {
     };
   }
 
-  // 10. Contact / Hire / WhatsApp / Email / GitHub
-  if (hasAny(['contact', 'email', 'mail', 'whatsapp', 'phone', 'call', 'namba', 'simu', 'github', 'hire', 'ajira', 'freelance', 'price', 'cost', 'bei', 'available', 'remote', 'mawasiliano', 'reach'])) {
+  // 14. Contact / Hire / Pricing / WhatsApp / Email / GitHub / LinkedIn
+  if (hasAny(['contact', 'email', 'mail', 'whatsapp', 'phone', 'call', 'namba', 'simu', 'github', 'linkedin', 'hire', 'ajira', 'freelance', 'price', 'cost', 'bei', 'malipo', 'available', 'remote', 'mawasiliano', 'reach'])) {
     return {
       text: isSwahili
-        ? 'Wasiliana na Jimson moja kwa moja: Email ni jimsonjohn014@gmail.com, WhatsApp ni +255 738 050 514, na GitHub ni github.com/whildady. Anapatikana kwa miradi ya freelance na ajira (Dar es Salaam & Global Remote).'
-        : 'Reach Jimson directly: Email jimsonjohn014@gmail.com, WhatsApp +255 738 050 514, or GitHub github.com/whildady. Available for full-time roles, consulting, and remote collaborations!',
+        ? 'Wasiliana na Jimson moja kwa moja: Email ni jimsonjohn014@gmail.com, WhatsApp ni +255 738 050 514, na GitHub ni github.com/whildady. Anapatikana kwa miradi ya freelance (bei kulingana na ukubwa wa mradi) na ajira (Dar es Salaam & Global Remote).'
+        : 'Reach Jimson directly: Email jimsonjohn014@gmail.com, WhatsApp +255 738 050 514, or GitHub github.com/whildady. Available for full-time roles, consulting (scoped per project), and remote collaborations!',
       actions: [
         { label: 'Copy Email', copy: 'jimsonjohn014@gmail.com' },
         { label: 'WhatsApp Chat', href: 'https://wa.me/255738050514', external: true },
@@ -440,15 +592,16 @@ function getAssistantResponse(query) {
     };
   }
 
-  // 11. Smart Friendly Fallback
+  // 15. Strict & Honest Off-Topic Guardrail
   return {
     text: isSwahili
-      ? `Nimekusikia ("${raw}")! Bado ninajifunza maswali mapya — jaribu kuniuliza kuhusu Miradi, Ujuzi (Python/AI/Cloud), Uzoefu (CRDB/Kinondoni), CV, au Mawasiliano.`
-      : `Thanks for asking ("${raw}")! Try asking me about Jimson's projects (e.g. Smart Landlord AI or Telecom Churn), 2026 tech stack, CRDB/Kinondoni experience, CV, or contact details.`,
+      ? `Samahani, swali hilo ("${raw}") halihusiani na portfolio au huduma za Jimson John. Mimi ni msaidizi maalumu wa portfolio yake pekee — tafadhali niulize kuhusu miradi yake (AI, Data Science, Cloud, Web), ujuzi, uzoefu (CRDB & Kinondoni), CV, kupima live API, au mawasiliano.`
+      : `Sorry, that topic ("${raw}") isn't related to Jimson John's portfolio or services. I'm dedicated strictly to Jimson's portfolio — please ask about his projects (AI, Data Science, Cloud, Web), skills, experience (CRDB Bank & Kinondoni), CV, live API check, or how to contact him.`,
     actions: [
-      { label: 'Projects', href: 'about.html#projects' },
-      { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
-      { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true }
+      { label: isSwahili ? 'Miradi (7)' : 'Projects (7)', href: 'about.html#projects' },
+      { label: isSwahili ? 'Pima Live API' : 'Ping Live API', cmd: 'ping-api' },
+      { label: isSwahili ? 'Pakua CV' : 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
+      { label: 'Contact', href: 'contact.html' }
     ]
   };
 }
@@ -902,7 +1055,7 @@ document.addEventListener('DOMContentLoaded', () => {
   aiLauncher.innerHTML = `
     <span class="ai-avatar-ring">
       <span class="ai-avatar-inner">
-        <img src="assets/images/profile2.jpg" alt="Jimson John AI" class="ai-avatar-img" width="44" height="44">
+        <img src="assets/images/profile1.jpg" alt="Jimson John AI" class="ai-avatar-img" width="44" height="44">
       </span>
       <span class="ai-sparkle-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/></svg>
@@ -924,26 +1077,30 @@ document.addEventListener('DOMContentLoaded', () => {
   aiDrawer.innerHTML = `
     <div class="ai-drawer-header">
       <div class="ai-drawer-identity">
-        <img src="assets/images/profile2.jpg" alt="Jimson John" class="ai-drawer-avatar" width="32" height="32">
+        <img src="assets/images/profile1.jpg" alt="Jimson John" class="ai-drawer-avatar" width="32" height="32">
         <div>
           <strong>Ask Jimson AI</strong>
           <span class="ai-drawer-sub">AI Portfolio Twin &bull; Online</span>
         </div>
       </div>
-      <button type="button" class="case-modal-close" style="width:28px;height:28px;font-size:1rem;" aria-label="Close assistant">&times;</button>
+      <div class="ai-header-actions">
+        <button type="button" id="aiClearBtn" class="ai-clear-btn" title="Clear conversation" aria-label="Clear conversation">Clr</button>
+        <button type="button" class="case-modal-close" style="width:28px;height:28px;font-size:1rem;" aria-label="Close assistant">&times;</button>
+      </div>
     </div>
     <div class="ai-messages" id="aiMessages">
-      <div class="ai-msg bot">Hello / Mambo! Ask me anything about Jimson’s projects, 2026 AI &amp; Cloud skills, CRDB/Kinondoni experience, CV, or contact info.</div>
+      <div class="ai-msg bot">Hello / Mambo! Ask me anything about Jimson’s projects, 2026 AI &amp; Cloud skills, CRDB/Kinondoni experience, live Render API, or CV. (Off-topic questions outside his portfolio will be declined.)</div>
     </div>
     <div class="ai-chips">
       <button type="button" class="ai-chip" data-ask="Hi!">Say Hi</button>
+      <button type="button" class="ai-chip" data-ask="Why hire Jimson?">Why Hire Jimson?</button>
+      <button type="button" class="ai-chip" data-ask="Ping live API">Ping Live API</button>
       <button type="button" class="ai-chip" data-ask="Top projects?">Top Projects</button>
-      <button type="button" class="ai-chip" data-ask="2026 tech stack?">2026 Skills</button>
-      <button type="button" class="ai-chip" data-ask="Experience &amp; CV?">Experience &amp; CV</button>
-      <button type="button" class="ai-chip" data-ask="How to contact?">Contact / WhatsApp</button>
+      <button type="button" class="ai-chip" data-ask="Download CV">Download CV</button>
+      <button type="button" class="ai-chip" data-ask="How to contact?">Contact</button>
     </div>
     <form class="ai-input-row" id="aiForm">
-      <input type="text" id="aiInput" placeholder="Say hi or ask about skills, projects, CV..." autocomplete="off">
+      <input type="text" id="aiInput" placeholder="Ask about skills, projects, API, CV..." autocomplete="off">
       <button type="submit">Send</button>
     </form>
   `;
@@ -954,8 +1111,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const aiForm = aiDrawer.querySelector('#aiForm');
   const aiInput = aiDrawer.querySelector('#aiInput');
   const aiClose = aiDrawer.querySelector('.case-modal-close');
+  const aiClearBtn = aiDrawer.querySelector('#aiClearBtn');
+
+  function clearAiChat() {
+    aiMessages.textContent = '';
+    const welcome = document.createElement('div');
+    welcome.className = 'ai-msg bot';
+    welcome.textContent = 'Chat cleared! Ask me about Jimson’s projects, 2026 skills, experience, live API status, or CV.';
+    aiMessages.appendChild(welcome);
+  }
+
+  async function runAiLiveApiPing() {
+    const t0 = performance.now();
+    const statusMsg = document.createElement('div');
+    statusMsg.className = 'ai-msg bot';
+    try {
+      const res = await fetch('https://jimson-portfolio-api.onrender.com/api/status');
+      const data = await res.json();
+      const ms = Math.round(performance.now() - t0);
+      statusMsg.textContent = `Render API is ${data.status || 'Online'} (v${data.version || '1.3.0'}) • Response latency: ${ms} ms.`;
+    } catch {
+      statusMsg.textContent = 'Render API free-tier instance is currently waking up (~30s). Try pinging again in a moment.';
+    }
+    aiMessages.appendChild(statusMsg);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+  }
 
   function renderBotReply(res) {
+    if (res.effect === 'clear-chat') {
+      clearAiChat();
+      return;
+    }
+
     const bMsg = document.createElement('div');
     bMsg.className = 'ai-msg bot';
 
@@ -973,6 +1160,13 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.className = 'ai-action-link';
           btn.textContent = act.label;
           btn.addEventListener('click', () => copyTextWithToast(act.copy, 'Email copied'));
+          row.appendChild(btn);
+        } else if (act.cmd === 'ping-api') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ai-action-link';
+          btn.textContent = act.label;
+          btn.addEventListener('click', () => sendAiQuery('Ping live API'));
           row.appendChild(btn);
         } else if (act.href) {
           const link = document.createElement('a');
@@ -992,6 +1186,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     aiMessages.appendChild(bMsg);
     aiMessages.scrollTop = aiMessages.scrollHeight;
+
+    if (res.effect === 'copy-email') {
+      copyTextWithToast('jimsonjohn014@gmail.com', 'Email copied');
+    } else if (res.effect === 'open-search') {
+      setTimeout(openCmd, 150);
+    } else if (res.effect === 'ping-api') {
+      runAiLiveApiPing();
+    }
   }
 
   function sendAiQuery(text) {
@@ -1013,6 +1215,8 @@ document.addEventListener('DOMContentLoaded', () => {
       renderBotReply(getAssistantResponse(clean));
     }, 300);
   }
+
+  if (aiClearBtn) aiClearBtn.addEventListener('click', clearAiChat);
 
   function setAiOpen(isOpen) {
     aiDrawer.classList.toggle('open', isOpen);
