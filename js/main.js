@@ -1,251 +1,3 @@
-const PROJECT_CASE_STUDIES = {
-  'egm-music': {
-    title: 'EGM MUSIC ACADEMY',
-    category: 'Web App • EdTech Platform',
-    summary: 'Digital platform for music education management, automating student enrollment, scheduling, and course tracking with real-time cloud sync.',
-    problem: 'Manual student registration, scattered course records, and slow administrative follow-ups created bottlenecks for academy instructors and students.',
-    solution: 'Built a responsive web portal integrated with Google Firestore for real-time enrollment updates, structured student profiles, and streamlined course management.',
-    impact: 'Eliminated paper-based enrollment friction and gave staff instant, centralized visibility over active cohorts and student progress.',
-    architecture: [
-      { layer: '01 Client UI', detail: 'Responsive HTML5 / CSS3 / ES6 Portal' },
-      { layer: '02 Sync Layer', detail: 'Firestore SDK Real-Time Listeners' },
-      { layer: '03 Cloud DB', detail: 'Google Cloud Firestore Collections' },
-      { layer: '04 Hosting', detail: 'Production Web Deployment' }
-    ],
-    stack: ['HTML5 / CSS3', 'JavaScript ES6+', 'Google Firestore', 'Real-Time Sync'],
-    liveUrl: 'https://egm-music.wuaze.com/',
-    githubUrl: 'https://github.com/whildady'
-  },
-  'smart-landlord': {
-    title: 'Smart Landlord AI',
-    category: 'Cloud & GenAI • PropTech',
-    summary: 'AI-powered property management platform leveraging the Gemini API for automated document data extraction and tenant portfolio insights.',
-    problem: 'Property managers spend hours manually extracting lease details, tracking tenant billing, and organizing unstructured property records.',
-    solution: 'Engineered a cloud-connected platform backed by Firebase and Google Gemini API to parse property documents automatically and surface portfolio analytics.',
-    impact: 'Demonstrates practical Generative AI integration that cuts manual data entry and accelerates property portfolio decision-making.',
-    architecture: [
-      { layer: '01 Frontend', detail: 'Property Manager Dashboard UI' },
-      { layer: '02 AI Engine', detail: 'Google Gemini API Structured Parsing' },
-      { layer: '03 Data Layer', detail: 'Firebase Auth & Realtime Storage' },
-      { layer: '04 Insights', detail: 'Automated Portfolio Analytics' }
-    ],
-    stack: ['Gemini AI API', 'Firebase', 'Cloud Architecture', 'Web Engineering'],
-    liveUrl: 'http://smartlandlord.great-site.net',
-    githubUrl: 'https://github.com/whildady'
-  },
-  'telecom-churn': {
-    title: 'Tanzania Telecom Customer Churn Prediction',
-    category: 'Data Science & ML • Telco Analytics',
-    summary: 'End-to-end machine learning pipeline predicting subscriber churn in Tanzania’s telecommunication sector using behavioral and usage features.',
-    problem: 'Telecom operators lose significant recurring revenue when high-risk subscribers leave without early retention interventions.',
-    solution: 'Built a supervised ML workflow with data cleaning, feature engineering, MySQL integration, and Scikit-learn classification models evaluated across precision/recall metrics.',
-    impact: 'Identifies at-risk customer segments early so retention teams can target offers proactively and reduce preventable subscriber attrition.',
-    architecture: [
-      { layer: '01 Data Store', detail: 'MySQL Subscriber & Usage Tables' },
-      { layer: '02 Pipeline', detail: 'Pandas Cleaning & Feature Engineering' },
-      { layer: '03 ML Model', detail: 'Scikit-learn Stratified Classifiers' },
-      { layer: '04 Retention', detail: 'Risk Scoring & Action Triggers' }
-    ],
-    stack: ['Python', 'Scikit-learn', 'Pandas', 'MySQL'],
-    liveUrl: null,
-    githubUrl: 'https://github.com/whildady'
-  },
-  'fraud-detection': {
-    title: 'Fraud Detection System',
-    category: 'Data Science & ML • FinTech Security',
-    summary: 'Supervised machine learning pipeline engineered to detect anomalous and fraudulent financial transactions with high precision.',
-    problem: 'High-volume transaction streams contain rare fraudulent events hidden among legitimate activity, making rule-based checks brittle.',
-    solution: 'Implemented class-imbalance handling, domain-driven feature engineering, and supervised classification models in Python to flag suspicious patterns.',
-    impact: 'Improved anomaly detection reliability while keeping false-positive alerts low for smoother legitimate customer experiences.',
-    architecture: [
-      { layer: '01 Events', detail: 'Transaction Amount & Metadata Stream' },
-      { layer: '02 Balance', detail: 'Imbalance Weighting & Scaling' },
-      { layer: '03 Classifier', detail: 'Python / Scikit-learn Scoring' },
-      { layer: '04 Triage', detail: 'Low-False-Positive Risk Alerts' }
-    ],
-    stack: ['Python', 'Scikit-learn', 'Pandas & NumPy', 'Feature Engineering'],
-    liveUrl: null,
-    githubUrl: 'https://github.com/whildady'
-  },
-  'customer-segmentation': {
-    title: 'Customer Segmentation Engine',
-    category: 'Data Science & Analytics • Clustering',
-    summary: 'Unsupervised K-Means clustering and SQL analytics solution grouping customers into actionable behavioral personas.',
-    problem: 'One-size-fits-all marketing campaigns waste budget because customer purchasing frequency, recency, and value vary widely.',
-    solution: 'Extracted and aggregated customer metrics with SQL, applied feature scaling and K-Means clustering, and translated clusters into clear business segments.',
-    impact: 'Enabled targeted marketing strategies tailored to high-value, growth, and dormant customer cohorts.',
-    architecture: [
-      { layer: '01 Warehouse', detail: 'SQL RFM Aggregation Queries' },
-      { layer: '02 Transform', detail: 'Log Scaling & StandardScaler' },
-      { layer: '03 Clustering', detail: 'K-Means (Elbow & Silhouette Tuned)' },
-      { layer: '04 Strategy', detail: 'Persona Playbooks & Campaign ROI' }
-    ],
-    stack: ['SQL', 'Python', 'K-Means Clustering', 'Data Visualization'],
-    liveUrl: null,
-    githubUrl: 'https://github.com/whildady'
-  },
-  'cloud-webapp': {
-    title: 'Cloud-Native Full-Stack Web App',
-    category: 'Cloud & API Engineering',
-    summary: 'Decoupled full-stack application pairing a responsive frontend with a Flask REST API deployed across modern cloud platforms.',
-    problem: 'Portfolio and data-driven applications require reliable cross-origin APIs, environment-based secret management, and zero-downtime cloud hosting.',
-    solution: 'Architected a Flask REST backend with Gunicorn, CORS configuration, and health endpoints deployed on Render alongside static frontend delivery.',
-    impact: 'Provides live API telemetry, clean separation of concerns, and production-ready deployment workflows via GitHub CI/CD.',
-    architecture: [
-      { layer: '01 Client', detail: 'Static ES6+ Frontend (Vercel/CDN)' },
-      { layer: '02 Gateway', detail: 'CORS + HTTPS REST Endpoints' },
-      { layer: '03 Runtime', detail: 'Python Flask + Gunicorn (Render)' },
-      { layer: '04 Ops', detail: 'GitHub CI/CD & Health Telemetry' }
-    ],
-    stack: ['Flask / Python', 'REST APIs', 'AWS & Render', 'Vercel'],
-    liveUrl: null,
-    githubUrl: 'https://github.com/whildady'
-  },
-  'hackathon-solutions': {
-    title: 'Hackathon Rapid Prototypes',
-    category: 'Agile Engineering • Prototyping',
-    summary: 'Time-boxed collaborative prototypes addressing real-world community and enterprise challenges under strict hackathon deadlines.',
-    problem: 'Complex community problems need rapid validation and working technical demos before committing to long development cycles.',
-    solution: 'Collaborated in cross-functional teams using agile sprints to scope MVPs, wire data/API layers, and present functional prototypes.',
-    impact: 'Strengthened rapid problem-solving, technical pitching, and resilient delivery under tight time constraints.',
-    architecture: [
-      { layer: '01 Discovery', detail: 'Rapid Problem Scoping & MVP Spec' },
-      { layer: '02 Build', detail: 'Agile UI & API Sprint Integration' },
-      { layer: '03 Data', detail: 'Live Demo Datasets & Validation' },
-      { layer: '04 Pitch', detail: 'Stakeholder & Judge Walkthrough' }
-    ],
-    stack: ['Agile Sprints', 'Rapid Prototyping', 'APIs & Data', 'Team Collaboration'],
-    liveUrl: null,
-    githubUrl: 'https://github.com/whildady'
-  }
-};
-
-const TRANSLATIONS = {
-  en: {
-    nav_home: 'Home',
-    nav_comp: 'Competencies',
-    nav_talk: "Let's Talk",
-    hero_badge: 'Data Science & Cloud',
-    hero_tagline: 'Building intelligent, scalable systems at the intersection of data science, cloud computing, and modern web development.',
-    hero_work_btn: 'View My Work',
-    hero_touch_btn: 'Get In Touch',
-    hero_cv_btn: 'Download CV',
-    hero_preview_cv: 'Preview CV',
-    hero_available: 'Available for new opportunities',
-    sec_what_i_do: 'What I Do',
-    sec_spotlight: 'Featured Work Spotlight',
-    sec_about: "Hey, I'm Jimson John, a Data Scientist",
-    sec_process: 'My Working Process',
-    sec_ethos: 'Professional Ethos',
-    comp_title: 'Core Competencies',
-    comp_tech: 'Technical Expertise',
-    comp_projects: 'Featured Projects Portfolio',
-    comp_ml_demo: 'Live Telecom Churn ML Simulator',
-    comp_github: 'Live GitHub Activity & Repositories',
-    contact_title: "Let's Talk Business",
-    contact_info: 'Contact Information',
-    contact_send: 'Send a Message',
-    contact_faq: 'Frequently Asked Questions'
-  },
-  sw: {
-    nav_home: 'Nyumbani',
-    nav_comp: 'Ujuzi & Miradi',
-    nav_talk: 'Tuwasiliane',
-    hero_badge: 'Sayansi ya Data & Cloud',
-    hero_tagline: 'Ninajenga mifumo mahiri inayokua kwa urahisi katika Sayansi ya Data, Cloud Computing, na Web Development ya kisasa.',
-    hero_work_btn: 'Angalia Kazi Zangu',
-    hero_touch_btn: 'Wasiliana Nami',
-    hero_cv_btn: 'Pakua CV',
-    hero_preview_cv: 'Tazama CV',
-    hero_available: 'Napatikana kwa fursa mpya',
-    sec_what_i_do: 'Ninachofanya',
-    sec_spotlight: 'Miradi Iliyoangaziwa',
-    sec_about: 'Hujambo, Mimi ni Jimson John, Data Scientist',
-    sec_process: 'Mchakato Wangu wa Kazi',
-    sec_ethos: 'Maadili ya Kitaaluma',
-    comp_title: 'Uwezo na Ujuzi Mkuu',
-    comp_tech: 'Utaalamu wa Kiufundi',
-    comp_projects: 'Orodha ya Miradi Bora',
-    comp_ml_demo: 'Jaribu Model ya Telecom Churn Moja kwa Moja',
-    comp_github: 'Shughuli za Moja kwa Moja za GitHub',
-    contact_title: 'Tuzungumze Biashara',
-    contact_info: 'Taarifa za Mawasiliano',
-    contact_send: 'Tuma Ujumbe',
-    contact_faq: 'Maswali Yanayoulizwa Mara kwa Mara'
-  },
-  fr: {
-    nav_home: 'Accueil',
-    nav_comp: 'Compétences',
-    nav_talk: 'Discutons',
-    hero_badge: 'Science des Données & Cloud',
-    hero_tagline: 'Conception de systèmes intelligents et évolutifs à la croisée de la data science, du cloud et du développement web.',
-    hero_work_btn: 'Voir Mes Projets',
-    hero_touch_btn: 'Me Contacter',
-    hero_cv_btn: 'Télécharger CV',
-    hero_preview_cv: 'Aperçu CV',
-    hero_available: 'Disponible pour de nouvelles opportunités',
-    sec_what_i_do: 'Ce Que Je Fais',
-    sec_spotlight: 'Projets en Vedette',
-    sec_about: 'Bonjour, je suis Jimson John, Data Scientist',
-    sec_process: 'Ma Méthodologie',
-    sec_ethos: 'Éthique Professionnelle',
-    comp_title: 'Compétences Clés',
-    comp_tech: 'Expertise Technique',
-    comp_projects: 'Portfolio des Projets',
-    comp_ml_demo: 'Simulateur ML de Churn Télécom en Direct',
-    comp_github: 'Activité GitHub en Direct',
-    contact_title: 'Parlons Projets',
-    contact_info: 'Coordonnées',
-    contact_send: 'Envoyer un Message',
-    contact_faq: 'Questions Fréquentes'
-  }
-};
-
-const ML_PIPELINES = {
-  churn: {
-    stages: [
-      { step: '01 • Ingest', title: 'MySQL Telco Logs', desc: 'Extract subscriber usage, recharge cadence, call-drop rates, and tenure records.' },
-      { step: '02 • Clean', title: 'Preprocessing', desc: 'Impute missing usage logs, encode categorical tariffs, and normalize numeric ranges.' },
-      { step: '03 • Features', title: 'Behavioral Signals', desc: 'Engineer rolling 30-day usage deltas, ARPU trends, and complaint velocity.' },
-      { step: '04 • Model', title: 'Scikit-learn Ensemble', desc: 'Train Random Forest & Logistic Regression classifiers with stratified CV.' },
-      { step: '05 • Action', title: 'Retention Scoring', desc: 'Rank churn probabilities so CRM teams trigger targeted retention offers early.' }
-    ],
-    specs: [
-      { label: 'Core Stack', value: 'Python · Scikit-learn · Pandas · MySQL' },
-      { label: 'Problem Type', value: 'Binary Classification (Churn vs. Retain)' },
-      { label: 'Evaluation Focus', value: 'Recall, F1-Score & ROC-AUC Balance' }
-    ]
-  },
-  fraud: {
-    stages: [
-      { step: '01 • Stream', title: 'Transaction Events', desc: 'Capture transaction amounts, timestamps, merchant categories, and channel metadata.' },
-      { step: '02 • Balance', title: 'Imbalance Handling', desc: 'Apply class weighting and resampling to isolate rare fraudulent anomalies.' },
-      { step: '03 • Features', title: 'Velocity & Deviation', desc: 'Compute rolling spend spikes, geo-time anomalies, and behavioral baselines.' },
-      { step: '04 • Detect', title: 'Supervised Classifier', desc: 'Score transactions in real time with calibrated decision thresholds.' },
-      { step: '05 • Alert', title: 'Risk Triage', desc: 'Flag high-risk events for verification while keeping false positives minimal.' }
-    ],
-    specs: [
-      { label: 'Core Stack', value: 'Python · Pandas · NumPy · Scikit-learn' },
-      { label: 'Problem Type', value: 'Imbalanced Anomaly Classification' },
-      { label: 'Evaluation Focus', value: 'Precision-Recall Curve & Low False Positives' }
-    ]
-  },
-  segmentation: {
-    stages: [
-      { step: '01 • Query', title: 'SQL Aggregation', desc: 'Consolidate purchase frequency, recency, and total monetary spend per account.' },
-      { step: '02 • Scale', title: 'Standardization', desc: 'Apply log transforms and StandardScaler to handle skewed revenue distributions.' },
-      { step: '03 • Tune', title: 'Optimal K Search', desc: 'Validate cluster count via Elbow method and Silhouette scoring.' },
-      { step: '04 • Cluster', title: 'K-Means Personas', desc: 'Partition customers into Champions, Loyal, At-Risk, and Dormant cohorts.' },
-      { label: 'Insight', step: '05 • Strategy', title: 'Targeted ROI', desc: 'Map tailored promotions and retention playbooks to each customer cluster.' }
-    ],
-    specs: [
-      { label: 'Core Stack', value: 'SQL · Python · K-Means · Matplotlib/BI' },
-      { label: 'Problem Type', value: 'Unsupervised RFM Clustering' },
-      { label: 'Evaluation Focus', value: 'Silhouette Score & Actionable Segments' }
-    ]
-  }
-};
-
 function showToast(message) {
   let toast = document.getElementById('toast');
   if (!toast) {
@@ -379,57 +131,76 @@ function getAssistantResponse(query) {
   const q = raw.toLowerCase();
   const hasWord = words => words.some(w => new RegExp('\\b' + w + '\\b', 'i').test(q));
   const hasAny = words => words.some(w => q.includes(w));
-  const isSwahili = hasAny([
+
+  const swSignals = hasAny([
     'mambo', 'habari', 'niaje', 'ujambo', 'hujambo', 'za saa', 'vipi', 'salama', 'shikamoo',
     'asante', 'shukrani', 'kwaheri', 'poa', 'sawa', 'safi', 'nani', 'wapi', 'miradi',
     'kazi', 'ujuzi', 'elimu', 'chuo', 'vyeti', 'uzoefu', 'lugha', 'ajira', 'bei', 'malipo',
     'mawasiliano', 'namba', 'simu', 'unaweza', 'naomba', 'tengeneza', 'msaada', 'saa ngapi',
     'muda', 'nakili', 'futa', 'tafuta', 'kwanini', 'mchakato', 'malengo', 'unafanya', 'nini',
-    'je ', 'taja', 'eleza', 'niambie', 'samahani', 'hali ya', 'seva', 'mtandao'
+    'je ', 'taja', 'eleza', 'niambie', 'samahani', 'hali ya', 'seva', 'mtandao', 'pakua', 'salimia'
+  ]);
+  const frSignals = hasAny([
+    'bonjour', 'salut', 'bonsoir', 'merci', 'au revoir', 'projets', 'compétences', 'competences',
+    'expérience', 'experience', 'télécharger', 'telecharger', 'contacter', 'pourquoi', 'qui est',
+    'quelle heure', 'langues', 'français', 'francais', 'effacer', 'vider', 'tester', 'copier'
   ]);
 
-  // 1. Live Actions (Clear Chat, Copy Email, Open Search, Live Render API Ping, Live EAT Time)
-  if (hasAny(['clear chat', 'reset chat', 'futa chat']) || hasWord(['clear', 'reset'])) {
+  const uiLang = window.getPortfolioLang ? window.getPortfolioLang() : 'en';
+  const lang = swSignals ? 'sw' : frSignals ? 'fr' : uiLang;
+  const isSw = lang === 'sw';
+  const isFr = lang === 'fr';
+  const tr = (en, sw, fr) => (isSw ? sw : isFr ? fr : en);
+
+  if (hasAny(['clear chat', 'reset chat', 'futa chat', 'effacer', 'vider']) || hasWord(['clear', 'reset'])) {
     return {
-      text: isSwahili
-        ? 'Mazungumzo yamesafishwa! Niulize chochote kuhusu portfolio ya Jimson John.'
-        : 'Conversation cleared! Ask me anything about Jimson John’s portfolio.',
+      text: tr(
+        'Conversation cleared! Ask me anything about Jimson John’s portfolio.',
+        'Mazungumzo yamesafishwa! Niulize chochote kuhusu portfolio ya Jimson John.',
+        'Discussion effacée ! Posez-moi vos questions sur le portfolio de Jimson John.'
+      ),
       effect: 'clear-chat'
     };
   }
 
-  if (hasAny(['copy email', 'nakili email'])) {
+  if (hasAny(['copy email', 'nakili email', 'copier email', "copier l'email"])) {
     return {
-      text: isSwahili
-        ? 'Email ya Jimson (jimsonjohn014@gmail.com) imenakiliwa kwenye clipboard!'
-        : "Jimson's email (jimsonjohn014@gmail.com) has been copied to your clipboard!",
+      text: tr(
+        "Jimson's email (jimsonjohn014@gmail.com) has been copied to your clipboard!",
+        'Email ya Jimson (jimsonjohn014@gmail.com) imenakiliwa kwenye clipboard!',
+        "L'adresse email de Jimson (jimsonjohn014@gmail.com) a été copiée !"
+      ),
       effect: 'copy-email',
       actions: [
         { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true },
-        { label: 'Contact Page', href: 'contact.html' }
+        { label: tr('Contact Page', 'Ukurasa wa Contact', 'Page Contact'), href: 'contact.html' }
       ]
     };
   }
 
-  if (hasAny(['open search', 'command palette', 'tafuta'])) {
+  if (hasAny(['open search', 'command palette', 'tafuta', 'rechercher'])) {
     return {
-      text: isSwahili
-        ? 'Nimefungua dirisha la Search (Command Palette) — andika jina la mradi, ukurasa, au CV!'
-        : 'Opening the quick Command Palette search — type any page, project, or action!',
+      text: tr(
+        'Opening the quick Command Palette search — type any page, project, or action!',
+        'Nimefungua dirisha la Search (Command Palette) — andika jina la mradi, ukurasa, au CV!',
+        'Ouverture de la recherche rapide — saisissez une page, un projet ou une action !'
+      ),
       effect: 'open-search'
     };
   }
 
-  if (hasAny(['ping api', 'api status', 'live api', 'check api', 'render', 'server', 'backend', 'hali ya api', 'seva']) || hasWord(['api', 'online'])) {
+  if (hasAny(['ping api', 'api status', 'live api', 'check api', 'render', 'server', 'backend', 'hali ya api', 'seva', 'tester api', 'pima live api']) || hasWord(['api', 'online'])) {
     return {
-      text: isSwahili
-        ? 'Ninapima seva ya Flask Backend API ya Jimson iliyoko Render sasa hivi...'
-        : 'Pinging Jimson’s live Flask Backend API on Render right now...',
+      text: tr(
+        'Pinging Jimson’s live Flask Backend API on Render right now...',
+        'Ninapima seva ya Flask Backend API ya Jimson iliyoko Render sasa hivi...',
+        'Test en direct de l’API Flask de Jimson sur Render en cours...'
+      ),
       effect: 'ping-api'
     };
   }
 
-  if (hasAny(['what time', 'current time', 'timezone', 'saa ngapi', 'muda gani']) || hasWord(['time', 'clock'])) {
+  if (hasAny(['what time', 'current time', 'timezone', 'saa ngapi', 'muda gani', 'quelle heure']) || hasWord(['time', 'clock'])) {
     let eatNow = 'UTC+3 (EAT)';
     try {
       eatNow = new Intl.DateTimeFormat('en-GB', {
@@ -441,305 +212,345 @@ function getAssistantResponse(query) {
       }).format(new Date()) + ' EAT (UTC+3)';
     } catch {}
     return {
-      text: isSwahili
-        ? `Saa ya sasa kwa Jimson (Dar es Salaam, Tanzania) ni ${eatNow}. Anapatikana kwa kazi za ndani na remote kimataifa.`
-        : `Current local time for Jimson in Dar es Salaam, Tanzania is ${eatNow}. He collaborates smoothly with local and global remote teams.`,
+      text: tr(
+        `Current local time for Jimson in Dar es Salaam, Tanzania is ${eatNow}. He collaborates smoothly with local and global remote teams.`,
+        `Saa ya sasa kwa Jimson (Dar es Salaam, Tanzania) ni ${eatNow}. Anapatikana kwa kazi za ndani na remote kimataifa.`,
+        `Il est actuellement ${eatNow} pour Jimson à Dar es Salaam, Tanzanie. Il collabore aisément avec des équipes locales et internationales.`
+      ),
       actions: [
         { label: 'WhatsApp Direct', href: 'https://wa.me/255738050514', external: true },
-        { label: 'Contact Form', href: 'contact.html' }
+        { label: tr('Contact Form', 'Fomu ya Mawasiliano', 'Formulaire'), href: 'contact.html' }
       ]
     };
   }
 
-  // 2. Greetings & Small Talk
   if (
-    hasWord(['hi+', 'hey+', 'hello', 'hola', 'yo', 'mambo', 'habari', 'salam', 'niaje', 'ujambo', 'hujambo', 'vipi', 'salama', 'shikamoo']) ||
-    hasAny(['good morning', 'good afternoon', 'good evening', 'how are you', 'how r u', "what's up", 'whats up', 'za saa'])
+    hasWord(['hi+', 'hey+', 'hello', 'hola', 'yo', 'mambo', 'habari', 'salam', 'niaje', 'ujambo', 'hujambo', 'vipi', 'salama', 'shikamoo', 'bonjour', 'salut', 'bonsoir', 'salimia']) ||
+    hasAny(['good morning', 'good afternoon', 'good evening', 'how are you', 'how r u', "what's up", 'whats up', 'za saa', 'dire bonjour'])
   ) {
-    if (isSwahili) {
-      return {
-        text: 'Mambo! Mimi ni msaidizi wa AI wa Jimson John. Ninaweza kukueleza kuhusu miradi yake 7+, ujuzi wa 2026 (Python, GenAI, AWS, Flask), uzoefu wa CRDB & Kinondoni, kupima live Render API, kunakili email, au kukupa CV yake!',
-        actions: [
-          { label: 'Miradi (7)', href: 'about.html#projects' },
-          { label: 'Pima Live API', cmd: 'ping-api' },
-          { label: 'Pakua CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
-        ]
-      };
-    }
     return {
-      text: "Hey there! I'm Jimson's AI assistant. I can walk you through his 7+ live & ML projects, 2026 GenAI/Cloud stack, CRDB & Kinondoni experience, ping his live Render API, copy his email, or share his CV!",
+      text: tr(
+        "Hey there! I'm Jimson's AI assistant. I can walk you through his 7+ live & ML projects, 2026 GenAI/Cloud stack, CRDB & Kinondoni experience, ping his live Render API, copy his email, or share his CV!",
+        'Mambo! Mimi ni msaidizi wa AI wa Jimson John. Ninaweza kukueleza kuhusu miradi yake 7+, ujuzi wa 2026 (Python, GenAI, AWS, Flask), uzoefu wa CRDB & Kinondoni, kupima live Render API, kunakili email, au kukupa CV yake!',
+        "Bonjour ! Je suis l'assistant IA de Jimson John. Je peux présenter ses 7+ projets, sa stack 2026 (Python, GenAI, AWS, Flask), son expérience CRDB & Kinondoni, tester l'API Render, copier son email ou ouvrir son CV !"
+      ),
       actions: [
-        { label: 'Explore Projects', href: 'about.html#projects' },
-        { label: 'Ping Live API', cmd: 'ping-api' },
-        { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
+        { label: tr('Explore Projects', 'Miradi (7)', 'Projets (7)'), href: 'about.html#projects' },
+        { label: tr('Ping Live API', 'Pima Live API', 'Tester API'), cmd: 'ping-api' },
+        { label: tr('Preview CV', 'Tazama CV', 'Aperçu CV'), cmd: 'open-cv' }
       ]
     };
   }
 
-  // 3. Thanks / Positive / Goodbye
-  if (hasWord(['thanks', 'thank', 'asante', 'shukrani', 'bye', 'goodbye', 'kwaheri', 'poa', 'sawa', 'ok', 'okay', 'nice', 'awesome', 'great', 'cool', 'safi'])) {
-    if (isSwahili) {
-      return {
-        text: 'Karibu sana! Ukipenda kuwasiliana na Jimson moja kwa moja kwa mradi au ushirikiano, tumia WhatsApp au ukurasa wa Contact.',
-        actions: [
-          { label: 'WhatsApp (+255 738 050 514)', href: 'https://wa.me/255738050514', external: true },
-          { label: 'Tuma Ujumbe', href: 'contact.html' }
-        ]
-      };
-    }
+  if (hasWord(['thanks', 'thank', 'asante', 'shukrani', 'bye', 'goodbye', 'kwaheri', 'poa', 'sawa', 'ok', 'okay', 'nice', 'awesome', 'great', 'cool', 'safi', 'merci']) || hasAny(['au revoir'])) {
     return {
-      text: "You're very welcome! Whenever you're ready to collaborate or hire Jimson, feel free to download his CV or send a message.",
+      text: tr(
+        "You're very welcome! Whenever you're ready to collaborate or hire Jimson, feel free to preview his CV or send a message.",
+        'Karibu sana! Ukipenda kuwasiliana na Jimson moja kwa moja kwa mradi au ushirikiano, tumia WhatsApp au ukurasa wa Contact.',
+        'Avec plaisir ! Quand vous souhaitez collaborer avec Jimson, consultez son CV ou contactez-le directement.'
+      ),
       actions: [
-        { label: 'WhatsApp Chat', href: 'https://wa.me/255738050514', external: true },
-        { label: 'Contact Page', href: 'contact.html' }
+        { label: 'WhatsApp (+255 738 050 514)', href: 'https://wa.me/255738050514', external: true },
+        { label: tr('Contact Page', 'Tuma Ujumbe', 'Page Contact'), href: 'contact.html' }
       ]
     };
   }
 
-  // 4. Recruiter Pitch / Why Hire Jimson / Strengths
-  if (hasAny(['why hire', 'why jimson', 'pitch', 'strength', 'roi', 'value', 'what can you do', 'what does he do', 'kwanini', 'faida', 'unafanya nini', 'uwezo'])) {
+  if (hasAny(['why hire', 'why jimson', 'pitch', 'strength', 'roi', 'value', 'what can you do', 'what does he do', 'kwanini', 'faida', 'unafanya nini', 'uwezo', 'pourquoi jimson'])) {
     return {
-      text: isSwahili
-        ? 'Kwanini Jimson John? Anaunganisha Data Science/ML (Python, Scikit-learn, SQL), Generative AI (Gemini, LangChain, RAG), na Cloud Engineering (AWS, Flask, FastAPI, Render) — akiwa na uzoefu wa vitendo CRDB Bank na Kinondoni Municipal Council, pamoja na ufasaha wa Kiingereza, Kiswahili, na Kifaransa.'
-        : 'Why hire Jimson? He bridges Data Science & ML (Python, Scikit-learn, SQL), Generative AI (Gemini, LangChain, RAG), and Cloud Engineering (AWS, Flask, FastAPI) — backed by real institutional experience at CRDB Bank & Kinondoni Municipal Council and fluency in English, Kiswahili, and French.',
+      text: tr(
+        'Why hire Jimson? He bridges Data Science & ML (Python, Scikit-learn, SQL), Generative AI (Gemini, LangChain, RAG), and Cloud Engineering (AWS, Flask, FastAPI) — backed by real institutional experience at CRDB Bank & Kinondoni Municipal Council and fluency in English, Kiswahili, and French.',
+        'Kwanini Jimson John? Anaunganisha Data Science/ML (Python, Scikit-learn, SQL), Generative AI (Gemini, LangChain, RAG), na Cloud Engineering (AWS, Flask, FastAPI) — akiwa na uzoefu wa vitendo CRDB Bank na Manispaa ya Kinondoni, pamoja na ufasaha wa Kiingereza, Kiswahili, na Kifaransa.',
+        "Pourquoi recruter Jimson ? Il allie Data Science & ML (Python, Scikit-learn, SQL), IA Générative (Gemini, LangChain, RAG) et Cloud (AWS, Flask, FastAPI) — avec une expérience à CRDB Bank & Kinondoni et la maîtrise de l'anglais, du kiswahili et du français."
+      ),
       actions: [
-        { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
-        { label: 'View Projects', href: 'about.html#projects' },
-        { label: 'Hire / Contact', href: 'contact.html' }
+        { label: tr('Preview CV', 'Tazama CV', 'Aperçu CV'), cmd: 'open-cv' },
+        { label: tr('View Projects', 'Miradi', 'Projets'), href: 'about.html#projects' },
+        { label: tr('Hire / Contact', 'Wasiliana', 'Contacter'), href: 'contact.html' }
       ]
     };
   }
 
-  // 5. Client Service Matcher ("I need a website / ML / chatbot / dashboard")
   if (hasAny(['need a website', 'build a web', 'build an app', 'make a site', 'need ml', 'need ai', 'chatbot', 'dashboard', 'power bi', 'tengeneza', 'nahitaji web', 'nahitaji mfumo', 'nahitaji app'])) {
     return {
-      text: isSwahili
-        ? 'Ndiyo, Jimson hutengeneza mifumo ya Web Full-Stack (kama EGM MUSIC ACADEMY), majukwaa ya AI/Gemini (kama Smart Landlord), mifumo ya ML (Churn & Fraud), na APIs za Flask/FastAPI. Tuma maelezo mafupi ya mradi wako kupitia WhatsApp au Contact Form!'
-        : 'Yes! Jimson builds full-stack web apps (like EGM MUSIC ACADEMY), Gemini AI platforms (like Smart Landlord AI), predictive ML models (Churn & Fraud), and Flask/FastAPI cloud backends. Share your project scope via WhatsApp or the Contact form!',
+      text: tr(
+        'Yes! Jimson builds full-stack web apps (like EGM MUSIC ACADEMY), Gemini AI platforms (like Smart Landlord AI), predictive ML models (Churn & Fraud), and Flask/FastAPI cloud backends. Share your project scope via WhatsApp or the Contact form!',
+        'Ndiyo, Jimson hutengeneza mifumo ya Web Full-Stack (kama EGM MUSIC ACADEMY), majukwaa ya AI/Gemini (kama Smart Landlord), mifumo ya ML (Churn & Fraud), na APIs za Flask/FastAPI. Tuma maelezo mafupi ya mradi wako kupitia WhatsApp au Contact Form!',
+        'Oui ! Jimson conçoit des applications web full-stack (EGM MUSIC ACADEMY), des plateformes IA Gemini (Smart Landlord AI), des modèles ML (Churn & Fraude) et des backends Flask/FastAPI. Partagez votre besoin via WhatsApp ou le formulaire !'
+      ),
       actions: [
-        { label: 'WhatsApp Project Scope', href: 'https://wa.me/255738050514', external: true },
-        { label: 'Contact Form', href: 'contact.html' }
+        { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true },
+        { label: tr('Contact Form', 'Fomu ya Ujumbe', 'Formulaire'), href: 'contact.html' }
       ]
     };
   }
 
-  // 6. Individual Project Deep-Dives
   if (hasAny(['egm', 'music academy'])) {
     return {
-      text: 'EGM MUSIC ACADEMY is a live EdTech web platform automating student enrollment, scheduling, and course tracking with real-time Google Firestore synchronization.',
+      text: tr(
+        'EGM MUSIC ACADEMY is a live EdTech web platform automating student enrollment, scheduling, and course tracking with real-time Google Firestore synchronization.',
+        'EGM MUSIC ACADEMY ni jukwaa la EdTech lililo hewani linalorahisisha usajili wa wanafunzi, ratiba, na ufuatiliaji wa kozi kupitia Google Firestore.',
+        "EGM MUSIC ACADEMY est une plateforme EdTech en ligne automatisant les inscriptions et le suivi des cours via Google Firestore."
+      ),
       actions: [
-        { label: 'Visit Live Site', href: 'https://egm-music.wuaze.com/', external: true },
-        { label: 'Full Case Study', href: 'about.html?case=egm-music#projects' }
+        { label: tr('Visit Live Site', 'Tembelea Tovuti', 'Voir le Site'), href: 'https://egm-music.wuaze.com/', external: true },
+        { label: tr('Full Case Study', 'Case Study', 'Étude de Cas'), href: 'about.html?case=egm-music#projects' }
       ]
     };
   }
+
   if (hasAny(['landlord', 'property', 'smart landlord'])) {
     return {
-      text: 'Smart Landlord AI is a live PropTech platform powered by Google Gemini API and Firebase for automated document data extraction and property portfolio analytics.',
+      text: tr(
+        'Smart Landlord AI is a live PropTech platform powered by Google Gemini API and Firebase for automated document data extraction and property portfolio analytics.',
+        'Smart Landlord AI ni jukwaa la usimamizi wa nyumba lililo hewani likitumia Google Gemini API na Firebase kuchambua nyaraka kiotomatiki.',
+        "Smart Landlord AI est une plateforme immobilière propulsée par Google Gemini API et Firebase pour l'extraction automatique de documents."
+      ),
       actions: [
-        { label: 'Visit Live Site', href: 'http://smartlandlord.great-site.net', external: true },
-        { label: 'Full Case Study', href: 'about.html?case=smart-landlord#projects' }
+        { label: tr('Visit Live Site', 'Tembelea Tovuti', 'Voir le Site'), href: 'http://smartlandlord.great-site.net', external: true },
+        { label: tr('Full Case Study', 'Case Study', 'Étude de Cas'), href: 'about.html?case=smart-landlord#projects' }
       ]
     };
   }
+
   if (hasAny(['churn', 'telecom', 'telco'])) {
     return {
-      text: 'Tanzania Telecom Customer Churn Prediction is an end-to-end ML pipeline (Python, Scikit-learn, Pandas, MySQL) built to identify high-risk subscribers early for proactive retention.',
+      text: tr(
+        'Tanzania Telecom Customer Churn Prediction is an end-to-end ML pipeline (Python, Scikit-learn, Pandas, MySQL) built to identify high-risk subscribers early for proactive retention.',
+        'Utabiri wa Telecom Churn Tanzania ni mfumo kamili wa ML (Python, Scikit-learn, Pandas, MySQL) unaowabaini wateja walio hatarini kuhama mtandao mapema.',
+        'Prédiction d’Attrition Télécom Tanzanie est un pipeline ML complet (Python, Scikit-learn, Pandas, MySQL) identifiant les abonnés à risque.'
+      ),
       actions: [
-        { label: 'Open Case Study', href: 'about.html?case=telecom-churn#projects' }
+        { label: tr('Open Case Study', 'Fungua Case Study', "Ouvrir l'Étude"), href: 'about.html?case=telecom-churn#projects' },
+        { label: tr('Try Live ML Simulator', 'Jaribu Simulator', 'Simulateur ML'), href: 'about.html#ml-demo' }
       ]
     };
   }
-  if (hasAny(['fraud'])) {
+
+  if (hasAny(['fraud', 'fraude', 'udanganyifu'])) {
     return {
-      text: 'The Fraud Detection System uses supervised ML, class-imbalance handling, and domain feature engineering in Python to flag anomalous financial transactions with minimal false positives.',
+      text: tr(
+        'The Fraud Detection System uses supervised ML, class-imbalance handling, and domain feature engineering in Python to flag anomalous financial transactions with minimal false positives.',
+        'Mfumo wa Fraud Detection unatumia supervised ML na feature engineering kwenye Python kugundua miamala yenye udanganyifu kwa usahihi.',
+        'Le système de détection de fraude utilise le ML supervisé et le rééquilibrage de classes sous Python pour repérer les transactions suspectes.'
+      ),
       actions: [
-        { label: 'Open Case Study', href: 'about.html?case=fraud-detection#projects' }
+        { label: tr('Open Case Study', 'Fungua Case Study', "Ouvrir l'Étude"), href: 'about.html?case=fraud-detection#projects' }
       ]
     };
   }
-  if (hasAny(['segment', 'cluster', 'kmeans', 'k-means'])) {
+
+  if (hasAny(['segment', 'cluster', 'kmeans', 'k-means', 'ugawaji'])) {
     return {
-      text: 'The Customer Segmentation Engine combines SQL behavioral aggregation with K-Means clustering to group customers into high-value, loyal, at-risk, and dormant personas.',
+      text: tr(
+        'The Customer Segmentation Engine combines SQL behavioral aggregation with K-Means clustering to group customers into high-value, loyal, at-risk, and dormant personas.',
+        'Mfumo wa Customer Segmentation unaunganisha SQL na K-Means clustering kupanga wateja kwenye makundi yenye manufaa kibiashara.',
+        'Le moteur de segmentation combine SQL et clustering K-Means pour répartir les clients en profils exploitables.'
+      ),
       actions: [
-        { label: 'Open Case Study', href: 'about.html?case=customer-segmentation#projects' }
+        { label: tr('Open Case Study', 'Fungua Case Study', "Ouvrir l'Étude"), href: 'about.html?case=customer-segmentation#projects' }
       ]
     };
   }
+
   if (hasAny(['hackathon', 'cloud web'])) {
     return {
-      text: 'Jimson has also built a Cloud-Native Full-Stack Web App (Flask REST API + AWS/Render/Vercel) and rapid Agile Hackathon prototypes for community and enterprise challenges.',
+      text: tr(
+        'Jimson has also built a Cloud-Native Full-Stack Web App (Flask REST API + AWS/Render/Vercel) and rapid Agile Hackathon prototypes for community and enterprise challenges.',
+        'Jimson pia amejenga Cloud Web Application (Flask REST API + AWS/Render/Vercel) na mifumo ya haraka ya Hackathon.',
+        'Jimson a également conçu une App Web Cloud (Flask REST API + AWS/Render/Vercel) et des prototypes agiles de Hackathon.'
+      ),
       actions: [
-        { label: 'View All Projects', href: 'about.html#projects' }
+        { label: tr('View All Projects', 'Angalia Miradi', 'Voir les Projets'), href: 'about.html#projects' }
       ]
     };
   }
 
-  // 7. General Projects & ML Pipeline
-  if (hasAny(['project', 'portfolio', 'miradi', 'pipeline']) || hasWord(['work', 'kazi'])) {
+  if (hasAny(['project', 'portfolio', 'miradi', 'pipeline', 'projets']) || hasWord(['work', 'kazi'])) {
     return {
-      text: isSwahili
-        ? 'Jimson amejenga miradi 7+: EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Tanzania Telecom Churn ML, Fraud Detection System, Customer Segmentation, Cloud Web App (Flask/AWS/Render), na Hackathon Prototypes.'
-        : 'Jimson has built 7+ projects across Data Science, Cloud, and Web Engineering: EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Tanzania Telecom Churn ML, Fraud Detection, Customer Segmentation, Cloud Web App (Flask/AWS/Render), and Hackathon Prototypes.',
+      text: tr(
+        'Jimson has built 7+ projects across Data Science, Cloud, and Web Engineering: EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Tanzania Telecom Churn ML, Fraud Detection, Customer Segmentation, Cloud Web App (Flask/AWS/Render), and Hackathon Prototypes.',
+        'Jimson amejenga miradi 7+: EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Tanzania Telecom Churn ML, Fraud Detection, Customer Segmentation, Cloud Web App (Flask/AWS/Render), na Hackathon Prototypes.',
+        'Jimson a réalisé 7+ projets : EGM MUSIC ACADEMY (live), Smart Landlord AI (live Gemini API), Churn Télécom Tanzanie ML, Détection de Fraude, Segmentation Client, App Web Cloud et Prototypes Hackathon.'
+      ),
       actions: [
-        { label: isSwahili ? 'Angalia Miradi Yote' : 'View All 7 Projects', href: 'about.html#projects' }
+        { label: tr('View All 7 Projects', 'Angalia Miradi Yote', 'Voir les 7 Projets'), href: 'about.html#projects' }
       ]
     };
   }
 
-  // 8. Working Process / Methodology, Ethos, Roadmap
-  if (hasAny(['process', 'methodology', 'how do you work', 'ethos', 'ethics', 'values', 'privacy', 'mchakato', 'maadili'])) {
+  if (hasAny(['process', 'methodology', 'how do you work', 'ethos', 'ethics', 'values', 'privacy', 'mchakato', 'maadili', 'méthodologie', 'éthique'])) {
     return {
-      text: isSwahili
-        ? 'Mfumo wake wa kazi una hatua 4: 01 Discovery → 02 Strategy → 03 Development → 04 Deployment, ukiongozwa na maadili matatu: Precision Driven (usahihi wa data), Value Centric (ROI ya biashara), na Ethics First (faragha na AI salama).'
-        : 'Jimson follows a 4-stage engineering process (01 Discovery → 02 Strategy → 03 Development → 04 Deployment) guided by 3 core values: Precision Driven, Value Centric (Business ROI), and Ethics First (data privacy & responsible AI).',
+      text: tr(
+        'Jimson follows a 4-stage engineering process (01 Discovery → 02 Strategy → 03 Development → 04 Deployment) guided by 3 core values: Precision Driven, Value Centric (Business ROI), and Ethics First (data privacy & responsible AI).',
+        'Mfumo wake wa kazi una hatua 4: 01 Uchunguzi → 02 Mkakati → 03 Ujenzi → 04 Uzinduzi, ukiongozwa na maadili matatu: Usahihi Kwanza, Thamani ya Biashara (ROI), na Maadili & Faragha.',
+        'Jimson suit un processus en 4 étapes (01 Découverte → 02 Stratégie → 03 Développement → 04 Déploiement) guidé par la précision, la valeur métier (ROI) et l’éthique IA.'
+      ),
       actions: [
-        { label: 'Home Overview', href: 'index.html' }
+        { label: tr('Home Overview', 'Nyumbani', 'Accueil'), href: 'index.html' }
       ]
     };
   }
 
-  if (hasAny(['roadmap', 'future', 'learning', 'spark', 'edge ai', 'big data', 'malengo'])) {
+  if (hasAny(['roadmap', 'future', 'learning', 'spark', 'edge ai', 'big data', 'malengo', 'feuille de route'])) {
     return {
-      text: isSwahili
-        ? 'Ramani yake ya 2026: GenAI & LLMs (Gemini & LangChain sasa), MLOps (model deployment & monitoring), na Big Data Ops (Apache Spark & real-time streaming).'
-        : '2026 Technical Roadmap: NOW — GenAI & LLMs (Gemini & LangChain); 2026 — MLOps (deployment & monitoring); NEXT — Big Data Ops (Apache Spark & high-throughput streaming).',
+      text: tr(
+        '2026 Technical Roadmap: NOW — GenAI & LLMs (Gemini & LangChain); 2026 — MLOps (deployment & monitoring); NEXT — Big Data Ops (Apache Spark & high-throughput streaming).',
+        'Ramani yake ya 2026: SASA — GenAI & LLMs (Gemini & LangChain); 2026 — MLOps (uzinduzi & ufuatiliaji); IJAYO — Big Data Ops (Apache Spark & uchakataji wa kasi).',
+        'Feuille de route 2026 : ACTUEL — GenAI & LLMs (Gemini & LangChain) ; 2026 — MLOps (déploiement & monitoring) ; ENSUITE — Big Data Ops (Apache Spark).'
+      ),
       actions: [
-        { label: 'View Roadmap', href: 'about.html' }
+        { label: tr('View Roadmap', 'Tazama Ramani', 'Voir la Feuille'), href: 'about.html' }
       ]
     };
   }
 
-  // 9. Who is Jimson / Location
-  if (hasAny(['who is', 'about jimson', 'location', 'where is', 'dar es salaam', 'tanzania', 'background', 'bio']) || hasWord(['who', 'nani', 'wapi', 'jimson'])) {
+  if (hasAny(['who is', 'about jimson', 'location', 'where is', 'dar es salaam', 'tanzania', 'background', 'bio', 'qui est']) || hasWord(['who', 'nani', 'wapi', 'jimson'])) {
     return {
-      text: isSwahili
-        ? 'Jimson John Kitinusa ni Data Scientist, GenAI & ML Engineer, na Cloud Architect anayepatikana Dar es Salaam, Tanzania (EAT / UTC+3). Anafanya kazi na timu za ndani na za kimataifa (remote) kwa Kiingereza, Kiswahili, na Kifaransa.'
-        : 'Jimson John Kitinusa is a Data Scientist, GenAI & ML Engineer, and Cloud Architect based in Dar es Salaam, Tanzania (UTC+3). He collaborates locally and globally across English, Kiswahili, and French teams.',
+      text: tr(
+        'Jimson John Kitinusa is a Data Scientist, GenAI & ML Engineer, and Cloud Architect based in Dar es Salaam, Tanzania (UTC+3). He collaborates locally and globally across English, Kiswahili, and French teams.',
+        'Jimson John Kitinusa ni Data Scientist, GenAI & ML Engineer, na Cloud Architect anayepatikana Dar es Salaam, Tanzania (EAT / UTC+3). Anafanya kazi na timu za ndani na za kimataifa (remote) kwa Kiingereza, Kiswahili, na Kifaransa.',
+        'Jimson John Kitinusa est Data Scientist, Ingénieur GenAI & ML et Architecte Cloud basé à Dar es Salaam, Tanzanie (UTC+3). Il collabore en anglais, kiswahili et français.'
+      ),
       actions: [
-        { label: 'Competencies', href: 'about.html' },
-        { label: 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
+        { label: tr('Competencies', 'Ujuzi & Miradi', 'Compétences'), href: 'about.html' },
+        { label: tr('Preview CV', 'Tazama CV', 'Aperçu CV'), cmd: 'open-cv' }
       ]
     };
   }
 
-  // 10. Languages
-  if (hasAny(['language', 'english', 'swahili', 'kiswahili', 'french', 'kifaransa', 'lugha'])) {
+  if (hasAny(['language', 'english', 'swahili', 'kiswahili', 'french', 'kifaransa', 'lugha', 'langues', 'français'])) {
     return {
-      text: isSwahili
-        ? 'Jimson anazungumza na kuandika kwa ufasaha lugha tatu: Kiingereza (Fluent), Kiswahili (Fluent), na Kifaransa (Fluent) — tayari kwa timu za kimataifa.'
-        : 'Jimson is fluent in three languages (speaking, reading, and writing): English, Kiswahili, and French — ideal for international and cross-regional teams.',
+      text: tr(
+        'Jimson is fluent in three languages (speaking, reading, and writing): English, Kiswahili, and French — ideal for international and cross-regional teams.',
+        'Jimson anazungumza na kuandika kwa ufasaha lugha tatu: Kiingereza (Fasaha), Kiswahili (Fasaha), na Kifaransa (Fasaha) — tayari kwa timu za kimataifa.',
+        'Jimson maîtrise couramment trois langues (parlé, lu, écrit) : l’anglais, le kiswahili et le français.'
+      ),
       actions: [
-        { label: 'View Competencies', href: 'about.html' }
+        { label: tr('View Competencies', 'Tazama Uwezo', 'Voir Compétences'), href: 'about.html' }
       ]
     };
   }
 
-  // 11. Skills & 2026 Tech Stack
-  if (hasAny(['skill', 'stack', 'tech', 'python', 'machine learning', 'genai', 'llm', 'gemini', 'langchain', 'rag', 'cloud', 'aws', 'docker', 'mlops', 'flask', 'fastapi', 'sql', 'mysql', 'postgres', 'firestore', 'stata', 'php', 'c++', 'ujuzi', 'soft skill'])) {
+  if (hasAny(['skill', 'stack', 'tech', 'python', 'machine learning', 'genai', 'llm', 'gemini', 'langchain', 'rag', 'cloud', 'aws', 'docker', 'mlops', 'flask', 'fastapi', 'sql', 'mysql', 'postgres', 'firestore', 'stata', 'php', 'c++', 'ujuzi', 'soft skill', 'compétences', 'competences'])) {
     return {
-      text: isSwahili
-        ? 'Ujuzi mkuu wa 2026: Python (Pandas, NumPy, Scikit-learn), GenAI & LLMs (Gemini, LangChain, RAG), Cloud & MLOps (AWS SageMaker/Lambda/S3, Docker, GitHub Actions, Render, Vercel), na Web/Database (Flask, FastAPI, MySQL, PostgreSQL, Firestore, Redis, R, Stata, PHP, C++).'
-        : '2026 Tech Stack: Python (Pandas, NumPy, Scikit-learn), GenAI & LLMs (Gemini, LangChain, RAG), Cloud & MLOps (AWS SageMaker/Lambda/S3, Docker, GitHub Actions, Render, Vercel), and Web/Database (Flask, FastAPI, MySQL, PostgreSQL, Firestore, Redis, R, Stata, PHP, C++).',
+      text: tr(
+        '2026 Tech Stack: Python (Pandas, NumPy, Scikit-learn), GenAI & LLMs (Gemini, LangChain, RAG), Cloud & MLOps (AWS SageMaker/Lambda/S3, Docker, GitHub Actions, Render, Vercel), and Web/Database (Flask, FastAPI, MySQL, PostgreSQL, Firestore, Redis, R, Stata, PHP, C++).',
+        'Ujuzi mkuu wa 2026: Python (Pandas, NumPy, Scikit-learn), GenAI & LLMs (Gemini, LangChain, RAG), Cloud & MLOps (AWS SageMaker/Lambda/S3, Docker, GitHub Actions, Render, Vercel), na Web/Hifadhidata (Flask, FastAPI, MySQL, PostgreSQL, Firestore, Redis, R, Stata, PHP, C++).',
+        'Stack 2026 : Python (Pandas, NumPy, Scikit-learn), GenAI & LLMs (Gemini, LangChain, RAG), Cloud & MLOps (AWS, Docker, GitHub Actions, Render, Vercel) et Web/BD (Flask, FastAPI, MySQL, PostgreSQL, Firestore, Redis, R, Stata, PHP, C++).'
+      ),
       actions: [
-        { label: 'Full Skill Matrix', href: 'about.html' }
-      ]
-    };
-  }
-  if (hasWord(['ai', 'ml'])) {
-    return {
-      text: isSwahili
-        ? 'Kwenye AI & ML, Jimson hutumia Python (Scikit-learn, Pandas, NumPy), Generative AI (Gemini API, LangChain, RAG), na MLOps kwa mifumo kama Smart Landlord AI, Telecom Churn, na Fraud Detection.'
-        : 'In AI & ML, Jimson builds with Python (Scikit-learn, Pandas, NumPy), Generative AI (Gemini API, LangChain, RAG), and MLOps across Smart Landlord AI, Telecom Churn, and Fraud Detection.',
-      actions: [
-        { label: 'View ML Explorer', href: 'about.html' }
+        { label: tr('Full Skill Matrix', 'Ujuzi Wote', 'Compétences'), href: 'about.html' }
       ]
     };
   }
 
-  // 12. Education, Experience, CRDB, Kinondoni, Hobbies, Referees
-  if (hasAny(['education', 'degree', 'eastc', 'school', 'university', 'moshi', 'kasita', 'chuo', 'elimu', 'experience', 'crdb', 'kinondoni', 'training', 'intern', 'cert', 'vyeti', 'uzoefu'])) {
+  if (hasWord(['ai', 'ml', 'ia'])) {
     return {
-      text: isSwahili
-        ? 'Jimson anasoma Shahada ya Data Science (BSc) katika Eastern Africa Statistical Training Centre (EASTC). Amefanya mafunzo kwa vitendo Kinondoni Municipal Council (Statistics Dept) na mafunzo ya kitaaluma CRDB Bank, pamoja na AWS Cloud Practitioner & Web Dev Bootcamps.'
-        : 'Jimson is pursuing a BSc in Data Science at Eastern Africa Statistical Training Centre (EASTC), completed Statistics Practical Training at Kinondoni Municipal Council and Professional Training at CRDB Bank, plus AWS Cloud Practitioner and Web Dev Bootcamps.',
+      text: tr(
+        'In AI & ML, Jimson builds with Python (Scikit-learn, Pandas, NumPy), Generative AI (Gemini API, LangChain, RAG), and MLOps across Smart Landlord AI, Telecom Churn, and Fraud Detection.',
+        'Kwenye AI & ML, Jimson hutumia Python (Scikit-learn, Pandas, NumPy), Generative AI (Gemini API, LangChain, RAG), na MLOps kwa mifumo kama Smart Landlord AI, Telecom Churn, na Fraud Detection.',
+        'En IA & ML, Jimson développe avec Python (Scikit-learn, Pandas, NumPy), GenAI (Gemini API, LangChain, RAG) et MLOps sur Smart Landlord AI, Churn Télécom et Détection de Fraude.'
+      ),
       actions: [
-        { label: 'Download CV (DOCX)', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
-        { label: 'Timeline & Certs', href: 'about.html' }
+        { label: tr('View ML Explorer', 'Mchunguzi wa ML', 'Explorateur ML'), href: 'about.html#ml-demo' }
+      ]
+    };
+  }
+
+  if (hasAny(['education', 'degree', 'eastc', 'school', 'university', 'moshi', 'kasita', 'chuo', 'elimu', 'experience', 'crdb', 'kinondoni', 'training', 'intern', 'cert', 'vyeti', 'uzoefu', 'expérience', 'formation'])) {
+    return {
+      text: tr(
+        'Jimson is pursuing a BSc in Data Science at Eastern Africa Statistical Training Centre (EASTC), completed Statistics Practical Training at Kinondoni Municipal Council and Professional Training at CRDB Bank, plus AWS Cloud Practitioner and Web Dev Bootcamps.',
+        'Jimson anasoma Shahada ya Data Science (BSc) katika Eastern Africa Statistical Training Centre (EASTC). Amefanya mafunzo kwa vitendo Manispaa ya Kinondoni (Idara ya Takwimu) na mafunzo ya kitaaluma Benki ya CRDB, pamoja na AWS Cloud Practitioner & Web Dev Bootcamps.',
+        "Jimson poursuit une Licence en Data Science à l'EASTC, avec un stage statistique au Conseil Municipal de Kinondoni, une formation professionnelle à CRDB Bank, AWS Cloud Practitioner et des bootcamps Web."
+      ),
+      actions: [
+        { label: tr('Preview CV (PDF)', 'Tazama CV (PDF)', 'Aperçu CV (PDF)'), cmd: 'open-cv' },
+        { label: tr('Timeline & Certs', 'Elimu & Vyeti', 'Parcours & Certs'), href: 'about.html' }
       ]
     };
   }
 
   if (hasAny(['hobby', 'hobbies', 'keyboard', 'interest', 'michezo', 'burudani'])) {
     return {
-      text: isSwahili
-        ? 'Nje ya coding na data, Jimson anapenda kupiga Keyboard (muziki), Sanaa (Arts), na kutazama filamu.'
-        : 'Outside of code and data, Jimson enjoys playing the keyboard, visual arts, and watching movies.'
+      text: tr(
+        'Outside of code and data, Jimson enjoys playing the keyboard, visual arts, and watching movies.',
+        'Nje ya coding na data, Jimson anapenda kupiga Keyboard (muziki), Sanaa (Arts), na kutazama filamu.',
+        'En dehors du code, Jimson apprécie jouer du clavier, les arts visuels et le cinéma.'
+      )
     };
   }
 
   if (hasAny(['referee', 'reference', 'mdhamini', 'wadhamini'])) {
     return {
-      text: isSwahili
-        ? 'Wadhamini wa kitaaluma na kikazi wa Jimson (kutoka EASTC na Consultant Agency) wameorodheshwa kwa ukamilifu ndani ya CV yake inayopakuliwa.'
-        : "Jimson's academic and professional referees (from EASTC and Consultant Agency) are included inside his downloadable Curriculum Vitae.",
+      text: tr(
+        "Jimson's academic and professional referees (from EASTC and Consultant Agency) are included inside his downloadable Curriculum Vitae.",
+        'Wadhamini wa kitaaluma na kikazi wa Jimson (kutoka EASTC na Consultant Agency) wameorodheshwa kwa ukamilifu ndani ya CV yake inayopakuliwa.',
+        'Les références académiques et professionnelles de Jimson figurent dans son Curriculum Vitae téléchargeable.'
+      ),
       actions: [
-        { label: 'Download CV (DOCX)', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
-      ]
-    };
-  }
-
-  // 13. CV / Resume
-  if (hasWord(['cv', 'resume']) || hasAny(['download'])) {
-    return {
-      text: isSwahili
-        ? 'Unaweza kutazama CV moja kwa moja hapa (na kuhifadhi kama PDF) au kupakua faili la DOCX!'
-        : "Preview Jimson's Curriculum Vitae right here (with Save as PDF) or download the DOCX file!",
-      actions: [
-        { label: isSwahili ? 'Tazama CV (PDF)' : 'Preview CV (PDF)', cmd: 'open-cv' },
         { label: 'Download DOCX', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
       ]
     };
   }
 
-  // 14. Contact / Hire / Pricing / WhatsApp / Email / GitHub / LinkedIn
-  if (hasAny(['contact', 'email', 'mail', 'whatsapp', 'phone', 'call', 'namba', 'simu', 'github', 'linkedin', 'hire', 'ajira', 'freelance', 'price', 'cost', 'bei', 'malipo', 'available', 'remote', 'mawasiliano', 'reach'])) {
+  if (hasWord(['cv', 'resume']) || hasAny(['download', 'pakua', 'télécharger', 'telecharger'])) {
     return {
-      text: isSwahili
-        ? 'Wasiliana na Jimson moja kwa moja: Email ni jimsonjohn014@gmail.com, WhatsApp ni +255 738 050 514, na GitHub ni github.com/whildady. Anapatikana kwa miradi ya freelance (bei kulingana na ukubwa wa mradi) na ajira (Dar es Salaam & Global Remote).'
-        : 'Reach Jimson directly: Email jimsonjohn014@gmail.com, WhatsApp +255 738 050 514, or GitHub github.com/whildady. Available for full-time roles, consulting (scoped per project), and remote collaborations!',
+      text: tr(
+        "Preview Jimson's Curriculum Vitae right here (with Save as PDF) or download the DOCX file!",
+        'Unaweza kutazama CV moja kwa moja hapa (na kuhifadhi kama PDF) au kupakua faili la DOCX!',
+        'Prévisualisez le CV de Jimson ici (avec enregistrement PDF) ou téléchargez le fichier DOCX !'
+      ),
       actions: [
-        { label: 'Copy Email', copy: 'jimsonjohn014@gmail.com' },
-        { label: 'WhatsApp Chat', href: 'https://wa.me/255738050514', external: true },
-        { label: 'Contact Form', href: 'contact.html' }
+        { label: tr('Preview CV (PDF)', 'Tazama CV (PDF)', 'Aperçu CV (PDF)'), cmd: 'open-cv' },
+        { label: 'Download DOCX', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
       ]
     };
   }
 
-  // 15. Strict & Honest Off-Topic Guardrail
+  if (hasAny(['contact', 'email', 'mail', 'whatsapp', 'phone', 'call', 'namba', 'simu', 'github', 'linkedin', 'hire', 'ajira', 'freelance', 'price', 'cost', 'bei', 'malipo', 'available', 'remote', 'mawasiliano', 'reach', 'contacter'])) {
+    return {
+      text: tr(
+        'Reach Jimson directly: Email jimsonjohn014@gmail.com, WhatsApp +255 738 050 514, or GitHub github.com/whildady. Available for full-time roles, consulting (scoped per project), and remote collaborations!',
+        'Wasiliana na Jimson moja kwa moja: Email ni jimsonjohn014@gmail.com, WhatsApp ni +255 738 050 514, na GitHub ni github.com/whildady. Anapatikana kwa miradi ya freelance na ajira (Dar es Salaam & Global Remote).',
+        'Contactez Jimson directement : jimsonjohn014@gmail.com, WhatsApp +255 738 050 514 ou GitHub github.com/whildady. Disponible pour postes, missions et télétravail.'
+      ),
+      actions: [
+        { label: tr('Copy Email', 'Nakili Email', 'Copier Email'), copy: 'jimsonjohn014@gmail.com' },
+        { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true },
+        { label: tr('Contact Form', 'Fomu ya Ujumbe', 'Formulaire'), href: 'contact.html' }
+      ]
+    };
+  }
+
   return {
-    text: isSwahili
-      ? `Samahani, swali hilo ("${raw}") halihusiani na portfolio au huduma za Jimson John. Mimi ni msaidizi maalumu wa portfolio yake pekee — tafadhali niulize kuhusu miradi yake (AI, Data Science, Cloud, Web), ujuzi, uzoefu (CRDB & Kinondoni), CV, kupima live API, au mawasiliano.`
-      : `Sorry, that topic ("${raw}") isn't related to Jimson John's portfolio or services. I'm dedicated strictly to Jimson's portfolio — please ask about his projects (AI, Data Science, Cloud, Web), skills, experience (CRDB Bank & Kinondoni), CV, live API check, or how to contact him.`,
+    text: tr(
+      `Sorry, that topic ("${raw}") isn't related to Jimson John's portfolio or services. I'm dedicated strictly to Jimson's portfolio — please ask about his projects (AI, Data Science, Cloud, Web), skills, experience (CRDB Bank & Kinondoni), CV, live API check, or how to contact him.`,
+      `Samahani, swali hilo ("${raw}") halihusiani na portfolio au huduma za Jimson John. Mimi ni msaidizi maalumu wa portfolio yake pekee — tafadhali niulize kuhusu miradi yake (AI, Data Science, Cloud, Web), ujuzi, uzoefu (CRDB & Kinondoni), CV, kupima live API, au mawasiliano.`,
+      `Désolé, ce sujet (« ${raw} ») ne concerne pas le portfolio ni les services de Jimson John. Je suis dédié uniquement à son portfolio — interrogez-moi sur ses projets, compétences, expérience (CRDB & Kinondoni), CV, test API ou contact.`
+    ),
     actions: [
-      { label: isSwahili ? 'Miradi (7)' : 'Projects (7)', href: 'about.html#projects' },
-      { label: isSwahili ? 'Pima Live API' : 'Ping Live API', cmd: 'ping-api' },
-      { label: isSwahili ? 'Pakua CV' : 'Download CV', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' },
+      { label: tr('Projects (7)', 'Miradi (7)', 'Projets (7)'), href: 'about.html#projects' },
+      { label: tr('Ping Live API', 'Pima Live API', 'Tester API'), cmd: 'ping-api' },
+      { label: tr('Preview CV', 'Tazama CV', 'Aperçu CV'), cmd: 'open-cv' },
       { label: 'Contact', href: 'contact.html' }
     ]
   };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const I18N = window.PORTFOLIO_I18N || { UI: { en: {} }, TYPED_ROLES: { en: [] }, ML_PIPELINES: { en: {} }, CASE_STUDIES: { en: {} }, CV_CONTENT: { en: {} }, CHURN_DEMO: { en: {} } };
+  const t = window.t || (k => k);
+  const getLang = window.getPortfolioLang || (() => 'en');
+
   const nav = document.querySelector('.main-nav');
   const toggle = document.querySelector('.nav-toggle');
   const progressBar = document.querySelector('.scroll-progress');
   const backToTop = document.querySelector('.back-to-top');
 
-  /* Neural particle background */
   initNeuralCanvas();
 
-  /* Cursor spotlight glow on cards */
   document.querySelectorAll('.service-card, .spotlight-card, .stat-card, .bento-card').forEach(card => {
     card.addEventListener('pointermove', e => {
       const rect = card.getBoundingClientRect();
@@ -773,31 +584,53 @@ document.addEventListener('DOMContentLoaded', () => {
   const homeApiStatus = document.getElementById('homeApiStatus');
   const homeApiLatency = document.getElementById('homeApiLatency');
   const homePingBtn = document.getElementById('homePingBtn');
+  let homeApiState = 'checking';
+  let homeApiVersion = '1.4.0';
+  let homeApiStatusText = 'Online';
+  let homeApiMs = '--';
+
+  function renderHomeApiText() {
+    if (!homeApiStatus) return;
+    if (homePingBtn && !homePingBtn.disabled) {
+      homePingBtn.textContent = t('bento_api_btn');
+    }
+    if (homeApiState === 'checking') {
+      homeApiStatus.textContent = t('bento_checking_render');
+      homeApiStatus.style.color = '#fbbf24';
+    } else if (homeApiState === 'online') {
+      homeApiStatus.textContent = `${homeApiStatusText} • v${homeApiVersion}`;
+      homeApiStatus.style.color = '#34d399';
+      if (homeApiLatency) homeApiLatency.textContent = homeApiMs + ' ms';
+    } else {
+      homeApiStatus.textContent = t('bento_waking');
+      homeApiStatus.style.color = '#fbbf24';
+      if (homeApiLatency) homeApiLatency.textContent = t('bento_retry');
+    }
+  }
+
   async function pingHomeApi() {
     if (!homeApiStatus) return;
     const t0 = performance.now();
+    homeApiState = 'checking';
     if (homePingBtn) {
       homePingBtn.disabled = true;
-      homePingBtn.textContent = 'Pinging...';
+      homePingBtn.textContent = t('bento_api_pinging');
     }
-    homeApiStatus.textContent = 'Checking Render...';
-    homeApiStatus.style.color = '#fbbf24';
+    renderHomeApiText();
     try {
       const res = await fetch('https://jimson-portfolio-api.onrender.com/api/status');
       const data = await res.json();
-      const ms = Math.round(performance.now() - t0);
-      homeApiStatus.textContent = (data.status || 'Online') + ' • v' + (data.version || '1.3.0');
-      homeApiStatus.style.color = '#34d399';
-      if (homeApiLatency) homeApiLatency.textContent = ms + ' ms';
+      homeApiMs = Math.round(performance.now() - t0);
+      homeApiStatusText = data.status || 'Online';
+      homeApiVersion = data.version || '1.4.0';
+      homeApiState = 'online';
     } catch {
-      homeApiStatus.textContent = 'Waking Up (Free Tier)';
-      homeApiStatus.style.color = '#fbbf24';
-      if (homeApiLatency) homeApiLatency.textContent = 'Retry';
+      homeApiState = 'waking';
     } finally {
       if (homePingBtn) {
         homePingBtn.disabled = false;
-        homePingBtn.textContent = 'Ping Live API';
       }
+      renderHomeApiText();
     }
   }
   if (homeApiStatus) pingHomeApi();
@@ -818,7 +651,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* Scroll: nav + progress + back-to-top */
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -829,7 +661,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backToTop) backToTop.classList.toggle('visible', scrollY > 500);
   });
 
-  /* Active nav on scroll */
   const sections = document.querySelectorAll('section[id], div[id].section-anchor');
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
 
@@ -846,7 +677,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* Initialize animated skill bars at 0 before intersection */
   document.querySelectorAll('.skill-bars[data-animate] .skill-bar-fill').forEach(bar => {
     if (!bar.dataset.width) {
       bar.dataset.width = bar.style.width || '0%';
@@ -854,7 +684,6 @@ document.addEventListener('DOMContentLoaded', () => {
     bar.style.width = '0%';
   });
 
-  /* Fade-in, staggered cascade, counter, and skill-bar observer */
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
@@ -889,7 +718,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.fade-in, .stagger-item, .skill-bars[data-animate], [data-counter]').forEach(el => observer.observe(el));
 
-  /* 60fps 3D Perspective Tilt + Magnetic Buttons + Ambient Cursor Aura (Desktop Fine Pointer Only) */
   if (isFinePointer && !prefersReducedMotion) {
     document.querySelectorAll('.hero-image-frame, .spotlight-card, .bento-card, .service-card, .project-card, .cert-card').forEach(card => {
       const maxDeg = card.classList.contains('hero-image-frame') ? 6 : 4.5;
@@ -948,16 +776,16 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(animateAura);
   }
 
-  /* Typing effect */
+  /* Typing effect (localized) */
   const typedEl = document.querySelector('.typed-text');
+  let roleIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
   if (typedEl) {
-    const roles = ['Data Scientist', 'GenAI & ML Engineer', 'Cloud Architect', 'Full-Stack Builder'];
-    let roleIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
-
     function typeLoop() {
-      const current = roles[roleIdx];
+      const roles = (I18N.TYPED_ROLES[getLang()] || I18N.TYPED_ROLES.en);
+      if (!roles.length) return;
+      const current = roles[roleIdx % roles.length];
       typedEl.textContent = deleting
         ? current.substring(0, charIdx--)
         : current.substring(0, charIdx++);
@@ -967,8 +795,9 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(typeLoop, 2000);
         return;
       }
-      if (deleting && charIdx === 0) {
+      if (deleting && charIdx <= 0) {
         deleting = false;
+        charIdx = 0;
         roleIdx = (roleIdx + 1) % roles.length;
       }
       setTimeout(typeLoop, deleting ? 40 : 80);
@@ -976,7 +805,6 @@ document.addEventListener('DOMContentLoaded', () => {
     typeLoop();
   }
 
-  /* Counter animation */
   function animateCounter(el) {
     if (el.dataset.counted) return;
     el.dataset.counted = 'true';
@@ -995,14 +823,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 30);
   }
 
-  /* Skill bars */
   function animateSkillBars(container) {
     container.querySelectorAll('.skill-bar-fill').forEach(bar => {
       bar.style.width = bar.dataset.width || bar.style.width;
     });
   }
 
-  /* Back to top */
   if (backToTop) {
     backToTop.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1048,13 +874,16 @@ document.addEventListener('DOMContentLoaded', () => {
     projectSearch.addEventListener('input', applyProjectFilters);
   }
 
-  /* Interactive ML Pipeline Explorer */
+  /* Interactive ML Pipeline Explorer (localized) */
   const mlTabs = document.querySelectorAll('.ml-tab');
   const mlStagesEl = document.getElementById('mlStageFlow');
   const mlSpecsEl = document.getElementById('mlSpecsGrid');
+  let activePipelineKey = 'churn';
 
   function renderMlPipeline(key) {
-    const data = ML_PIPELINES[key];
+    activePipelineKey = key || activePipelineKey;
+    const langSet = I18N.ML_PIPELINES[getLang()] || I18N.ML_PIPELINES.en;
+    const data = langSet[activePipelineKey];
     if (!data || !mlStagesEl || !mlSpecsEl) return;
 
     mlStagesEl.textContent = '';
@@ -1096,7 +925,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mlTabs.length && mlStagesEl && mlSpecsEl) {
     mlTabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        mlTabs.forEach(t => t.classList.remove('active'));
+        mlTabs.forEach(tbtn => tbtn.classList.remove('active'));
         tab.classList.add('active');
         renderMlPipeline(tab.dataset.pipeline);
       });
@@ -1104,9 +933,10 @@ document.addEventListener('DOMContentLoaded', () => {
     renderMlPipeline('churn');
   }
 
-  /* Case Study Modal Controller */
+  /* Case Study Modal Controller (localized) */
   const modalBackdrop = document.getElementById('caseModalBackdrop');
   let openCaseStudyFn = null;
+  let activeCaseKey = null;
   if (modalBackdrop) {
     const closeBtn = modalBackdrop.querySelector('.case-modal-close');
     const titleEl = document.getElementById('caseModalTitle');
@@ -1120,9 +950,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const liveLinkEl = document.getElementById('caseModalLive');
     const githubLinkEl = document.getElementById('caseModalGithub');
 
-    function openCaseStudy(key) {
-      const item = PROJECT_CASE_STUDIES[key];
-      if (!item) return;
+    function populateCaseStudy(key) {
+      const studies = I18N.CASE_STUDIES[getLang()] || I18N.CASE_STUDIES.en;
+      const item = studies[key];
+      if (!item) return false;
+      activeCaseKey = key;
 
       titleEl.textContent = item.title;
       categoryEl.textContent = item.category;
@@ -1136,7 +968,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Array.isArray(item.architecture) && item.architecture.length) {
           const heading = document.createElement('div');
           heading.className = 'case-arch-title';
-          heading.textContent = 'System Architecture Blueprint';
+          heading.textContent = t('modal_arch_bp');
 
           const flow = document.createElement('div');
           flow.className = 'case-arch-flow';
@@ -1171,7 +1003,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (githubLinkEl) {
         githubLinkEl.href = item.githubUrl || 'https://github.com/whildady';
       }
+      return true;
+    }
 
+    function openCaseStudy(key) {
+      if (!populateCaseStudy(key)) return;
       modalBackdrop.classList.add('open');
       modalBackdrop.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -1181,6 +1017,7 @@ document.addEventListener('DOMContentLoaded', () => {
     openCaseStudyFn = openCaseStudy;
 
     function closeCaseStudy() {
+      activeCaseKey = null;
       modalBackdrop.classList.remove('open');
       modalBackdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -1197,10 +1034,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target === modalBackdrop) closeCaseStudy();
     });
 
-    // Support ?case=<key> query param from Command Palette
     const params = new URLSearchParams(window.location.search);
     const reqCase = params.get('case');
-    if (reqCase && PROJECT_CASE_STUDIES[reqCase]) {
+    if (reqCase && (I18N.CASE_STUDIES.en[reqCase])) {
       setTimeout(() => openCaseStudy(reqCase), 250);
     }
 
@@ -1226,7 +1062,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-copy-email]').forEach(btn => {
     btn.addEventListener('click', () => {
       const email = btn.dataset.copyEmail;
-      if (email) copyTextWithToast(email, 'Email copied');
+      if (email) copyTextWithToast(email, t('toast_email_copied'));
     });
   });
 
@@ -1250,7 +1086,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       chip.classList.add('active');
       chip.setAttribute('aria-pressed', 'true');
-      const topic = chip.dataset.topic || chip.textContent.trim();
+      const topic = chip.textContent.trim();
       messageField.value = `[Topic: ${topic}]\n` + cleaned;
       messageField.focus();
     });
@@ -1266,13 +1102,157 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* Ask Jimson AI Assistant Floating Avatar & Drawer (dynamically injected once) */
+  /* Web CV Preview Modal + Print/Save as PDF (localized) */
+  const cvBackdrop = document.createElement('div');
+  cvBackdrop.id = 'cvModalBackdrop';
+  cvBackdrop.className = 'cv-modal-backdrop';
+  cvBackdrop.setAttribute('role', 'dialog');
+  cvBackdrop.setAttribute('aria-modal', 'true');
+  cvBackdrop.setAttribute('aria-label', 'Curriculum Vitae Preview');
+  document.body.appendChild(cvBackdrop);
+
+  function renderCvModal() {
+    const cv = I18N.CV_CONTENT[getLang()] || I18N.CV_CONTENT.en;
+    const wasOpen = cvBackdrop.classList.contains('open');
+    cvBackdrop.innerHTML = `
+      <div class="cv-modal">
+        <div class="cv-modal-toolbar">
+          <strong id="cvToolbarTitle"></strong>
+          <div class="cv-toolbar-actions">
+            <button type="button" id="cvPrintBtn" class="btn-primary" style="padding:0.45rem 0.9rem;font-size:0.8rem;"></button>
+            <a href="assets/docs/Jimson-John-CV.docx" download="Jimson-John-CV.docx" class="bento-mini-btn" id="cvDlBtn"></a>
+            <button type="button" id="cvCloseBtn" class="case-modal-close" aria-label="Close CV preview">&times;</button>
+          </div>
+        </div>
+        <div class="cv-sheet-scroll">
+          <article class="cv-sheet">
+            <header class="cv-sheet-header">
+              <h2 id="cvName"></h2>
+              <div class="cv-sheet-role" id="cvRole"></div>
+              <div class="cv-sheet-meta">
+                <span id="cvLoc"></span>
+                <span>Email: jimsonjohn014@gmail.com</span>
+                <span>WhatsApp: +255 738 050 514</span>
+                <span>GitHub: github.com/whildady</span>
+              </div>
+            </header>
+
+            <section class="cv-sheet-section">
+              <h3 id="cvSecProfile"></h3>
+              <p id="cvProfile"></p>
+            </section>
+
+            <section class="cv-sheet-section">
+              <h3 id="cvSecExp"></h3>
+              <ul>
+                <li><strong id="cvExp1T"></strong> <span id="cvExp1D"></span></li>
+                <li><strong id="cvExp2T"></strong> <span id="cvExp2D"></span></li>
+              </ul>
+            </section>
+
+            <div class="cv-sheet-grid">
+              <section class="cv-sheet-section">
+                <h3 id="cvSecEdu"></h3>
+                <ul>
+                  <li><strong id="cvEdu1T"></strong> <span id="cvEdu1D"></span></li>
+                  <li id="cvEdu2"></li>
+                </ul>
+              </section>
+              <section class="cv-sheet-section">
+                <h3 id="cvSecLang"></h3>
+                <ul>
+                  <li id="cvLang1"></li>
+                  <li id="cvLang2"></li>
+                  <li id="cvLang3"></li>
+                </ul>
+              </section>
+            </div>
+
+            <section class="cv-sheet-section">
+              <h3 id="cvSecStack"></h3>
+              <div class="cv-sheet-tags">
+                <span>Python (Pandas, NumPy, Scikit-learn)</span><span>Gemini AI / LangChain / RAG</span>
+                <span>AWS (SageMaker, Lambda, S3)</span><span>Flask &amp; FastAPI</span>
+                <span>MySQL / PostgreSQL / Firestore</span><span>R &amp; Stata</span>
+                <span>Docker &amp; MLOps</span><span>HTML5 / CSS3 / JS / PHP / C++</span>
+              </div>
+            </section>
+
+            <section class="cv-sheet-section" style="margin-bottom:0;">
+              <h3 id="cvSecProj"></h3>
+              <ul>
+                <li><strong id="cvP1T"></strong> <span id="cvP1D"></span></li>
+                <li><strong id="cvP2T"></strong> <span id="cvP2D"></span></li>
+                <li><strong id="cvP3T"></strong> <span id="cvP3D"></span></li>
+                <li><strong id="cvP4T"></strong> <span id="cvP4D"></span></li>
+              </ul>
+            </section>
+          </article>
+        </div>
+      </div>
+    `;
+
+    const set = (id, val) => { const el = cvBackdrop.querySelector('#' + id); if (el) el.textContent = val; };
+    set('cvToolbarTitle', cv.toolbarTitle);
+    set('cvPrintBtn', cv.printBtn);
+    set('cvDlBtn', cv.dlBtn);
+    set('cvName', cv.name);
+    set('cvRole', cv.role);
+    set('cvLoc', cv.loc);
+    set('cvSecProfile', cv.secProfile);
+    set('cvProfile', cv.profile);
+    set('cvSecExp', cv.secExp);
+    set('cvExp1T', cv.exp1Title);
+    set('cvExp1D', cv.exp1Desc);
+    set('cvExp2T', cv.exp2Title);
+    set('cvExp2D', cv.exp2Desc);
+    set('cvSecEdu', cv.secEdu);
+    set('cvEdu1T', cv.edu1Title);
+    set('cvEdu1D', cv.edu1Desc);
+    set('cvEdu2', cv.edu2);
+    set('cvSecLang', cv.secLang);
+    set('cvLang1', cv.lang1);
+    set('cvLang2', cv.lang2);
+    set('cvLang3', cv.lang3);
+    set('cvSecStack', cv.secStack);
+    set('cvSecProj', cv.secProj);
+    set('cvP1T', cv.proj1Title);
+    set('cvP1D', cv.proj1Desc);
+    set('cvP2T', cv.proj2Title);
+    set('cvP2D', cv.proj2Desc);
+    set('cvP3T', cv.proj3Title);
+    set('cvP3D', cv.proj3Desc);
+    set('cvP4T', cv.proj4Title);
+    set('cvP4D', cv.proj4Desc);
+
+    cvBackdrop.querySelector('#cvCloseBtn').addEventListener('click', closeCvModal);
+    cvBackdrop.querySelector('#cvPrintBtn').addEventListener('click', () => window.print());
+    if (wasOpen) cvBackdrop.classList.add('open');
+  }
+
+  function openCvModal() {
+    cvBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCvModal() {
+    cvBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  renderCvModal();
+  cvBackdrop.addEventListener('click', e => {
+    if (e.target === cvBackdrop) closeCvModal();
+  });
+  document.querySelectorAll('[data-open-cv]').forEach(btn => {
+    btn.addEventListener('click', openCvModal);
+  });
+
+  /* Ask Jimson AI Assistant Floating Avatar & Drawer (localized) */
   const aiLauncherWrap = document.createElement('div');
   aiLauncherWrap.className = 'ai-launcher-wrap';
 
   const aiGreeting = document.createElement('div');
   aiGreeting.className = 'ai-greeting-bubble';
-  aiGreeting.textContent = 'Hi! Ask me anything';
 
   const aiLauncher = document.createElement('button');
   aiLauncher.type = 'button';
@@ -1289,8 +1269,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <span class="ai-online-dot" aria-hidden="true"></span>
     </span>
     <span class="ai-launcher-text">
-      <span class="ai-launcher-title">Ask Jimson AI</span>
-      <span class="ai-launcher-sub">Online &bull; Tap to chat</span>
+      <span class="ai-launcher-title" id="aiLauncherTitle"></span>
+      <span class="ai-launcher-sub" id="aiLauncherSub"></span>
     </span>
   `;
 
@@ -1305,29 +1285,29 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="ai-drawer-identity">
         <img src="assets/images/profile1.jpg" alt="Jimson John" class="ai-drawer-avatar" width="32" height="32">
         <div>
-          <strong>Ask Jimson AI</strong>
-          <span class="ai-drawer-sub">AI Portfolio Twin &bull; Online</span>
+          <strong id="aiDrawerTitle"></strong>
+          <span class="ai-drawer-sub" id="aiDrawerSub"></span>
         </div>
       </div>
       <div class="ai-header-actions">
-        <button type="button" id="aiClearBtn" class="ai-clear-btn" title="Clear conversation" aria-label="Clear conversation">Clr</button>
+        <button type="button" id="aiClearBtn" class="ai-clear-btn" title="Clear conversation" aria-label="Clear conversation"></button>
         <button type="button" class="case-modal-close" style="width:28px;height:28px;font-size:1rem;" aria-label="Close assistant">&times;</button>
       </div>
     </div>
     <div class="ai-messages" id="aiMessages">
-      <div class="ai-msg bot">Hello / Mambo! Ask me anything about Jimson’s projects, 2026 AI &amp; Cloud skills, CRDB/Kinondoni experience, live Render API, or CV. (Off-topic questions outside his portfolio will be declined.)</div>
+      <div class="ai-msg bot" id="aiWelcomeMsg"></div>
     </div>
     <div class="ai-chips">
-      <button type="button" class="ai-chip" data-ask="Hi!">Say Hi</button>
-      <button type="button" class="ai-chip" data-ask="Why hire Jimson?">Why Hire Jimson?</button>
-      <button type="button" class="ai-chip" data-ask="Ping live API">Ping Live API</button>
-      <button type="button" class="ai-chip" data-ask="Top projects?">Top Projects</button>
-      <button type="button" class="ai-chip" data-ask="Download CV">Download CV</button>
-      <button type="button" class="ai-chip" data-ask="How to contact?">Contact</button>
+      <button type="button" class="ai-chip" id="aiChipHi" data-ask-key="hi"></button>
+      <button type="button" class="ai-chip" id="aiChipWhy" data-ask-key="why"></button>
+      <button type="button" class="ai-chip" id="aiChipApi" data-ask-key="api"></button>
+      <button type="button" class="ai-chip" id="aiChipProj" data-ask-key="proj"></button>
+      <button type="button" class="ai-chip" id="aiChipCv" data-ask-key="cv"></button>
+      <button type="button" class="ai-chip" id="aiChipContact" data-ask-key="contact"></button>
     </div>
     <form class="ai-input-row" id="aiForm">
-      <input type="text" id="aiInput" placeholder="Ask about skills, projects, API, CV..." autocomplete="off">
-      <button type="submit">Send</button>
+      <input type="text" id="aiInput" autocomplete="off">
+      <button type="submit" id="aiSendBtn"></button>
     </form>
   `;
 
@@ -1339,11 +1319,44 @@ document.addEventListener('DOMContentLoaded', () => {
   const aiClose = aiDrawer.querySelector('.case-modal-close');
   const aiClearBtn = aiDrawer.querySelector('#aiClearBtn');
 
+  function syncAiStaticText() {
+    aiGreeting.textContent = t('ai_greeting_bubble');
+    const lTitle = aiLauncher.querySelector('#aiLauncherTitle');
+    const lSub = aiLauncher.querySelector('#aiLauncherSub');
+    if (lTitle) lTitle.textContent = t('ai_title');
+    if (lSub) lSub.textContent = t('ai_sub');
+
+    const dTitle = aiDrawer.querySelector('#aiDrawerTitle');
+    const dSub = aiDrawer.querySelector('#aiDrawerSub');
+    const wMsg = aiDrawer.querySelector('#aiWelcomeMsg');
+    const sBtn = aiDrawer.querySelector('#aiSendBtn');
+    if (dTitle) dTitle.textContent = t('ai_title');
+    if (dSub) dSub.textContent = t('ai_drawer_sub');
+    if (aiClearBtn) aiClearBtn.textContent = t('ai_clr');
+    if (wMsg) wMsg.textContent = t('ai_welcome');
+    if (aiInput) aiInput.placeholder = t('ai_ph');
+    if (sBtn) sBtn.textContent = t('ai_send');
+
+    const chipMap = [
+      ['#aiChipHi', 'ai_chip_hi'],
+      ['#aiChipWhy', 'ai_chip_why'],
+      ['#aiChipApi', 'ai_chip_api'],
+      ['#aiChipProj', 'ai_chip_proj'],
+      ['#aiChipCv', 'ai_chip_cv'],
+      ['#aiChipContact', 'ai_chip_contact']
+    ];
+    chipMap.forEach(([sel, key]) => {
+      const el = aiDrawer.querySelector(sel);
+      if (el) el.textContent = t(key);
+    });
+  }
+
   function clearAiChat() {
     aiMessages.textContent = '';
     const welcome = document.createElement('div');
     welcome.className = 'ai-msg bot';
-    welcome.textContent = 'Chat cleared! Ask me about Jimson’s projects, 2026 skills, experience, live API status, or CV.';
+    welcome.id = 'aiWelcomeMsg';
+    welcome.textContent = t('ai_cleared');
     aiMessages.appendChild(welcome);
   }
 
@@ -1355,9 +1368,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('https://jimson-portfolio-api.onrender.com/api/status');
       const data = await res.json();
       const ms = Math.round(performance.now() - t0);
-      statusMsg.textContent = `Render API is ${data.status || 'Online'} (v${data.version || '1.3.0'}) • Response latency: ${ms} ms.`;
+      statusMsg.textContent = t('ai_ping_live')
+        .replace('{status}', data.status || 'Online')
+        .replace('{ver}', data.version || '1.4.0')
+        .replace('{ms}', String(ms));
     } catch {
-      statusMsg.textContent = 'Render API free-tier instance is currently waking up (~30s). Try pinging again in a moment.';
+      statusMsg.textContent = t('ai_ping_wake');
     }
     aiMessages.appendChild(statusMsg);
     aiMessages.scrollTop = aiMessages.scrollHeight;
@@ -1395,14 +1411,14 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.type = 'button';
           btn.className = 'ai-action-link';
           btn.textContent = act.label;
-          btn.addEventListener('click', () => copyTextWithToast(act.copy, 'Email copied'));
+          btn.addEventListener('click', () => copyTextWithToast(act.copy, t('toast_email_copied')));
           row.appendChild(btn);
         } else if (act.cmd === 'ping-api') {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'ai-action-link';
           btn.textContent = act.label;
-          btn.addEventListener('click', () => sendAiQuery('Ping live API'));
+          btn.addEventListener('click', () => sendAiQuery(t('ai_chip_api')));
           row.appendChild(btn);
         } else if (act.cmd === 'open-cv') {
           const btn = document.createElement('button');
@@ -1431,7 +1447,7 @@ document.addEventListener('DOMContentLoaded', () => {
     aiMessages.scrollTop = aiMessages.scrollHeight;
 
     if (res.effect === 'copy-email') {
-      copyTextWithToast('jimsonjohn014@gmail.com', 'Email copied');
+      copyTextWithToast('jimsonjohn014@gmail.com', t('toast_email_copied'));
     } else if (res.effect === 'open-search') {
       setTimeout(openCmd, 150);
     } else if (res.effect === 'ping-api') {
@@ -1462,15 +1478,13 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Try live Gemini endpoint on Render (3.5s timeout), fall back cleanly to local AI brain
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 3500);
-      const activeLang = document.documentElement.getAttribute('lang') || 'en';
       const resp = await fetch('https://jimson-portfolio-api.onrender.com/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: clean, lang: activeLang }),
+        body: JSON.stringify({ message: clean, lang: getLang() }),
         signal: controller.signal
       });
       clearTimeout(timer);
@@ -1478,7 +1492,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await resp.json();
         if (data && data.status === 'ok' && data.reply) {
           typing.remove();
-          renderBotReply({ text: data.reply, actions: localRes.actions }, 'Powered by Gemini Live API');
+          renderBotReply({ text: data.reply, actions: localRes.actions }, t('ai_gemini_tag'));
           return;
         }
       }
@@ -1513,7 +1527,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   if (aiClose) aiClose.addEventListener('click', () => setAiOpen(false));
   aiDrawer.querySelectorAll('.ai-chip').forEach(ch => {
-    ch.addEventListener('click', () => sendAiQuery(ch.dataset.ask || ch.textContent));
+    ch.addEventListener('click', () => sendAiQuery(ch.textContent));
   });
   aiForm.addEventListener('submit', e => {
     e.preventDefault();
@@ -1521,29 +1535,31 @@ document.addEventListener('DOMContentLoaded', () => {
     aiInput.value = '';
   });
 
-  /* Command Palette (Ctrl+K / Cmd+K) */
-  const COMMANDS = [
-    { label: 'Go to Home', tag: 'Page', action: () => { window.location.href = 'index.html'; } },
-    { label: 'Go to Competencies & Projects', tag: 'Page', action: () => { window.location.href = 'about.html'; } },
-    { label: 'Go to Contact Page', tag: 'Page', action: () => { window.location.href = 'contact.html'; } },
-    { label: 'Preview CV (Web / Save as PDF)', tag: 'CV', action: () => openCvModal() },
-    { label: 'Download Jimson John CV (DOCX)', tag: 'CV', action: () => { const a = document.createElement('a'); a.href = 'assets/docs/Jimson-John-CV.docx'; a.download = 'Jimson-John-CV.docx'; a.click(); } },
-    { label: 'Copy Email (jimsonjohn014@gmail.com)', tag: 'Action', action: () => copyTextWithToast('jimsonjohn014@gmail.com', 'Email copied') },
-    { label: 'Chat on WhatsApp (+255 738 050 514)', tag: 'External', action: () => window.open('https://wa.me/255738050514', '_blank', 'noopener,noreferrer') },
-    { label: 'Open GitHub (github.com/whildady)', tag: 'External', action: () => window.open('https://github.com/whildady', '_blank', 'noopener,noreferrer') },
-    { label: 'Open Ask Jimson AI Assistant', tag: 'AI', action: () => setAiOpen(true) },
-    { label: 'Case Study: EGM MUSIC ACADEMY', tag: 'Project', action: () => openCaseOrGo('egm-music') },
-    { label: 'Case Study: Smart Landlord AI', tag: 'Project', action: () => openCaseOrGo('smart-landlord') },
-    { label: 'Case Study: Tanzania Telecom Churn ML', tag: 'Project', action: () => openCaseOrGo('telecom-churn') },
-    { label: 'Case Study: Fraud Detection System', tag: 'Project', action: () => openCaseOrGo('fraud-detection') }
-  ];
-
+  /* Command Palette (Ctrl+K / Cmd+K, localized) */
   function openCaseOrGo(key) {
     if (openCaseStudyFn) {
       openCaseStudyFn(key);
     } else {
       window.location.href = 'about.html?case=' + encodeURIComponent(key) + '#projects';
     }
+  }
+
+  function getCommands() {
+    return [
+      { label: t('cmd_go_home'), tag: t('cmd_tag_page'), action: () => { window.location.href = 'index.html'; } },
+      { label: t('cmd_go_comp'), tag: t('cmd_tag_page'), action: () => { window.location.href = 'about.html'; } },
+      { label: t('cmd_go_contact'), tag: t('cmd_tag_page'), action: () => { window.location.href = 'contact.html'; } },
+      { label: t('cmd_prev_cv'), tag: t('cmd_tag_cv'), action: () => openCvModal() },
+      { label: t('cmd_dl_cv'), tag: t('cmd_tag_cv'), action: () => { const a = document.createElement('a'); a.href = 'assets/docs/Jimson-John-CV.docx'; a.download = 'Jimson-John-CV.docx'; a.click(); } },
+      { label: t('cmd_copy_email'), tag: t('cmd_tag_action'), action: () => copyTextWithToast('jimsonjohn014@gmail.com', t('toast_email_copied')) },
+      { label: t('cmd_wa'), tag: t('cmd_tag_ext'), action: () => window.open('https://wa.me/255738050514', '_blank', 'noopener,noreferrer') },
+      { label: t('cmd_gh'), tag: t('cmd_tag_ext'), action: () => window.open('https://github.com/whildady', '_blank', 'noopener,noreferrer') },
+      { label: t('cmd_ai'), tag: t('cmd_tag_ai'), action: () => setAiOpen(true) },
+      { label: t('cmd_case_egm'), tag: t('cmd_tag_proj'), action: () => openCaseOrGo('egm-music') },
+      { label: t('cmd_case_landlord'), tag: t('cmd_tag_proj'), action: () => openCaseOrGo('smart-landlord') },
+      { label: t('cmd_case_churn'), tag: t('cmd_tag_proj'), action: () => openCaseOrGo('telecom-churn') },
+      { label: t('cmd_case_fraud'), tag: t('cmd_tag_proj'), action: () => openCaseOrGo('fraud-detection') }
+    ];
   }
 
   const cmdBackdrop = document.createElement('div');
@@ -1555,14 +1571,14 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="cmd-modal">
       <div class="cmd-input-wrap">
         <span style="color:#34d399;font-family:'Roboto Mono',monospace;">&gt;_</span>
-        <input type="text" class="cmd-input" id="cmdInput" placeholder="Search pages, projects, CV, contact...">
+        <input type="text" class="cmd-input" id="cmdInput">
         <span class="kbd-hint">ESC</span>
         <button type="button" class="cmd-close-btn" aria-label="Close search">&times;</button>
       </div>
       <div class="cmd-list" id="cmdList"></div>
       <div class="cmd-footer">
-        <span>↑↓ Navigate &bull; Enter Open</span>
-        <span>Jimson Portfolio 2026</span>
+        <span id="cmdNavHint"></span>
+        <span id="cmdBrand"></span>
       </div>
     </div>
   `;
@@ -1571,8 +1587,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const cmdInput = cmdBackdrop.querySelector('#cmdInput');
   const cmdList = cmdBackdrop.querySelector('#cmdList');
   const cmdCloseBtn = cmdBackdrop.querySelector('.cmd-close-btn');
-  let filteredCmds = COMMANDS.slice();
+  const cmdNavHint = cmdBackdrop.querySelector('#cmdNavHint');
+  const cmdBrand = cmdBackdrop.querySelector('#cmdBrand');
+  let filteredCmds = getCommands();
   let selectedIdx = 0;
+
+  function syncCmdStaticText() {
+    if (cmdInput) cmdInput.placeholder = t('cmd_ph');
+    if (cmdNavHint) cmdNavHint.textContent = t('cmd_nav_hint');
+    if (cmdBrand) cmdBrand.textContent = t('cmd_brand');
+  }
 
   function renderCmdList() {
     cmdList.textContent = '';
@@ -1581,7 +1605,7 @@ document.addEventListener('DOMContentLoaded', () => {
       empty.style.padding = '1rem';
       empty.style.color = '#94a3b8';
       empty.style.fontSize = '0.85rem';
-      empty.textContent = 'No matching commands.';
+      empty.textContent = t('cmd_empty');
       cmdList.appendChild(empty);
       return;
     }
@@ -1607,9 +1631,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function openCmd() {
+    syncCmdStaticText();
     cmdBackdrop.classList.add('open');
     cmdInput.value = '';
-    filteredCmds = COMMANDS.slice();
+    filteredCmds = getCommands();
     selectedIdx = 0;
     renderCmdList();
     setTimeout(() => cmdInput.focus(), 20);
@@ -1631,7 +1656,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   cmdInput.addEventListener('input', () => {
     const q = cmdInput.value.trim().toLowerCase();
-    filteredCmds = COMMANDS.filter(c => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+    filteredCmds = getCommands().filter(c => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
     selectedIdx = 0;
     renderCmdList();
   });
@@ -1662,151 +1687,16 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (e.key === 'Escape') {
       if (cmdBackdrop.classList.contains('open')) closeCmd();
       if (aiDrawer.classList.contains('open')) setAiOpen(false);
+      if (cvBackdrop.classList.contains('open')) closeCvModal();
     }
   });
 
-  /* Web CV Preview Modal + Print/Save as PDF */
-  const cvBackdrop = document.createElement('div');
-  cvBackdrop.id = 'cvModalBackdrop';
-  cvBackdrop.className = 'cv-modal-backdrop';
-  cvBackdrop.setAttribute('role', 'dialog');
-  cvBackdrop.setAttribute('aria-modal', 'true');
-  cvBackdrop.setAttribute('aria-label', 'Curriculum Vitae Preview');
-  cvBackdrop.innerHTML = `
-    <div class="cv-modal">
-      <div class="cv-modal-toolbar">
-        <strong>Curriculum Vitae &mdash; Jimson John Kitinusa</strong>
-        <div class="cv-toolbar-actions">
-          <button type="button" id="cvPrintBtn" class="btn-primary" style="padding:0.45rem 0.9rem;font-size:0.8rem;">Print / Save as PDF</button>
-          <a href="assets/docs/Jimson-John-CV.docx" download="Jimson-John-CV.docx" class="bento-mini-btn">Download DOCX</a>
-          <button type="button" id="cvCloseBtn" class="case-modal-close" aria-label="Close CV preview">&times;</button>
-        </div>
-      </div>
-      <div class="cv-sheet-scroll">
-        <article class="cv-sheet">
-          <header class="cv-sheet-header">
-            <h2>JIMSON JOHN KITINUSA</h2>
-            <div class="cv-sheet-role">Data Scientist &bull; GenAI &amp; ML Engineer &bull; Cloud Architect</div>
-            <div class="cv-sheet-meta">
-              <span>Dar es Salaam, Tanzania (EAT / UTC+3)</span>
-              <span>Email: jimsonjohn014@gmail.com</span>
-              <span>WhatsApp: +255 738 050 514</span>
-              <span>GitHub: github.com/whildady</span>
-            </div>
-          </header>
-
-          <section class="cv-sheet-section">
-            <h3>Professional Profile</h3>
-            <p>Dedicated Data Science scholar and full-stack cloud builder combining statistical modeling, machine learning, Generative AI (Gemini / RAG), and production web APIs to turn complex data into measurable business value.</p>
-          </section>
-
-          <section class="cv-sheet-section">
-            <h3>Experience &amp; Practical Training</h3>
-            <ul>
-              <li><strong>Statistics Practical Training &mdash; Kinondoni Municipal Council:</strong> Collected, cleaned, validated, and analyzed municipal datasets under the Statistics Department to support statistical reporting and evidence-based planning.</li>
-              <li><strong>Professional Training &mdash; CRDB Bank (2024):</strong> Gained hands-on enterprise experience in data collection, validation, analytical reporting, and decision support.</li>
-            </ul>
-          </section>
-
-          <div class="cv-sheet-grid">
-            <section class="cv-sheet-section">
-              <h3>Education</h3>
-              <ul>
-                <li><strong>BSc. Data Science</strong> &mdash; Eastern Africa Statistical Training Centre (EASTC)</li>
-                <li><strong>AWS Cloud Practitioner &amp; Full-Stack Web Dev Bootcamps</strong> (2024&ndash;2025)</li>
-              </ul>
-            </section>
-            <section class="cv-sheet-section">
-              <h3>Languages</h3>
-              <ul>
-                <li><strong>English</strong> &mdash; Fluent (Speaking, Reading, Writing)</li>
-                <li><strong>Kiswahili</strong> &mdash; Fluent (Speaking, Reading, Writing)</li>
-                <li><strong>French</strong> &mdash; Fluent (Speaking, Reading, Writing)</li>
-              </ul>
-            </section>
-          </div>
-
-          <section class="cv-sheet-section">
-            <h3>Core Technical Stack</h3>
-            <div class="cv-sheet-tags">
-              <span>Python (Pandas, NumPy, Scikit-learn)</span><span>Gemini AI / LangChain / RAG</span>
-              <span>AWS (SageMaker, Lambda, S3)</span><span>Flask &amp; FastAPI</span>
-              <span>MySQL / PostgreSQL / Firestore</span><span>R &amp; Stata</span>
-              <span>Docker &amp; MLOps</span><span>HTML5 / CSS3 / JS / PHP / C++</span>
-            </div>
-          </section>
-
-          <section class="cv-sheet-section" style="margin-bottom:0;">
-            <h3>Key Engineering Projects</h3>
-            <ul>
-              <li><strong>EGM MUSIC ACADEMY:</strong> Live EdTech management platform with Google Firestore real-time synchronization.</li>
-              <li><strong>Smart Landlord AI:</strong> Live PropTech platform integrating Gemini API &amp; Firebase for automated property document parsing.</li>
-              <li><strong>Tanzania Telecom Customer Churn Prediction:</strong> Supervised ML pipeline using Python, Scikit-learn, and MySQL.</li>
-              <li><strong>Fraud Detection &amp; Customer Segmentation:</strong> Anomaly detection and K-Means RFM clustering solutions.</li>
-            </ul>
-          </section>
-        </article>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(cvBackdrop);
-
-  function openCvModal() {
-    cvBackdrop.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeCvModal() {
-    cvBackdrop.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  cvBackdrop.querySelector('#cvCloseBtn').addEventListener('click', closeCvModal);
-  cvBackdrop.querySelector('#cvPrintBtn').addEventListener('click', () => window.print());
-  cvBackdrop.addEventListener('click', e => {
-    if (e.target === cvBackdrop) closeCvModal();
-  });
-  document.querySelectorAll('[data-open-cv]').forEach(btn => {
-    btn.addEventListener('click', openCvModal);
-  });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && cvBackdrop.classList.contains('open')) closeCvModal();
-  });
-
-  /* Trilingual Switcher (EN | SW | FR) */
-  function applyLanguage(lang) {
-    const chosen = TRANSLATIONS[lang] ? lang : 'en';
-    const dict = TRANSLATIONS[chosen];
-    document.documentElement.setAttribute('lang', chosen);
-    try { localStorage.setItem('portfolio-lang', chosen); } catch {}
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.dataset.i18n;
-      if (dict[key]) el.textContent = dict[key];
-    });
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      const isAct = btn.dataset.lang === chosen;
-      btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-pressed', String(isAct));
-    });
-  }
-
-  let initialLang = 'en';
-  try { initialLang = localStorage.getItem('portfolio-lang') || 'en'; } catch {}
-  applyLanguage(initialLang);
-
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      applyLanguage(btn.dataset.lang);
-      const labels = { en: 'English selected', sw: 'Kiswahili kimechaguliwa', fr: 'Français sélectionné' };
-      showToast(labels[btn.dataset.lang] || 'Language updated');
-    });
-  });
-
-  /* Live Interactive Telecom Churn ML Simulator (about.html) */
+  /* Live Interactive Telecom Churn ML Simulator (localized) */
   const mlSpend = document.getElementById('mlSpend');
   const mlTenure = document.getElementById('mlTenure');
   const mlCalls = document.getElementById('mlCalls');
   const mlDrops = document.getElementById('mlDrops');
+  let updateChurnDemoFn = null;
 
   if (mlSpend && mlTenure && mlCalls && mlDrops) {
     const mlSpendVal = document.getElementById('mlSpendVal');
@@ -1825,17 +1715,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateChurnDemo() {
+      const cd = I18N.CHURN_DEMO[getLang()] || I18N.CHURN_DEMO.en;
       const spend = Number(mlSpend.value);
       const tenure = Number(mlTenure.value);
       const calls = Number(mlCalls.value);
       const drops = Number(mlDrops.value);
 
       if (mlSpendVal) mlSpendVal.textContent = spend.toLocaleString() + ' TZS';
-      if (mlTenureVal) mlTenureVal.textContent = tenure + ' mo';
-      if (mlCallsVal) mlCallsVal.textContent = calls + ' calls';
+      if (mlTenureVal) mlTenureVal.textContent = tenure + ' ' + cd.mo;
+      if (mlCallsVal) mlCallsVal.textContent = calls + ' ' + cd.calls;
       if (mlDropsVal) mlDropsVal.textContent = drops + '%';
 
-      // Logistic risk scoring grounded in telco churn drivers
       const z = -1.35 + (calls * 0.42) + (drops * 0.11) - (tenure * 0.055) - ((spend - 15000) / 38000);
       const prob = Math.min(96, Math.max(5, Math.round((1 / (1 + Math.exp(-z))) * 100)));
 
@@ -1848,39 +1738,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (mlRiskBadge) {
         if (prob >= 65) {
-          mlRiskBadge.textContent = 'High Churn Risk';
+          mlRiskBadge.textContent = cd.high;
           mlRiskBadge.style.background = 'rgba(239, 68, 68, 0.2)';
           mlRiskBadge.style.color = '#fca5a5';
         } else if (prob >= 35) {
-          mlRiskBadge.textContent = 'Moderate Churn Risk';
+          mlRiskBadge.textContent = cd.mod;
           mlRiskBadge.style.background = 'rgba(245, 158, 11, 0.2)';
           mlRiskBadge.style.color = '#fcd34d';
         } else {
-          mlRiskBadge.textContent = 'Low Risk (Loyal)';
+          mlRiskBadge.textContent = cd.low;
           mlRiskBadge.style.background = 'rgba(16, 185, 129, 0.2)';
           mlRiskBadge.style.color = '#6ee7b7';
         }
       }
 
       const drivers = [];
-      if (calls >= 3) drivers.push(`frequent support calls (${calls}/mo)`);
-      if (drops >= 8) drivers.push(`elevated call-drop rate (${drops}%)`);
-      if (tenure <= 8) drivers.push(`early subscriber tenure (${tenure} mo)`);
-      if (spend < 15000) drivers.push(`low monthly ARPU (${spend.toLocaleString()} TZS)`);
-      if (!drivers.length) drivers.push('strong tenure, low complaints & stable network quality');
+      if (calls >= 3) drivers.push(cd.sigCalls(calls));
+      if (drops >= 8) drivers.push(cd.sigDrops(drops));
+      if (tenure <= 8) drivers.push(cd.sigTenure(tenure));
+      if (spend < 15000) drivers.push(cd.sigSpend(spend));
+      if (!drivers.length) drivers.push(cd.sigHealthy);
 
       if (mlFactorsEl) {
-        mlFactorsEl.textContent = 'Top Model Signals: ' + drivers.join(', ') + '.';
+        mlFactorsEl.textContent = cd.prefix + drivers.join(', ') + '.';
       }
       if (mlAdviceEl) {
-        mlAdviceEl.textContent = prob >= 65
-          ? 'Recommended Action: Trigger proactive retention bundle (bonus data + priority care callback) within 24h.'
-          : prob >= 35
-            ? 'Recommended Action: Enroll subscriber in loyalty check-in & targeted tariff optimization.'
-            : 'Recommended Action: Maintain standard engagement; candidate for value-added upsell.';
+        mlAdviceEl.textContent = prob >= 65 ? cd.advHigh : prob >= 35 ? cd.advMod : cd.advLow;
       }
     }
 
+    updateChurnDemoFn = updateChurnDemo;
     [mlSpend, mlTenure, mlCalls, mlDrops].forEach(input => input.addEventListener('input', updateChurnDemo));
 
     document.querySelectorAll('.ml-preset-btn').forEach(btn => {
@@ -1898,9 +1785,65 @@ document.addEventListener('DOMContentLoaded', () => {
     updateChurnDemo();
   }
 
-  /* Live GitHub Activity & Repositories Feed (about.html) */
+  /* Live GitHub Activity & Repositories Feed (localized) */
   const ghReposGrid = document.getElementById('ghReposGrid');
   const ghStatsBar = document.getElementById('ghStatsBar');
+  let ghUserCache = null;
+  let ghReposCache = null;
+  let ghFailed = false;
+
+  function renderGitHubFeed() {
+    if (!ghReposGrid || !ghStatsBar) return;
+    if (ghUserCache && ghReposCache) {
+      ghStatsBar.textContent = '';
+      [
+        `GitHub: @${ghUserCache.login || 'whildady'}`,
+        `${t('gh_repos')}: ${ghUserCache.public_repos ?? ghReposCache.length}`,
+        `${t('gh_followers')}: ${ghUserCache.followers ?? 0}`
+      ].forEach(label => {
+        const pill = document.createElement('span');
+        pill.className = 'gh-stat-pill';
+        pill.textContent = label;
+        ghStatsBar.appendChild(pill);
+      });
+
+      ghReposGrid.textContent = '';
+      ghReposCache.slice(0, 6).forEach(repo => {
+        const card = document.createElement('a');
+        card.className = 'gh-repo-card';
+        card.href = repo.html_url || 'https://github.com/whildady';
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+
+        const top = document.createElement('div');
+        const title = document.createElement('h4');
+        title.textContent = repo.name;
+        const desc = document.createElement('p');
+        desc.textContent = repo.description || t('gh_repo_fallback_desc');
+        top.append(title, desc);
+
+        const meta = document.createElement('div');
+        meta.className = 'gh-repo-meta';
+        const langSpan = document.createElement('span');
+        const dot = document.createElement('span');
+        dot.className = 'gh-lang-dot';
+        langSpan.append(dot, document.createTextNode(repo.language || 'Code'));
+        const starsSpan = document.createElement('span');
+        starsSpan.textContent = '★ ' + (repo.stargazers_count || 0);
+        meta.append(langSpan, starsSpan);
+
+        card.append(top, meta);
+        ghReposGrid.appendChild(card);
+      });
+    } else if (ghFailed) {
+      ghStatsBar.textContent = '';
+      const fallbackPill = document.createElement('span');
+      fallbackPill.className = 'gh-stat-pill';
+      fallbackPill.textContent = t('gh_fallback');
+      ghStatsBar.appendChild(fallbackPill);
+    }
+  }
+
   if (ghReposGrid && ghStatsBar) {
     (async () => {
       try {
@@ -1909,58 +1852,75 @@ document.addEventListener('DOMContentLoaded', () => {
           fetch('https://api.github.com/users/whildady/repos?sort=updated&per_page=6')
         ]);
         if (!uRes.ok || !rRes.ok) throw new Error('GitHub API limit');
-        const user = await uRes.json();
-        const repos = await rRes.json();
-
-        ghStatsBar.textContent = '';
-        [
-          `GitHub: @${user.login || 'whildady'}`,
-          `Public Repos: ${user.public_repos ?? repos.length}`,
-          `Followers: ${user.followers ?? 0}`
-        ].forEach(label => {
-          const pill = document.createElement('span');
-          pill.className = 'gh-stat-pill';
-          pill.textContent = label;
-          ghStatsBar.appendChild(pill);
-        });
-
-        ghReposGrid.textContent = '';
-        repos.slice(0, 6).forEach(repo => {
-          const card = document.createElement('a');
-          card.className = 'gh-repo-card';
-          card.href = repo.html_url || 'https://github.com/whildady';
-          card.target = '_blank';
-          card.rel = 'noopener noreferrer';
-
-          const top = document.createElement('div');
-          const title = document.createElement('h4');
-          title.textContent = repo.name;
-          const desc = document.createElement('p');
-          desc.textContent = repo.description || 'Data Science, Cloud, or Full-Stack engineering repository.';
-          top.append(title, desc);
-
-          const meta = document.createElement('div');
-          meta.className = 'gh-repo-meta';
-          const langSpan = document.createElement('span');
-          const dot = document.createElement('span');
-          dot.className = 'gh-lang-dot';
-          langSpan.append(dot, document.createTextNode(repo.language || 'Code'));
-          const starsSpan = document.createElement('span');
-          starsSpan.textContent = '★ ' + (repo.stargazers_count || 0);
-          meta.append(langSpan, starsSpan);
-
-          card.append(top, meta);
-          ghReposGrid.appendChild(card);
-        });
+        ghUserCache = await uRes.json();
+        ghReposCache = await rRes.json();
       } catch {
-        ghStatsBar.textContent = '';
-        const fallbackPill = document.createElement('span');
-        fallbackPill.className = 'gh-stat-pill';
-        fallbackPill.textContent = 'GitHub Profile: github.com/whildady (Live Feed Ready)';
-        ghStatsBar.appendChild(fallbackPill);
+        ghFailed = true;
       }
+      renderGitHubFeed();
     })();
   }
+
+  /* Complete Trilingual Switcher (EN | SW | FR) */
+  function applyLanguage(lang) {
+    const chosen = I18N.UI[lang] ? lang : 'en';
+    const dict = I18N.UI[chosen];
+    document.documentElement.setAttribute('lang', chosen);
+    try { localStorage.setItem('portfolio-lang', chosen); } catch {}
+
+    const titleKey = document.body.dataset.pageTitleKey;
+    if (titleKey && dict[titleKey]) {
+      document.title = dict[titleKey];
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.dataset.i18nPlaceholder;
+      if (dict[key] !== undefined) el.placeholder = dict[key];
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const isAct = btn.dataset.lang === chosen;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', String(isAct));
+    });
+
+    // Reset typing cursor smoothly onto translated role list
+    if (typedEl) {
+      charIdx = 0;
+      deleting = false;
+    }
+
+    renderHomeApiText();
+    renderMlPipeline(activePipelineKey);
+    if (updateChurnDemoFn) updateChurnDemoFn();
+    if (activeCaseKey && modalBackdrop && modalBackdrop.classList.contains('open')) {
+      populateCaseStudy(activeCaseKey);
+    }
+    renderCvModal();
+    syncAiStaticText();
+    syncCmdStaticText();
+    if (cmdBackdrop.classList.contains('open')) {
+      filteredCmds = getCommands();
+      renderCmdList();
+    }
+    renderGitHubFeed();
+
+    window.dispatchEvent(new CustomEvent('portfolio-lang-change', { detail: { lang: chosen } }));
+  }
+
+  let initialLang = 'en';
+  try { initialLang = localStorage.getItem('portfolio-lang') || 'en'; } catch {}
+  applyLanguage(initialLang);
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang);
+      showToast(t('toast_lang'));
+    });
+  });
 
   /* PWA Service Worker Registration */
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {

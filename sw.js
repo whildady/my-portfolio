@@ -1,12 +1,13 @@
-const CACHE_NAME = 'jimson-portfolio-2026v7';
+const CACHE_NAME = 'jimson-portfolio-2026v8';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './about.html',
   './contact.html',
   './404.html',
-  './css/style.css?v=2026v7',
-  './js/main.js?v=2026v7',
+  './css/style.css?v=2026v8',
+  './js/i18n.js?v=2026v8',
+  './js/main.js?v=2026v8',
   './assets/images/favicon.svg',
   './assets/images/profile1.jpg'
 ];
