@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Core Competencies | Jimson John</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/style.css?v=2026v8">
+  <link rel="stylesheet" href="css/style.css?v=2026v9">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=2026">
@@ -453,6 +453,234 @@
       </div>
     </div>
 
+    <!-- Feature #2: Tanzania FinTech ML Lab (Mobile Money Fraud & SME Credit Scoring) -->
+    <div id="fintech-demo" class="white-container fade-in section-anchor">
+      <div class="section-label" data-i18n="ft_lbl">Tanzania FinTech ML Lab</div>
+      <h2 class="section-title" style="color:#111;" data-i18n="ft_title">Mobile Money Fraud &amp; SME Credit Scoring Demo</h2>
+      <p class="section-subtitle" style="color:#666;" data-i18n="ft_sub">Interactive simulation modeled on Tanzanian TZS Mobile Money security (M-Pesa / Mixx / Airtel Money) and VICOBA / SME credit risk underwriting</p>
+
+      <div class="ml-pipeline-tabs" role="tablist" aria-label="FinTech ML Models">
+        <button type="button" class="ml-tab active" data-fintech-tab="fraud" data-i18n="ft_tab_fraud">Mobile Money Fraud Risk (TZS)</button>
+        <button type="button" class="ml-tab" data-fintech-tab="credit" data-i18n="ft_tab_credit">SME / VICOBA Credit Score</button>
+      </div>
+
+      <!-- Tab 1: Mobile Money Fraud Risk -->
+      <div id="ftPanelFraud" class="ml-demo-grid">
+        <div class="ml-controls">
+          <div class="ml-slider-group">
+            <div class="ml-slider-head">
+              <label for="ftAmount" data-i18n="ft_amt_lbl">Transaction Amount (TZS)</label>
+              <span class="ml-slider-val" id="ftAmountVal">180,000 TZS</span>
+            </div>
+            <input type="range" id="ftAmount" class="ml-slider" min="10000" max="5000000" step="50000" value="180000">
+          </div>
+
+          <div class="ml-slider-group">
+            <div class="ml-slider-head">
+              <label for="ftHour" data-i18n="ft_hour_lbl">Hour of Transaction (EAT)</label>
+              <span class="ml-slider-val" id="ftHourVal">13:00 EAT</span>
+            </div>
+            <input type="range" id="ftHour" class="ml-slider" min="0" max="23" step="1" value="13">
+          </div>
+
+          <div class="ml-slider-group">
+            <div class="ml-slider-head">
+              <label for="ftVelocity" data-i18n="ft_vel_lbl">Transfers in Last Hour</label>
+              <span class="ml-slider-val" id="ftVelocityVal">1 tx/hr</span>
+            </div>
+            <input type="range" id="ftVelocity" class="ml-slider" min="1" max="10" step="1" value="1">
+          </div>
+
+          <label class="ft-toggle-row" for="ftNewRecip">
+            <input type="checkbox" id="ftNewRecip">
+            <div>
+              <strong data-i18n="ft_new_recip_lbl">New / Unverified Recipient</strong>
+              <span data-i18n="ft_new_recip_hint">First-time wallet after recent PIN or SIM change</span>
+            </div>
+          </label>
+
+          <div class="ml-presets" role="group">
+            <button type="button" class="ml-preset-btn active" data-ft-preset="wakala" data-i18n="ft_preset_wakala">Normal Wakala Cash-Out</button>
+            <button type="button" class="ml-preset-btn" data-ft-preset="night" data-i18n="ft_preset_night">Suspicious Night Burst</button>
+            <button type="button" class="ml-preset-btn" data-ft-preset="sim" data-i18n="ft_preset_sim">High-Value SIM-Swap Pattern</button>
+          </div>
+        </div>
+
+        <div class="ml-result-card">
+          <div class="ml-gauge-wrap">
+            <svg class="ml-gauge-svg" viewBox="0 0 136 136" width="136" height="136">
+              <circle class="ml-gauge-track" cx="68" cy="68" r="56"></circle>
+              <circle id="ftFraudGaugeFill" class="ml-gauge-fill" cx="68" cy="68" r="56"></circle>
+            </svg>
+            <span id="ftFraudGaugeVal" class="ml-gauge-value">--%</span>
+          </div>
+          <span id="ftFraudBadge" class="ml-risk-badge" data-i18n="ft_calc">Calculating...</span>
+          <div id="ftFraudFactors" class="ml-factors"></div>
+          <p id="ftFraudAdvice" class="ml-advice"></p>
+        </div>
+      </div>
+
+      <!-- Tab 2: SME / VICOBA Credit Score -->
+      <div id="ftPanelCredit" class="ml-demo-grid" style="display:none;">
+        <div class="ml-controls">
+          <div class="ml-slider-group">
+            <div class="ml-slider-head">
+              <label for="ftTurnover" data-i18n="ft_turn_lbl">Monthly Mobile Money Turnover (TZS)</label>
+              <span class="ml-slider-val" id="ftTurnoverVal">6,200,000 TZS</span>
+            </div>
+            <input type="range" id="ftTurnover" class="ml-slider" min="500000" max="15000000" step="250000" value="6200000">
+          </div>
+
+          <div class="ml-slider-group">
+            <div class="ml-slider-head">
+              <label for="ftBizAge" data-i18n="ft_age_lbl">Business Operating Age</label>
+              <span class="ml-slider-val" id="ftBizAgeVal">22 mo</span>
+            </div>
+            <input type="range" id="ftBizAge" class="ml-slider" min="2" max="60" step="1" value="22">
+          </div>
+
+          <div class="ml-slider-group">
+            <div class="ml-slider-head">
+              <label for="ftRepay" data-i18n="ft_repay_lbl">On-Time Repayment Rate</label>
+              <span class="ml-slider-val" id="ftRepayVal">93%</span>
+            </div>
+            <input type="range" id="ftRepay" class="ml-slider" min="50" max="100" step="1" value="93">
+          </div>
+
+          <div class="ml-slider-group">
+            <div class="ml-slider-head">
+              <label for="ftDebt" data-i18n="ft_debt_lbl">Existing Debt-to-Income Ratio</label>
+              <span class="ml-slider-val" id="ftDebtVal">22%</span>
+            </div>
+            <input type="range" id="ftDebt" class="ml-slider" min="0" max="75" step="1" value="22">
+          </div>
+
+          <div class="ml-presets" role="group">
+            <button type="button" class="ml-preset-btn" data-ft-credit-preset="micro" data-i18n="ft_credit_pre_micro">Micro Trader (Mama Ntilie)</button>
+            <button type="button" class="ml-preset-btn active" data-ft-credit-preset="grow" data-i18n="ft_credit_pre_grow">Growing Duka / Pharmacy</button>
+            <button type="button" class="ml-preset-btn" data-ft-credit-preset="est" data-i18n="ft_credit_pre_est">Established Agribusiness SME</button>
+          </div>
+        </div>
+
+        <div class="ml-result-card">
+          <div class="ml-gauge-wrap">
+            <svg class="ml-gauge-svg" viewBox="0 0 136 136" width="136" height="136">
+              <circle class="ml-gauge-track" cx="68" cy="68" r="56"></circle>
+              <circle id="ftCreditGaugeFill" class="ml-gauge-fill" cx="68" cy="68" r="56"></circle>
+            </svg>
+            <span id="ftCreditGaugeVal" class="ml-gauge-value">720</span>
+          </div>
+          <span id="ftCreditBadge" class="ml-risk-badge" data-i18n="ft_calc">Calculating...</span>
+          <div class="ft-limit-box">
+            <span data-i18n="ft_limit_lbl">Recommended Facility Limit:</span>
+            <strong id="ftCreditLimit">-- TZS</strong>
+          </div>
+          <div id="ftCreditFactors" class="ml-factors"></div>
+          <p id="ftCreditAdvice" class="ml-advice"></p>
+        </div>
+      </div>
+
+      <!-- Tanzania Payment Integration Blueprint -->
+      <div class="ft-gateway-bp">
+        <div class="case-arch-title" style="color:#059669;margin-top:1.35rem;" data-i18n="ft_gw_title">Tanzania Payment Integration Blueprint</div>
+        <div class="case-arch-flow">
+          <div class="case-arch-node ft-gw-node">
+            <span data-i18n="ft_gw_1_lbl">01 Gateway</span>
+            <strong data-i18n="ft_gw_1_val">AzamPay / Selcom / GePG Checkout</strong>
+          </div>
+          <div class="case-arch-node ft-gw-node">
+            <span data-i18n="ft_gw_2_lbl">02 ML Guard</span>
+            <strong data-i18n="ft_gw_2_val">Python Fraud &amp; Velocity Scorer</strong>
+          </div>
+          <div class="case-arch-node ft-gw-node">
+            <span data-i18n="ft_gw_3_lbl">03 Webhook</span>
+            <strong data-i18n="ft_gw_3_val">HMAC-SHA256 Signed Callback API</strong>
+          </div>
+          <div class="case-arch-node ft-gw-node">
+            <span data-i18n="ft_gw_4_lbl">04 Ledger</span>
+            <strong data-i18n="ft_gw_4_val">PostgreSQL Idempotent Settlement</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature #3: Tanzania Regional BI Dashboard -->
+    <div id="tz-bi-dashboard" class="white-container fade-in section-anchor">
+      <div class="section-label" data-i18n="bi_lbl">Executive Analytics • Tanzania</div>
+      <h2 class="section-title" style="color:#111;" data-i18n="bi_title">Tanzania Regional Business Intelligence (BI) Dashboard</h2>
+      <p class="section-subtitle" style="color:#666;" data-i18n="bi_sub">Interactive KPI exploration across Dar es Salaam, Arusha, Mwanza, Dodoma &amp; Zanzibar with 30-day demand forecasting and CSV export</p>
+
+      <div class="bi-toolbar">
+        <div class="bi-filter-group">
+          <label for="biRegionSelect" data-i18n="bi_region_lbl">Region</label>
+          <select id="biRegionSelect" class="bi-select">
+            <option value="all" data-i18n="bi_reg_all">All Tanzania Regions</option>
+            <option value="dar" data-i18n="bi_reg_dar">Dar es Salaam</option>
+            <option value="arusha" data-i18n="bi_reg_arusha">Arusha</option>
+            <option value="mwanza" data-i18n="bi_reg_mwanza">Mwanza</option>
+            <option value="dodoma" data-i18n="bi_reg_dodoma">Dodoma</option>
+            <option value="zanzibar" data-i18n="bi_reg_zanzibar">Zanzibar</option>
+          </select>
+        </div>
+        <div class="bi-filter-group">
+          <label for="biSectorSelect" data-i18n="bi_sector_lbl">Sector</label>
+          <select id="biSectorSelect" class="bi-select">
+            <option value="all" data-i18n="bi_sec_all">All Sectors</option>
+            <option value="fintech" data-i18n="bi_sec_fintech">FinTech &amp; Mobile Money</option>
+            <option value="retail" data-i18n="bi_sec_retail">Retail &amp; FMCG</option>
+            <option value="agritech" data-i18n="bi_sec_agritech">Agritech &amp; Logistics</option>
+            <option value="hospitality" data-i18n="bi_sec_hospitality">Tourism &amp; Hospitality</option>
+          </select>
+        </div>
+        <button type="button" id="biExportCsvBtn" class="btn-primary bi-export-btn" data-i18n="bi_export_csv">Export CSV Report</button>
+      </div>
+
+      <div class="bi-kpi-grid">
+        <div class="bi-kpi-card">
+          <span data-i18n="bi_kpi_rev">Monthly Revenue Volume</span>
+          <strong id="biKpiRev">--</strong>
+        </div>
+        <div class="bi-kpi-card">
+          <span data-i18n="bi_kpi_growth">YoY Growth Rate</span>
+          <strong id="biKpiGrowth" style="color:#059669;">--</strong>
+        </div>
+        <div class="bi-kpi-card">
+          <span data-i18n="bi_kpi_accounts">Active SME Accounts</span>
+          <strong id="biKpiAccounts">--</strong>
+        </div>
+        <div class="bi-kpi-card dark">
+          <span data-i18n="bi_kpi_forecast">Next-Month ML Forecast</span>
+          <strong id="biKpiForecast">--</strong>
+        </div>
+      </div>
+
+      <div class="bi-chart-card">
+        <div class="bi-chart-head">
+          <h4 data-i18n="bi_chart_title">6-Month Revenue &amp; Forecast Trend (Million TZS)</h4>
+          <span id="biChartLegend" class="bi-chart-legend"></span>
+        </div>
+        <div id="biChartSvgWrap" class="bi-chart-svg-wrap"></div>
+      </div>
+
+      <div class="bi-table-wrap">
+        <h4 class="bi-table-title" data-i18n="bi_table_title">Regional Performance Breakdown</h4>
+        <div class="bi-table-scroll">
+          <table class="bi-table">
+            <thead>
+              <tr>
+                <th data-i18n="bi_col_region">Region</th>
+                <th data-i18n="bi_col_sector">Lead Sector</th>
+                <th data-i18n="bi_col_rev">Volume (TZS)</th>
+                <th data-i18n="bi_col_growth">Growth</th>
+                <th data-i18n="bi_col_acc">Active Accounts</th>
+              </tr>
+            </thead>
+            <tbody id="biTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <div id="github-feed" class="white-container fade-in section-anchor">
       <div class="section-label" data-i18n="gh_lbl">Open Source</div>
       <h2 class="section-title" style="color:#111;" data-i18n="comp_github">Live GitHub Activity &amp; Repositories</h2>
@@ -570,6 +798,7 @@
         <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://wa.me/255738050514" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="mailto:jimsonjohn014@gmail.com">Email</a>
+        <a href="#vcard" data-open-vcard data-i18n="social_vcard">Digital Card</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -586,8 +815,10 @@
 
   <button class="back-to-top" aria-label="Back to top">&uarr;</button>
 
-  <script src="js/i18n.js?v=2026v8"></script>
-  <script src="js/main.js?v=2026v8"></script>
+  <script src="js/i18n.js?v=2026v9"></script>
+  <script src="js/tz-features-i18n.js?v=2026v9"></script>
+  <script src="js/main.js?v=2026v9"></script>
+  <script src="js/tz-features.js?v=2026v9"></script>
   <script>
     const apiEndpoint = "https://jimson-portfolio-api.onrender.com/api/status";
     const pingBtn = document.getElementById("ping-api-btn");

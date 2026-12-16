@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Let's Talk | Jimson John</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/style.css?v=2026v8">
+  <link rel="stylesheet" href="css/style.css?v=2026v9">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=2026">
@@ -117,6 +117,14 @@
               <span data-i18n="ci_avail_val">Open to Global Remote &amp; Local (Dar es Salaam, Tanzania)</span>
             </div>
           </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i data-lucide="qr-code"></i></div>
+            <div>
+              <strong data-i18n="ci_vcard_lbl">Digital Business Card</strong>
+              <button type="button" class="copy-email-btn" data-open-vcard data-i18n="ci_vcard_btn">Open QR &amp; Save (.vcf)</button>
+            </div>
+          </div>
         </div>
 
         <div class="contact-form-wrap">
@@ -145,6 +153,117 @@
             <button type="submit" class="btn-submit" style="width: 100%;" data-i18n="form_submit">Send Secure Message</button>
           </form>
           <p id="formResponse" class="form-response"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature #1: Project Cost & Timeline Estimator (TZS / USD) -->
+    <div id="estimator" class="white-container fade-in section-anchor">
+      <div class="section-label" data-i18n="est_lbl">Tanzania &amp; Global Pricing</div>
+      <h2 class="section-title" style="color:#111;" data-i18n="est_title">Interactive Project Cost &amp; Timeline Estimator</h2>
+      <p class="section-subtitle" style="color:#666;" data-i18n="est_sub">Select the services you need and preview realistic TZS / USD budget &amp; delivery estimates before booking</p>
+
+      <div class="est-grid">
+        <div class="est-controls">
+          <div class="est-head-row">
+            <strong class="est-block-lbl" data-i18n="est_services_lbl">1. Select Modules Required</strong>
+            <div class="est-curr-toggle" id="estCurrGroup" role="group">
+              <span data-i18n="est_curr_lbl">Currency:</span>
+              <button type="button" class="est-pill-btn active" data-est-curr="TZS">TZS</button>
+              <button type="button" class="est-pill-btn" data-est-curr="USD">USD</button>
+            </div>
+          </div>
+
+          <div id="estServicesGrid" class="est-services-grid"></div>
+
+          <div class="est-sub-row">
+            <div>
+              <strong class="est-block-lbl" data-i18n="est_tier_lbl">2. Project Scope Tier</strong>
+              <div class="est-pill-group" id="estTierGroup" role="group">
+                <button type="button" class="est-pill-btn" data-est-tier="mvp" data-i18n="est_tier_mvp">Starter MVP</button>
+                <button type="button" class="est-pill-btn active" data-est-tier="pro" data-i18n="est_tier_pro">Business Pro</button>
+                <button type="button" class="est-pill-btn" data-est-tier="enterprise" data-i18n="est_tier_ent">Enterprise / Custom</button>
+              </div>
+            </div>
+            <div>
+              <strong class="est-block-lbl" data-i18n="est_speed_lbl">3. Delivery Speed</strong>
+              <div class="est-pill-group" id="estSpeedGroup" role="group">
+                <button type="button" class="est-pill-btn active" data-est-speed="standard" data-i18n="est_spd_std">Standard Sprint</button>
+                <button type="button" class="est-pill-btn" data-est-speed="fast" data-i18n="est_spd_fast">Priority Fast-Track</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="est-summary-card">
+          <span class="est-result-lbl" data-i18n="est_result_lbl">Estimated Investment Range</span>
+          <div id="estBudgetVal" class="est-budget-val">--</div>
+          <div class="est-timeline-row">
+            <span data-i18n="est_timeline_lbl">Estimated Delivery:</span>
+            <strong id="estTimelineVal">--</strong>
+          </div>
+          <div class="est-deliverables-wrap">
+            <h4 data-i18n="est_deliverables_lbl">Included Engineering Deliverables</h4>
+            <ul id="estDeliverablesList"></ul>
+          </div>
+          <div class="est-summary-actions">
+            <a id="estWaBtn" href="https://wa.me/255738050514" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="est_wa_btn">Send Estimate via WhatsApp</a>
+            <button type="button" id="estPrefillBtn" class="btn-outline" data-i18n="est_prefill_btn">Pre-fill Contact Form &uarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature #6: Quick Discovery Call Scheduler (EAT) -->
+    <div id="book-call" class="white-container fade-in section-anchor">
+      <div class="section-label" data-i18n="sched_lbl">Instant Booking • EAT (UTC+3)</div>
+      <h2 class="section-title" style="color:#111;" data-i18n="sched_title">Book a Quick Discovery Call</h2>
+      <p class="section-subtitle" style="color:#666;" data-i18n="sched_sub">Pick a session type, channel, and EAT time slot to lock in a call or download a calendar invite (.ics)</p>
+
+      <div class="sched-grid">
+        <div class="sched-col">
+          <strong class="est-block-lbl" data-i18n="sched_type_lbl">Session Purpose</strong>
+          <div class="est-pill-group" id="schedTypeGroup" role="group">
+            <button type="button" class="est-pill-btn active" data-sched-type="sched_t_15" data-i18n="sched_t_15">15-Min Intro Call</button>
+            <button type="button" class="est-pill-btn" data-sched-type="sched_t_30" data-i18n="sched_t_30">30-Min Project Scope</button>
+            <button type="button" class="est-pill-btn" data-sched-type="sched_t_hire" data-i18n="sched_t_hire">Hiring / Tech Interview</button>
+          </div>
+
+          <strong class="est-block-lbl" style="margin-top:1rem;" data-i18n="sched_chan_lbl">Preferred Channel</strong>
+          <div class="est-pill-group" id="schedChanGroup" role="group">
+            <button type="button" class="est-pill-btn active" data-sched-chan="sched_c_meet" data-i18n="sched_c_meet">Google Meet</button>
+            <button type="button" class="est-pill-btn" data-sched-chan="sched_c_wa" data-i18n="sched_c_wa">WhatsApp Call</button>
+            <button type="button" class="est-pill-btn" data-sched-chan="sched_c_zoom" data-i18n="sched_c_zoom">Zoom Meeting</button>
+          </div>
+
+          <div class="sched-inputs">
+            <div class="form-group" style="margin-bottom:0.75rem;">
+              <label for="schedName" data-i18n="sched_name_lbl">Your Name / Organization</label>
+              <input type="text" id="schedName" placeholder="e.g. Amina Hassan — Kilimanjaro Ventures" data-i18n-placeholder="sched_name_ph">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="schedNote" data-i18n="sched_note_lbl">Agenda Topic (Optional)</label>
+              <input type="text" id="schedNote" placeholder="e.g. Mobile money dashboard + Gemini WhatsApp bot" data-i18n-placeholder="sched_note_ph">
+            </div>
+          </div>
+        </div>
+
+        <div class="sched-col">
+          <strong class="est-block-lbl" data-i18n="sched_date_lbl">Select Date (EAT)</strong>
+          <div id="schedDateGrid" class="sched-slots-grid"></div>
+
+          <strong class="est-block-lbl" style="margin-top:1rem;" data-i18n="sched_time_lbl">Select Time Slot</strong>
+          <div id="schedTimeGrid" class="sched-slots-grid"></div>
+
+          <div class="sched-summary-box">
+            <span data-i18n="sched_summary_lbl">Selected Slot:</span>
+            <strong id="schedSummaryVal">--</strong>
+          </div>
+
+          <div class="sched-actions">
+            <a id="schedWaBtn" href="https://wa.me/255738050514" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="sched_wa_btn">Confirm via WhatsApp</a>
+            <button type="button" id="schedIcsBtn" class="btn-outline" style="color:#0f172a;border-color:rgba(15,23,42,0.22);" data-i18n="sched_ics_btn">Download Calendar (.ics)</button>
+          </div>
         </div>
       </div>
     </div>
@@ -206,6 +325,7 @@
         <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://wa.me/255738050514" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="mailto:jimsonjohn014@gmail.com">Email</a>
+        <a href="#vcard" data-open-vcard data-i18n="social_vcard">Digital Card</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -222,8 +342,10 @@
 
   <button class="back-to-top" aria-label="Back to top">&uarr;</button>
 
-  <script src="js/i18n.js?v=2026v8"></script>
-  <script src="js/main.js?v=2026v8"></script>
+  <script src="js/i18n.js?v=2026v9"></script>
+  <script src="js/tz-features-i18n.js?v=2026v9"></script>
+  <script src="js/main.js?v=2026v9"></script>
+  <script src="js/tz-features.js?v=2026v9"></script>
 
   <!-- EmailJS SDK -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>

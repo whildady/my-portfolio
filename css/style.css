@@ -4528,3 +4528,1012 @@ textarea:focus-visible {
     padding: 0.5rem !important;
   }
 }
+
+/* ========== TANZANIA 2026 FEATURES 1–8 ========== */
+
+/* Feature #4: Voice AI & Read-Aloud Controls */
+.ai-voice-btn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.ai-voice-btn:hover {
+  border-color: var(--accent);
+  color: #fff;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.ai-voice-btn.listening {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
+  animation: ai-mic-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ai-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  50% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
+}
+
+.ai-tts-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.ai-tts-btn:hover,
+.ai-tts-btn.active {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+/* Feature #5: Digital Business Card Modal (QR + .vcf) */
+.vcard-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2750;
+  background: rgba(5, 7, 13, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.vcard-modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.vcard-modal {
+  width: 100%;
+  max-width: 470px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: linear-gradient(155deg, #0d1422 0%, #070b12 100%);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  border-radius: 18px;
+  padding: 1.4rem;
+  color: #f8fafc;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+.vcard-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.vcard-modal-header h3 {
+  margin: 0 0 0.2rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.vcard-modal-header p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.vcard-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.vcard-identity img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #10b981;
+  flex-shrink: 0;
+}
+
+.vcard-identity h4 {
+  margin: 0 0 0.18rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.vcard-role {
+  margin: 0 0 0.15rem;
+  font-size: 0.74rem;
+  color: #6ee7b7;
+}
+
+.vcard-loc {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.vcard-qr-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.vcard-qr-tab {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  border-radius: 9px;
+  padding: 0.48rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.vcard-qr-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.vcard-qr-box {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+  margin-bottom: 0.9rem;
+}
+
+.vcard-qr-box img {
+  border-radius: 8px;
+  display: block;
+}
+
+.vcard-qr-url {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.7rem;
+  color: #0f172a;
+  word-break: break-all;
+}
+
+.vcard-qr-box small {
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.vcard-qr-fallback {
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: #334155;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.vcard-contact-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.vcard-contact-pills span {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.69rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  padding: 0.28rem 0.58rem;
+  border-radius: 50px;
+}
+
+.vcard-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.vcard-actions .btn-primary {
+  grid-column: span 2;
+  justify-content: center;
+}
+
+/* Feature #7: Verified Impact & Social Proof Cards */
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.impact-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.impact-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 26px rgba(16, 185, 129, 0.12);
+}
+
+.impact-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.impact-badge {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 50px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.impact-metric {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0d6493;
+}
+
+.impact-card h3 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.impact-quote {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: #475569;
+}
+
+.impact-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+}
+
+.impact-foot strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #0f172a;
+}
+
+.impact-foot span {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.impact-cta-strip {
+  margin-top: 1.5rem;
+  padding: 0.95rem 1.15rem;
+  background: #f8fafc;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: 0.85rem;
+  color: #334155;
+  text-align: left;
+}
+
+/* Feature #8: Tech Insights & Modal */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.insight-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.insight-card:hover {
+  transform: translateY(-4px);
+  border-color: #06b6d4;
+  box-shadow: 0 12px 26px rgba(6, 182, 212, 0.12);
+}
+
+.insight-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.insight-cat {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: rgba(6, 182, 212, 0.12);
+  color: #0e7490;
+  padding: 0.22rem 0.6rem;
+  border-radius: 50px;
+}
+
+.insight-read {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.insight-card h3 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.38;
+  color: #0f172a;
+}
+
+.insight-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: #475569;
+}
+
+.insight-read-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  align-self: flex-start;
+  font-family: inherit;
+}
+
+.insight-modal .insight-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+}
+
+.insight-takeaways-box {
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.insight-takeaways-box h4 {
+  margin: 0 0 0.5rem;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #6ee7b7;
+}
+
+.insight-takeaways-box ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: #e2e8f0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+/* Feature #2: FinTech Mobile Money Fraud & Credit Lab */
+.ft-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  cursor: pointer;
+}
+
+.ft-toggle-row input {
+  margin-top: 0.22rem;
+  accent-color: #10b981;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.ft-toggle-row strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #0f172a;
+}
+
+.ft-toggle-row span {
+  display: block;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.ft-limit-box {
+  width: 100%;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.ft-limit-box strong {
+  font-family: 'Roboto Mono', monospace;
+  color: #34d399;
+}
+
+.ft-gateway-bp {
+  text-align: left;
+}
+
+.ft-gw-node {
+  background: #f8fafc;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.ft-gw-node span {
+  color: #059669;
+}
+
+.ft-gw-node strong {
+  color: #0f172a;
+}
+
+/* Feature #3: Tanzania Regional BI Dashboard */
+.bi-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.85rem;
+  margin-top: 1.4rem;
+  text-align: left;
+}
+
+.bi-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 185px;
+  flex: 1;
+}
+
+.bi-filter-group label {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.bi-select {
+  padding: 0.62rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.bi-export-btn {
+  padding: 0.66rem 1.15rem;
+  font-size: 0.84rem;
+}
+
+.bi-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  margin: 1.25rem 0;
+  text-align: left;
+}
+
+.bi-kpi-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.bi-kpi-card span {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-bottom: 0.35rem;
+}
+
+.bi-kpi-card strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.bi-kpi-card.dark {
+  background: #0b111e;
+  border-color: rgba(6, 182, 212, 0.35);
+}
+
+.bi-kpi-card.dark span {
+  color: #94a3b8;
+}
+
+.bi-kpi-card.dark strong {
+  color: #67e8f9;
+}
+
+.bi-chart-card {
+  background: #0b111e;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  color: #f8fafc;
+  text-align: left;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(16, 185, 129, 0.22);
+}
+
+.bi-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.bi-chart-head h4 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.96rem;
+  color: #fff;
+}
+
+.bi-chart-legend {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.72rem;
+  color: #67e8f9;
+}
+
+.bi-chart-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bi-svg-chart {
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+  display: block;
+}
+
+.bi-table-wrap {
+  text-align: left;
+}
+
+.bi-table-title {
+  margin: 0 0 0.65rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.96rem;
+  color: #0f172a;
+}
+
+.bi-table-scroll {
+  overflow-x: auto;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.bi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.bi-table th,
+.bi-table td {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.bi-table th {
+  background: #f8fafc;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.bi-table td {
+  color: #1e293b;
+}
+
+.bi-pos {
+  color: #059669 !important;
+  font-weight: 600;
+  font-family: 'Roboto Mono', monospace;
+}
+
+/* Feature #1: Project Cost & Timeline Estimator */
+.est-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 1.4rem;
+  margin-top: 1.5rem;
+  text-align: left;
+  align-items: stretch;
+}
+
+.est-controls {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.est-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.est-block-lbl {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.88rem;
+  color: #0f172a;
+  margin-bottom: 0.45rem;
+}
+
+.est-curr-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: #475569;
+}
+
+.est-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.6rem;
+}
+
+.est-service-chip {
+  text-align: left;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  border-radius: 11px;
+  padding: 0.72rem 0.85rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+
+.est-service-chip span {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.est-service-chip small {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.71rem;
+  color: #64748b;
+}
+
+.est-service-chip.active {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: #10b981;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14);
+}
+
+.est-service-chip.active small {
+  color: #059669;
+}
+
+.est-sub-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.est-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.est-pill-btn {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: #334155;
+  border-radius: 50px;
+  padding: 0.4rem 0.82rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.est-pill-btn:hover,
+.est-pill-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fff;
+}
+
+.est-summary-card {
+  background: #0b111e;
+  color: #f8fafc;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 14px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.est-result-lbl {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #6ee7b7;
+}
+
+.est-budget-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.est-timeline-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.55rem 0.8rem;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.est-timeline-row strong {
+  color: #67e8f9;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.est-deliverables-wrap h4 {
+  margin: 0 0 0.45rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.est-deliverables-wrap ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.79rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+}
+
+.est-summary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.est-summary-actions .btn-primary,
+.est-summary-actions .btn-outline {
+  justify-content: center;
+  width: 100%;
+}
+
+/* Feature #6: Quick Discovery Call Scheduler */
+.sched-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.sched-col {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 1.3rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.sched-inputs {
+  margin-top: 1rem;
+}
+
+.sched-inputs input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: #0f172a;
+}
+
+.sched-slots-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sched-slot-btn {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: #1e293b;
+  border-radius: 9px;
+  padding: 0.45rem 0.75rem;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.sched-slot-btn:hover,
+.sched-slot-btn.active {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+}
+
+.sched-summary-box {
+  margin: 1rem 0;
+  background: #0b111e;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.sched-summary-box span {
+  display: block;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.68rem;
+  color: #6ee7b7;
+  margin-bottom: 0.25rem;
+}
+
+.sched-summary-box strong {
+  color: #fff;
+}
+
+.sched-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.sched-actions .btn-primary,
+.sched-actions .btn-outline {
+  flex: 1;
+  min-width: 165px;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .bi-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .est-grid,
+  .sched-grid,
+  .est-sub-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .bi-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vcard-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .vcard-actions .btn-primary {
+    grid-column: span 1;
+  }
+}

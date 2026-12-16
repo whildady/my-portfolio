@@ -271,6 +271,88 @@ function getAssistantResponse(query) {
     };
   }
 
+  if (hasAny(['vcard', 'business card', 'qr code', 'save contact', '.vcf', 'kadi ya', 'carte de visite']) || hasWord(['qr', 'kadi'])) {
+    return {
+      text: tr(
+        'Jimson has an interactive Digital Business Card with scannable QR codes (Portfolio & WhatsApp) and one-tap Save Contact (.vcf) download for mobile phones.',
+        'Jimson ana Kadi ya Biashara ya Kidijitali (QR Code ya Portfolio & WhatsApp) yenye kitufe cha kuhifadhi namba moja kwa moja kwenye simu (.vcf).',
+        'Jimson dispose d’une Carte de Visite Digitale avec QR codes (Portfolio & WhatsApp) et téléchargement direct de contact (.vcf).'
+      ),
+      actions: [
+        { label: tr('Open QR Card (.vcf)', 'Fungua Kadi (QR)', 'Ouvrir Carte QR'), cmd: 'open-vcard' },
+        { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true }
+      ]
+    };
+  }
+
+  if (hasAny(['estimator', 'quote', 'budget', 'tzs', 'how much', 'kikokotoo', 'makadirio', 'gharama', 'devis'])) {
+    return {
+      text: tr(
+        'Try Jimson’s interactive Project Cost & Timeline Estimator to calculate realistic TZS / USD ranges for Web Apps, BI Dashboards, Gemini AI Bots, ML models, and AzamPay/Selcom integrations.',
+        'Tumia Kikokotoo cha Gharama & Muda kuona makadirio halisi ya TZS / USD kwa Website, Dashibodi ya BI, AI Bot ya WhatsApp, ML, au malipo ya AzamPay/Selcom.',
+        'Utilisez l’Estimateur de Coût & Délai (TZS / USD) pour chiffrer applications web, tableaux BI, bots IA, modèles ML et APIs AzamPay/Selcom.'
+      ),
+      actions: [
+        { label: tr('Open TZS/USD Estimator', 'Fungua Kikokotoo', 'Ouvrir Estimateur'), href: 'contact.html#estimator' },
+        { label: tr('Book Discovery Call', 'Weka Miadi', 'Planifier Appel'), href: 'contact.html#book-call' }
+      ]
+    };
+  }
+
+  if (hasAny(['book a call', 'schedule', 'discovery call', 'appointment', 'meeting', 'miadi', 'kikao', 'panga muda', 'rendez-vous'])) {
+    return {
+      text: tr(
+        'You can book a 15-min or 30-min Discovery Call in East Africa Time (EAT / UTC+3) via Google Meet, WhatsApp Call, or Zoom — and download an instant .ics calendar invite!',
+        'Unaweza kupanga kikao cha dakika 15 au 30 (saa za EAT / UTC+3) kupitia Google Meet, WhatsApp Call, au Zoom — na kupakua mwaliko wa kalenda (.ics)!',
+        'Réservez un appel découverte de 15 ou 30 min (heure EAT / UTC+3) via Google Meet, WhatsApp ou Zoom avec invitation calendrier (.ics) !'
+      ),
+      actions: [
+        { label: tr('Book Discovery Call', 'Weka Miadi (EAT)', 'Réserver un Appel'), href: 'contact.html#book-call' },
+        { label: 'WhatsApp', href: 'https://wa.me/255738050514', external: true }
+      ]
+    };
+  }
+
+  if (hasAny(['m-pesa', 'mpesa', 'mobile money', 'azampay', 'selcom', 'gepg', 'credit score', 'saccos', 'vicoba', 'fintech', 'miamala'])) {
+    return {
+      text: tr(
+        'Explore Jimson’s live Tanzania FinTech ML Lab: simulate Mobile Money Fraud Risk (TZS, late-night EAT & SIM-swap alerts) and SME / VICOBA Credit Scoring, complete with an AzamPay / Selcom / GePG blueprint.',
+        'Jaribu Maabara ya FinTech Tanzania: pima hatari ya udanganyifu wa Mobile Money (TZS, miamala ya usiku & SIM-swap) na alama ya mkopo wa SME / VICOBA pamoja na ramani ya AzamPay / Selcom / GePG.',
+        'Testez le Labo ML FinTech Tanzanie : simulation de fraude Mobile Money (TZS) et scoring crédit PME / VICOBA avec architecture AzamPay / Selcom / GePG.'
+      ),
+      actions: [
+        { label: tr('Open FinTech ML Lab', 'Fungua Maabara FinTech', 'Ouvrir Labo FinTech'), href: 'about.html#fintech-demo' },
+        { label: tr('Try Churn Simulator', 'Simulator ya Churn', 'Simulateur Churn'), href: 'about.html#ml-demo' }
+      ]
+    };
+  }
+
+  if (hasAny(['bi dashboard', 'power bi', 'regional', 'mikoa', 'arusha', 'mwanza', 'zanzibar', 'dodoma', 'tableau de bord'])) {
+    return {
+      text: tr(
+        'Jimson built an interactive Tanzania Regional Business Intelligence (BI) Dashboard covering Dar es Salaam, Arusha, Mwanza, Dodoma, and Zanzibar with 30-day ML forecasts and live CSV export.',
+        'Jimson ameunda Dashibodi shirikishi ya Business Intelligence (BI) kwa mikoa ya Dar es Salaam, Arusha, Mwanza, Dodoma, na Zanzibar ikiwa na utabiri wa siku 30 na upakuaji wa CSV.',
+        'Découvrez le Tableau de Bord BI Régional Tanzanie (Dar es Salaam, Arusha, Mwanza, Dodoma, Zanzibar) avec prévision ML 30 jours et export CSV.'
+      ),
+      actions: [
+        { label: tr('Explore BI Dashboard', 'Tazama Dashibodi BI', 'Voir Tableau BI'), href: 'about.html#tz-bi-dashboard' }
+      ]
+    };
+  }
+
+  if (hasAny(['insight', 'insights', 'article', 'articles', 'blog', 'makala'])) {
+    return {
+      text: tr(
+        'Read Jimson’s East Africa Engineering & AI Notes covering Bilingual Swahili Gemini Bots, Mobile Money ML scoring, and AzamPay/Selcom REST architecture.',
+        'Soma makala za kiufundi za Jimson kuhusu AI za Kiswahili, ML kwenye Mobile Money & Telecom, na usanifu wa API za AzamPay/Selcom.',
+        'Lisez les notes techniques de Jimson sur les agents IA bilingues kiswahili, le ML Mobile Money et l’architecture AzamPay/Selcom.'
+      ),
+      actions: [
+        { label: tr('Read Tech Insights', 'Soma Makala', 'Lire Articles'), href: 'index.html#insights' }
+      ]
+    };
+  }
+
   if (hasAny(['need a website', 'build a web', 'build an app', 'make a site', 'need ml', 'need ai', 'chatbot', 'dashboard', 'power bi', 'tengeneza', 'nahitaji web', 'nahitaji mfumo', 'nahitaji app'])) {
     return {
       text: tr(
@@ -1427,6 +1509,15 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.textContent = act.label;
           btn.addEventListener('click', openCvModal);
           row.appendChild(btn);
+        } else if (act.cmd === 'open-vcard') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ai-action-link';
+          btn.textContent = act.label;
+          btn.addEventListener('click', () => {
+            if (typeof window.openVCardModal === 'function') window.openVCardModal();
+          });
+          row.appendChild(btn);
         } else if (act.href) {
           const link = document.createElement('a');
           link.className = 'ai-action-link';
@@ -1445,6 +1536,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     aiMessages.appendChild(bMsg);
     aiMessages.scrollTop = aiMessages.scrollHeight;
+
+    window.dispatchEvent(new CustomEvent('portfolio-ai-reply', { detail: { text: res.text, lang: getLang() } }));
 
     if (res.effect === 'copy-email') {
       copyTextWithToast('jimsonjohn014@gmail.com', t('toast_email_copied'));
@@ -1555,6 +1648,11 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: t('cmd_wa'), tag: t('cmd_tag_ext'), action: () => window.open('https://wa.me/255738050514', '_blank', 'noopener,noreferrer') },
       { label: t('cmd_gh'), tag: t('cmd_tag_ext'), action: () => window.open('https://github.com/whildady', '_blank', 'noopener,noreferrer') },
       { label: t('cmd_ai'), tag: t('cmd_tag_ai'), action: () => setAiOpen(true) },
+      { label: t('cmd_vcard'), tag: t('cmd_tag_action'), action: () => { if (typeof window.openVCardModal === 'function') window.openVCardModal(); } },
+      { label: t('cmd_estimator'), tag: t('cmd_tag_page'), action: () => { window.location.href = 'contact.html#estimator'; } },
+      { label: t('cmd_scheduler'), tag: t('cmd_tag_page'), action: () => { window.location.href = 'contact.html#book-call'; } },
+      { label: t('cmd_fintech'), tag: t('cmd_tag_proj'), action: () => { window.location.href = 'about.html#fintech-demo'; } },
+      { label: t('cmd_bi'), tag: t('cmd_tag_proj'), action: () => { window.location.href = 'about.html#tz-bi-dashboard'; } },
       { label: t('cmd_case_egm'), tag: t('cmd_tag_proj'), action: () => openCaseOrGo('egm-music') },
       { label: t('cmd_case_landlord'), tag: t('cmd_tag_proj'), action: () => openCaseOrGo('smart-landlord') },
       { label: t('cmd_case_churn'), tag: t('cmd_tag_proj'), action: () => openCaseOrGo('telecom-churn') },
