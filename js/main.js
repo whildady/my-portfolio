@@ -730,22 +730,99 @@ document.addEventListener('DOMContentLoaded', () => {
     bar.style.width = '0%';
   });
 
-  /* Fade-in, counter, and skill-bar observer */
+  /* Fade-in, staggered cascade, counter, and skill-bar observer */
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+  const staggerContainers = document.querySelectorAll(
+    '.stats-row, .services-grid, .featured-spotlight-grid, .bento-grid, .projects-grid, .skills-categories, .process-steps, .ethos-grid, .timeline, .cert-grid, .soft-skills-grid, .faq-list'
+  );
+  staggerContainers.forEach(container => {
+    Array.from(container.children).forEach((child, idx) => {
+      if (!child.classList.contains('stagger-item')) {
+        child.classList.add('stagger-item', 'stagger-delay');
+        child.style.setProperty('--stagger', String(Math.min(idx, 6)));
+      }
+    });
+  });
+
   const observer = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+          if (entry.target.classList.contains('stagger-delay')) {
+            setTimeout(() => entry.target.classList.remove('stagger-delay'), 750);
+          }
           if (entry.target.dataset.counter) animateCounter(entry.target);
           entry.target.querySelectorAll('[data-counter]').forEach(animateCounter);
           if (entry.target.classList.contains('skill-bars')) animateSkillBars(entry.target);
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
   );
 
-  document.querySelectorAll('.fade-in, .skill-bars[data-animate], [data-counter]').forEach(el => observer.observe(el));
+  document.querySelectorAll('.fade-in, .stagger-item, .skill-bars[data-animate], [data-counter]').forEach(el => observer.observe(el));
+
+  /* 60fps 3D Perspective Tilt + Magnetic Buttons + Ambient Cursor Aura (Desktop Fine Pointer Only) */
+  if (isFinePointer && !prefersReducedMotion) {
+    document.querySelectorAll('.hero-image-frame, .spotlight-card, .bento-card, .service-card, .project-card, .cert-card').forEach(card => {
+      const maxDeg = card.classList.contains('hero-image-frame') ? 6 : 4.5;
+      card.classList.add('tilt-card');
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-py * maxDeg * 2).toFixed(2);
+        const ry = (px * maxDeg * 2).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    document.querySelectorAll('.btn-primary, .btn-outline, .btn-download, .btn-story, .nav-cta').forEach(btn => {
+      btn.addEventListener('pointermove', e => {
+        const rect = btn.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 7;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    const aura = document.createElement('div');
+    aura.className = 'cursor-aura';
+    aura.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(aura);
+
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let curX = targetX;
+    let curY = targetY;
+
+    window.addEventListener('pointermove', e => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      aura.style.opacity = '1';
+    });
+    document.addEventListener('mouseleave', () => {
+      aura.style.opacity = '0';
+    });
+
+    function animateAura() {
+      curX += (targetX - curX) * 0.12;
+      curY += (targetY - curY) * 0.12;
+      aura.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+      requestAnimationFrame(animateAura);
+    }
+    requestAnimationFrame(animateAura);
+  }
 
   /* Typing effect */
   const typedEl = document.querySelector('.typed-text');
@@ -857,9 +934,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!data || !mlStagesEl || !mlSpecsEl) return;
 
     mlStagesEl.textContent = '';
-    data.stages.forEach(st => {
+    data.stages.forEach((st, idx) => {
       const card = document.createElement('div');
-      card.className = 'ml-stage';
+      card.className = 'ml-stage ml-stage-anim';
+      card.style.setProperty('--ml-idx', String(idx));
 
       const stepEl = document.createElement('div');
       stepEl.className = 'ml-stage-step';
