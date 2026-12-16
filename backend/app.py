@@ -1,8 +1,9 @@
+from datetime import datetime, timezone
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import smtplib
 import os
-from dotenv import load_dotenv  # ILIREKEBISHWA: load_file imetolewa kwa kuwa haihitajiki
+from dotenv import load_dotenv
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
@@ -18,12 +19,23 @@ MY_GMAIL = os.getenv("MY_GMAIL")
 MY_APP_PASSWORD = os.getenv("MY_APP_PASSWORD")
 # ==================================================================================
 
+@app.route('/', methods=['GET'])
+def index():
+    return jsonify({
+        "service": "Jimson John Portfolio API",
+        "status": "Online",
+        "version": "1.3.0",
+        "endpoints": ["/api/status", "/api/contact"]
+    })
+
 @app.route('/api/status', methods=['GET'])
 def get_status():
     return jsonify({
+        "service": "Jimson John Portfolio API",
         "status": "Online",
         "message": "Hello! Welcome to my Data Science Portfolio API.",
-        "version": "1.2.1"
+        "version": "1.3.0",
+        "timestamp": datetime.now(timezone.utc).isoformat()
     })
 
 @app.route('/api/contact', methods=['POST'])
@@ -83,7 +95,6 @@ def contact():
     }), 400
 
 if __name__ == '__main__':
-    # ILIREKEBISHWA: os.environ.get('PORT') inairuhusu Render kuchagua port yenyewe mtandaoni
     port = int(os.environ.get('PORT', 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
-# %%
+    debug_mode = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
+    app.run(debug=debug_mode, host='0.0.0.0', port=port)

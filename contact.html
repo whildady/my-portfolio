@@ -3,14 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contact Jimson John — Let's talk about your next data science or web project.">
+  <meta name="description" content="Contact Jimson John — Let's talk about your next Data Science, Generative AI, Cloud, or Full-Stack Web project.">
+  <meta name="theme-color" content="#050508">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Let's Talk | Jimson John">
+  <meta property="og:description" content="Get in touch with Jimson John via Email, WhatsApp, or direct secure message.">
+  <meta property="og:image" content="assets/images/profile1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Let's Talk | Jimson John</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=2026">
+  <link rel="alternate icon" type="image/png" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -51,6 +58,15 @@
             <div>
               <strong>Email Me</strong>
               <a href="mailto:jimsonjohn014@gmail.com">jimsonjohn014@gmail.com</a>
+              <button type="button" class="copy-email-btn" data-copy-email="jimsonjohn014@gmail.com">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <strong>WhatsApp Direct</strong>
+              <a href="https://wa.me/255738050514" target="_blank" rel="noopener noreferrer">+255 738 050 514 &mdash; Chat Now</a>
             </div>
           </div>
 
@@ -58,7 +74,7 @@
             <div class="contact-info-icon"><i class="fab fa-linkedin-in"></i></div>
             <div>
               <strong>LinkedIn</strong>
-              <a href="https://linkedin.com/" target="_blank">Connect on LinkedIn</a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
             </div>
           </div>
 
@@ -66,7 +82,15 @@
             <div class="contact-info-icon"><i class="fab fa-github"></i></div>
             <div>
               <strong>GitHub</strong>
-              <a href="https://github.com/" target="_blank">View My Repositories</a>
+              <a href="https://github.com/whildady" target="_blank" rel="noopener noreferrer">github.com/whildady</a>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i data-lucide="file-down"></i></div>
+            <div>
+              <strong>Curriculum Vitae</strong>
+              <a href="assets/docs/Jimson-John-CV.docx" download="Jimson-John-CV.docx">Download Jimson John CV (DOCX)</a>
             </div>
           </div>
 
@@ -74,7 +98,7 @@
             <div class="contact-info-icon"><i data-lucide="calendar-check"></i></div>
             <div>
               <strong>Availability</strong>
-              <span>Open to Remote & Local (Tanzania)</span>
+              <span>Open to Global Remote &amp; Local (Dar es Salaam, Tanzania)</span>
             </div>
           </div>
         </div>
@@ -82,7 +106,14 @@
         <div class="contact-form-wrap">
           <div class="section-label">Direct Message</div>
           <h2>Send a Message</h2>
-          <form id="portfolioContactForm" class="contact-form" style="margin-top: 1.5rem;">
+          <div class="inquiry-chips" role="group" aria-label="Select inquiry topic">
+            <button type="button" class="inquiry-chip" data-topic="Data Science / ML" aria-pressed="false">Data Science / ML</button>
+            <button type="button" class="inquiry-chip" data-topic="GenAI / LLM Integration" aria-pressed="false">GenAI / LLM Integration</button>
+            <button type="button" class="inquiry-chip" data-topic="Cloud &amp; APIs" aria-pressed="false">Cloud &amp; APIs</button>
+            <button type="button" class="inquiry-chip" data-topic="Full-Stack Web App" aria-pressed="false">Full-Stack Web App</button>
+            <button type="button" class="inquiry-chip" data-topic="Job / Consulting" aria-pressed="false">Job / Consulting</button>
+          </div>
+          <form id="portfolioContactForm" class="contact-form" style="margin-top: 1.2rem;">
             <div class="form-group">
               <label for="name">Your Name</label>
               <input type="text" id="name" name="name" required placeholder="John Doe">
@@ -104,11 +135,36 @@
 
     <div class="white-container fade-in">
       <div class="section-label">Trust</div>
-      <h2>Secure & Reliable</h2>
+      <h2>Secure &amp; Reliable</h2>
       <p class="intro-text">
-        All messages sent through this form are encrypted and delivered directly to my private backend API.
+        All messages sent through this form are transmitted securely over HTTPS/TLS via EmailJS directly to my inbox.
         Your data is handled with the highest standards of privacy and professional ethics.
       </p>
+    </div>
+
+    <div class="white-container fade-in">
+      <div class="section-label">FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+      <p class="intro-text">Quick answers about working together on data, AI, or web engineering projects.</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">How quickly do you respond to inquiries?</button>
+          <div class="faq-answer">I respond to email and contact form inquiries within 24 hours. For urgent discussions, you can reach me directly on WhatsApp (+255 738 050 514).</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">Are you available for international remote roles or freelance work?</button>
+          <div class="faq-answer">Yes. I am based in Dar es Salaam, Tanzania (EAT / UTC+3) and work seamlessly with international remote teams across English, Kiswahili, and French environments.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">What kinds of projects do you take on?</button>
+          <div class="faq-answer">Predictive machine learning pipelines (churn, fraud, clustering), Generative AI integrations (Gemini / RAG), cloud-deployed Flask &amp; FastAPI backends, and responsive full-stack web apps.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">Can I review your CV and code repositories before reaching out?</button>
+          <div class="faq-answer">Yes — you can download my full CV right from this page or browse my open repositories on GitHub at github.com/whildady.</div>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -126,24 +182,33 @@
         <a href="index.html">Home</a>
         <a href="about.html">Competencies</a>
         <a href="contact.html">Contact</a>
+        <a href="assets/docs/Jimson-John-CV.docx" download="Jimson-John-CV.docx">Download CV</a>
       </div>
       <div class="footer-col">
         <h4>Connect</h4>
-        <a href="https://github.com/" target="_blank">GitHub</a>
-        <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/whildady" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://wa.me/255738050514" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="mailto:jimsonjohn014@gmail.com">Email</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 Jimson John. All Rights Reserved. Designed for Big Data Technologies Practical.</p>
+      <p>&copy; 2026 Jimson John. All Rights Reserved.</p>
       <div class="footer-socials">
-        <a href="#" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
-        <a href="#" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.062 2.062 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
+        <a href="https://github.com/whildady" target="_blank" rel="noopener noreferrer" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.062 2.062 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
       </div>
     </div>
   </footer>
 
-  <button class="back-to-top" aria-label="Back to top">↑</button>
+  <div id="toast" class="toast-notification" role="status" aria-live="polite"></div>
+
+  <a href="https://wa.me/255738050514" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.625.172.297.766 1.266 1.656 2.047 1.141 1.016 2.094 1.328 2.391 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.703.797 2 .953.297.156.484.219.563.344.078.125.078.734-.172 1.438z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <button class="back-to-top" aria-label="Back to top">&uarr;</button>
 
   <script src="js/main.js"></script>
 
@@ -168,7 +233,7 @@
 
           if (!responseStatus || !submitBtn) return;
 
-          // Onyesha spinner
+          // Show spinner
           responseStatus.style.display = 'block';
           responseStatus.style.color = '#06b6d4';
           responseStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending message...';
@@ -178,12 +243,12 @@
           emailjs.sendForm('service_vugpxih', 'template_141z5ix', e.target)
             .then(function() {
               responseStatus.style.color = '#4CAF50';
-              responseStatus.innerText = '✅ Message sent successfully! I will get back to you soon.';
+              responseStatus.innerText = 'Message sent successfully! I will get back to you soon.';
               contactForm.reset();
             }, function(error) {
               console.error('EmailJS Error:', error);
               responseStatus.style.color = '#f44336';
-              responseStatus.innerText = '❌ Failed to send: ' + JSON.stringify(error);
+              responseStatus.innerText = 'Failed to send: ' + JSON.stringify(error);
             })
             .finally(() => {
               submitBtn.disabled = false;
