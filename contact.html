@@ -11,7 +11,8 @@
   <meta property="og:image" content="assets/images/profile1.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <title>Let's Talk | Jimson John</title>
-  <link rel="stylesheet" href="css/style.css?v=2026v6">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css?v=2026v7">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=2026">
@@ -27,11 +28,16 @@
     <a href="index.html" class="nav-brand">Jimson<span>.</span></a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="index.html"><i data-lucide="home"></i> Home</a></li>
-        <li><a href="about.html"><i data-lucide="user"></i> Competencies</a></li>
-        <li><a href="contact.html" class="active nav-cta">Let's Talk</a></li>
+        <li><a href="index.html"><i data-lucide="home"></i> <span data-i18n="nav_home">Home</span></a></li>
+        <li><a href="about.html"><i data-lucide="user"></i> <span data-i18n="nav_comp">Competencies</span></a></li>
+        <li><a href="contact.html" class="active nav-cta" data-i18n="nav_talk">Let's Talk</a></li>
       </ul>
       <div class="nav-utilities">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="sw" aria-pressed="false">SW</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
         <button type="button" class="nav-cmd-btn" aria-label="Search portfolio">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span class="nav-cmd-label">Search</span>
@@ -50,7 +56,7 @@
 
     <div class="hero-section fade-in" style="padding-top: 1rem;">
       <div class="section-label light">Contact</div>
-      <h1 class="big-name">Let's Talk Business</h1>
+      <h1 class="big-name" data-i18n="contact_title">Let's Talk Business</h1>
       <div class="divider"></div>
       <p class="hero-tagline">Ready to elevate your data strategy or build a custom application? I'm available for new opportunities and collaborations.</p>
     </div>
@@ -59,7 +65,7 @@
       <div class="contact-layout">
         <div class="contact-info-cards">
           <div class="section-label">Get in touch</div>
-          <h2>Contact Information</h2>
+          <h2 data-i18n="contact_info">Contact Information</h2>
           <p class="intro-text" style="text-align: left; margin-bottom: 2rem;">Feel free to reach out through any of these channels. I typically respond within 24 hours.</p>
 
           <div class="contact-info-item">
@@ -99,7 +105,8 @@
             <div class="contact-info-icon"><i data-lucide="file-down"></i></div>
             <div>
               <strong>Curriculum Vitae</strong>
-              <a href="assets/docs/Jimson-John-CV.docx" download="Jimson-John-CV.docx">Download Jimson John CV (DOCX)</a>
+              <a href="assets/docs/Jimson-John-CV.docx" download="Jimson-John-CV.docx">Download DOCX</a>
+              <button type="button" class="copy-email-btn" data-open-cv>Preview / PDF</button>
             </div>
           </div>
 
@@ -114,7 +121,7 @@
 
         <div class="contact-form-wrap">
           <div class="section-label">Direct Message</div>
-          <h2>Send a Message</h2>
+          <h2 data-i18n="contact_send">Send a Message</h2>
           <div class="inquiry-chips" role="group" aria-label="Select inquiry topic">
             <button type="button" class="inquiry-chip" data-topic="Data Science / ML" aria-pressed="false">Data Science / ML</button>
             <button type="button" class="inquiry-chip" data-topic="GenAI / LLM Integration" aria-pressed="false">GenAI / LLM Integration</button>
@@ -153,7 +160,7 @@
 
     <div class="white-container fade-in">
       <div class="section-label">FAQ</div>
-      <h2>Frequently Asked Questions</h2>
+      <h2 data-i18n="contact_faq">Frequently Asked Questions</h2>
       <p class="intro-text">Quick answers about working together on data, AI, or web engineering projects.</p>
 
       <div class="faq-list">
@@ -215,7 +222,7 @@
 
   <button class="back-to-top" aria-label="Back to top">&uarr;</button>
 
-  <script src="js/main.js?v=2026v6"></script>
+  <script src="js/main.js?v=2026v7"></script>
 
   <!-- EmailJS SDK -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>

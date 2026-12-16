@@ -14,7 +14,8 @@
   <meta name="twitter:title" content="Jimson John | Data Scientist Portfolio">
   <meta name="twitter:description" content="Data Science, GenAI &amp; ML, Cloud Computing, and Full-Stack Web Engineering.">
   <title>Jimson John | Data Scientist Portfolio</title>
-  <link rel="stylesheet" href="css/style.css?v=2026v6">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css?v=2026v7">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=2026">
@@ -30,11 +31,16 @@
     <a href="index.html" class="nav-brand">Jimson<span>.</span></a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="index.html" class="active"><i data-lucide="home"></i> Home</a></li>
-        <li><a href="about.html"><i data-lucide="user"></i> Competencies</a></li>
-        <li><a href="contact.html" class="nav-cta">Let's Talk</a></li>
+        <li><a href="index.html" class="active"><i data-lucide="home"></i> <span data-i18n="nav_home">Home</span></a></li>
+        <li><a href="about.html"><i data-lucide="user"></i> <span data-i18n="nav_comp">Competencies</span></a></li>
+        <li><a href="contact.html" class="nav-cta" data-i18n="nav_talk">Let's Talk</a></li>
       </ul>
       <div class="nav-utilities">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="sw" aria-pressed="false">SW</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
         <button type="button" class="nav-cmd-btn" aria-label="Search portfolio">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span class="nav-cmd-label">Search</span>
@@ -52,15 +58,16 @@
 
     <div class="hero-split fade-in">
       <div class="hero-content">
-        <span class="hero-badge">Data Science &amp; Cloud</span>
+        <span class="hero-badge" data-i18n="hero_badge">Data Science &amp; Cloud</span>
         <h1 class="big-name">Jimson John</h1>
         <div class="hero-role"><span class="typed-text"></span></div>
         <div class="divider"></div>
-        <p class="hero-tagline">Building intelligent, scalable systems at the intersection of data science, cloud computing, and modern web development.</p>
+        <p class="hero-tagline" data-i18n="hero_tagline">Building intelligent, scalable systems at the intersection of data science, cloud computing, and modern web development.</p>
         <div class="hero-actions">
-          <a href="about.html" class="btn-primary">View My Work</a>
-          <a href="contact.html" class="btn-outline">Get In Touch</a>
-          <a href="assets/docs/Jimson-John-CV.docx" download="Jimson-John-CV.docx" class="btn-download"><i data-lucide="file-down" style="width:16px;height:16px;"></i> Download CV</a>
+          <a href="about.html" class="btn-primary" data-i18n="hero_work_btn">View My Work</a>
+          <a href="contact.html" class="btn-outline" data-i18n="hero_touch_btn">Get In Touch</a>
+          <button type="button" class="btn-download" data-open-cv><i data-lucide="eye" style="width:16px;height:16px;"></i> <span data-i18n="hero_preview_cv">Preview CV</span></button>
+          <a href="assets/docs/Jimson-John-CV.docx" download="Jimson-John-CV.docx" class="btn-download"><i data-lucide="file-down" style="width:16px;height:16px;"></i> <span data-i18n="hero_cv_btn">Download CV</span></a>
         </div>
         <div class="hero-location">
           <i data-lucide="map-pin"></i>
@@ -73,10 +80,10 @@
         <span class="hero-float-badge badge-2">Gemini GenAI</span>
         <span class="hero-float-badge badge-3">AWS Cloud</span>
         <div class="hero-image-frame">
-          <img src="assets/images/profile1.jpg" alt="Jimson John">
+          <img src="assets/images/profile1.jpg" alt="Jimson John" fetchpriority="high" decoding="async">
           <div class="hero-status">
             <span class="status-dot"></span>
-            Available for new opportunities
+            <span data-i18n="hero_available">Available for new opportunities</span>
           </div>
         </div>
       </div>
@@ -204,7 +211,7 @@
 
     <div class="dark-section fade-in">
       <div class="section-label">Expertise</div>
-      <h2 class="section-title">What I Do</h2>
+      <h2 class="section-title" data-i18n="sec_what_i_do">What I Do</h2>
       <p class="section-subtitle">Combining data-driven insights with scalable cloud infrastructure</p>
 
       <div class="services-grid">
@@ -233,13 +240,13 @@
 
     <div class="dark-section fade-in">
       <div class="section-label">Selected Work</div>
-      <h2 class="section-title">Featured Work Spotlight</h2>
+      <h2 class="section-title" data-i18n="sec_spotlight">Featured Work Spotlight</h2>
       <p class="section-subtitle">Production platforms and machine learning pipelines engineered for real-world impact</p>
 
       <div class="featured-spotlight-grid">
         <article class="spotlight-card">
           <div class="spotlight-media">
-            <img src="assets/images/web.png" alt="EGM MUSIC ACADEMY">
+            <img src="assets/images/opt/web.jpg" alt="EGM MUSIC ACADEMY" loading="lazy" decoding="async">
             <span class="spotlight-badge live">Live Production</span>
           </div>
           <div class="spotlight-body">
@@ -259,7 +266,7 @@
 
         <article class="spotlight-card">
           <div class="spotlight-media">
-            <img src="assets/images/cloud.png" alt="Smart Landlord AI">
+            <img src="assets/images/opt/cloud.jpg" alt="Smart Landlord AI" loading="lazy" decoding="async">
             <span class="spotlight-badge live">Live Production</span>
           </div>
           <div class="spotlight-body">
@@ -279,7 +286,7 @@
 
         <article class="spotlight-card">
           <div class="spotlight-media">
-            <img src="assets/images/ml.png" alt="Tanzania Telecom Churn Prediction">
+            <img src="assets/images/opt/ml.jpg" alt="Tanzania Telecom Churn Prediction" loading="lazy" decoding="async">
             <span class="spotlight-badge ml">ML Pipeline</span>
           </div>
           <div class="spotlight-body">
@@ -304,7 +311,7 @@
 
     <div class="white-container fade-in">
       <div class="section-label">About Me</div>
-      <h2>Hey, I'm Jimson John, a Data Scientist</h2>
+      <h2 data-i18n="sec_about">Hey, I'm Jimson John, a Data Scientist</h2>
       <p class="intro-text">
         I am a passionate Data Science student with interests in cloud computing, machine learning, web development, and data analytics. I enjoy solving real-world problems using technology and continuously improving my technical skills in programming, artificial intelligence, and modern cloud platforms.
       </p>
@@ -316,9 +323,9 @@
       </p>
 
       <div class="animated-icons">
-        <img src="assets/images/profile1.jpg" alt="Jimson - Data Science" class="icon personal-icon">
-        <img src="assets/images/profile2.jpg" alt="Jimson - Cloud Computing" class="icon personal-icon">
-        <img src="assets/images/profile3.jpg" alt="Jimson - Web Dev" class="icon personal-icon">
+        <img src="assets/images/profile1.jpg" alt="Jimson - Data Science" class="icon personal-icon" loading="lazy" decoding="async">
+        <img src="assets/images/profile2.jpg" alt="Jimson - Cloud Computing" class="icon personal-icon" loading="lazy" decoding="async">
+        <img src="assets/images/profile3.jpg" alt="Jimson - Web Dev" class="icon personal-icon" loading="lazy" decoding="async">
       </div>
 
       <div class="animated-text">
@@ -359,7 +366,7 @@
 
     <div class="white-container fade-in">
       <div class="section-label">Methodology</div>
-      <h2 class="section-title" style="color:#111;">My Working Process</h2>
+      <h2 class="section-title" style="color:#111;" data-i18n="sec_process">My Working Process</h2>
       <p class="section-subtitle" style="color:#666;">How I bring your ideas to life</p>
 
       <div class="process-steps">
@@ -388,7 +395,7 @@
 
     <div class="white-container fade-in">
       <div class="section-label">Philosophy</div>
-      <h2 class="section-title" style="color:#111;">Professional Ethos</h2>
+      <h2 class="section-title" style="color:#111;" data-i18n="sec_ethos">Professional Ethos</h2>
       <p class="section-subtitle" style="color:#666;">The core values that drive my technical decisions</p>
 
       <div class="ethos-grid">
@@ -453,6 +460,6 @@
 
   <button class="back-to-top" aria-label="Back to top">&uarr;</button>
 
-  <script src="js/main.js?v=2026v6"></script>
+  <script src="js/main.js?v=2026v7"></script>
 </body>
 </html>

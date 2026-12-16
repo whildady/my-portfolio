@@ -6,6 +6,12 @@ const PROJECT_CASE_STUDIES = {
     problem: 'Manual student registration, scattered course records, and slow administrative follow-ups created bottlenecks for academy instructors and students.',
     solution: 'Built a responsive web portal integrated with Google Firestore for real-time enrollment updates, structured student profiles, and streamlined course management.',
     impact: 'Eliminated paper-based enrollment friction and gave staff instant, centralized visibility over active cohorts and student progress.',
+    architecture: [
+      { layer: '01 Client UI', detail: 'Responsive HTML5 / CSS3 / ES6 Portal' },
+      { layer: '02 Sync Layer', detail: 'Firestore SDK Real-Time Listeners' },
+      { layer: '03 Cloud DB', detail: 'Google Cloud Firestore Collections' },
+      { layer: '04 Hosting', detail: 'Production Web Deployment' }
+    ],
     stack: ['HTML5 / CSS3', 'JavaScript ES6+', 'Google Firestore', 'Real-Time Sync'],
     liveUrl: 'https://egm-music.wuaze.com/',
     githubUrl: 'https://github.com/whildady'
@@ -17,6 +23,12 @@ const PROJECT_CASE_STUDIES = {
     problem: 'Property managers spend hours manually extracting lease details, tracking tenant billing, and organizing unstructured property records.',
     solution: 'Engineered a cloud-connected platform backed by Firebase and Google Gemini API to parse property documents automatically and surface portfolio analytics.',
     impact: 'Demonstrates practical Generative AI integration that cuts manual data entry and accelerates property portfolio decision-making.',
+    architecture: [
+      { layer: '01 Frontend', detail: 'Property Manager Dashboard UI' },
+      { layer: '02 AI Engine', detail: 'Google Gemini API Structured Parsing' },
+      { layer: '03 Data Layer', detail: 'Firebase Auth & Realtime Storage' },
+      { layer: '04 Insights', detail: 'Automated Portfolio Analytics' }
+    ],
     stack: ['Gemini AI API', 'Firebase', 'Cloud Architecture', 'Web Engineering'],
     liveUrl: 'http://smartlandlord.great-site.net',
     githubUrl: 'https://github.com/whildady'
@@ -28,6 +40,12 @@ const PROJECT_CASE_STUDIES = {
     problem: 'Telecom operators lose significant recurring revenue when high-risk subscribers leave without early retention interventions.',
     solution: 'Built a supervised ML workflow with data cleaning, feature engineering, MySQL integration, and Scikit-learn classification models evaluated across precision/recall metrics.',
     impact: 'Identifies at-risk customer segments early so retention teams can target offers proactively and reduce preventable subscriber attrition.',
+    architecture: [
+      { layer: '01 Data Store', detail: 'MySQL Subscriber & Usage Tables' },
+      { layer: '02 Pipeline', detail: 'Pandas Cleaning & Feature Engineering' },
+      { layer: '03 ML Model', detail: 'Scikit-learn Stratified Classifiers' },
+      { layer: '04 Retention', detail: 'Risk Scoring & Action Triggers' }
+    ],
     stack: ['Python', 'Scikit-learn', 'Pandas', 'MySQL'],
     liveUrl: null,
     githubUrl: 'https://github.com/whildady'
@@ -39,6 +57,12 @@ const PROJECT_CASE_STUDIES = {
     problem: 'High-volume transaction streams contain rare fraudulent events hidden among legitimate activity, making rule-based checks brittle.',
     solution: 'Implemented class-imbalance handling, domain-driven feature engineering, and supervised classification models in Python to flag suspicious patterns.',
     impact: 'Improved anomaly detection reliability while keeping false-positive alerts low for smoother legitimate customer experiences.',
+    architecture: [
+      { layer: '01 Events', detail: 'Transaction Amount & Metadata Stream' },
+      { layer: '02 Balance', detail: 'Imbalance Weighting & Scaling' },
+      { layer: '03 Classifier', detail: 'Python / Scikit-learn Scoring' },
+      { layer: '04 Triage', detail: 'Low-False-Positive Risk Alerts' }
+    ],
     stack: ['Python', 'Scikit-learn', 'Pandas & NumPy', 'Feature Engineering'],
     liveUrl: null,
     githubUrl: 'https://github.com/whildady'
@@ -50,6 +74,12 @@ const PROJECT_CASE_STUDIES = {
     problem: 'One-size-fits-all marketing campaigns waste budget because customer purchasing frequency, recency, and value vary widely.',
     solution: 'Extracted and aggregated customer metrics with SQL, applied feature scaling and K-Means clustering, and translated clusters into clear business segments.',
     impact: 'Enabled targeted marketing strategies tailored to high-value, growth, and dormant customer cohorts.',
+    architecture: [
+      { layer: '01 Warehouse', detail: 'SQL RFM Aggregation Queries' },
+      { layer: '02 Transform', detail: 'Log Scaling & StandardScaler' },
+      { layer: '03 Clustering', detail: 'K-Means (Elbow & Silhouette Tuned)' },
+      { layer: '04 Strategy', detail: 'Persona Playbooks & Campaign ROI' }
+    ],
     stack: ['SQL', 'Python', 'K-Means Clustering', 'Data Visualization'],
     liveUrl: null,
     githubUrl: 'https://github.com/whildady'
@@ -61,6 +91,12 @@ const PROJECT_CASE_STUDIES = {
     problem: 'Portfolio and data-driven applications require reliable cross-origin APIs, environment-based secret management, and zero-downtime cloud hosting.',
     solution: 'Architected a Flask REST backend with Gunicorn, CORS configuration, and health endpoints deployed on Render alongside static frontend delivery.',
     impact: 'Provides live API telemetry, clean separation of concerns, and production-ready deployment workflows via GitHub CI/CD.',
+    architecture: [
+      { layer: '01 Client', detail: 'Static ES6+ Frontend (Vercel/CDN)' },
+      { layer: '02 Gateway', detail: 'CORS + HTTPS REST Endpoints' },
+      { layer: '03 Runtime', detail: 'Python Flask + Gunicorn (Render)' },
+      { layer: '04 Ops', detail: 'GitHub CI/CD & Health Telemetry' }
+    ],
     stack: ['Flask / Python', 'REST APIs', 'AWS & Render', 'Vercel'],
     liveUrl: null,
     githubUrl: 'https://github.com/whildady'
@@ -72,9 +108,96 @@ const PROJECT_CASE_STUDIES = {
     problem: 'Complex community problems need rapid validation and working technical demos before committing to long development cycles.',
     solution: 'Collaborated in cross-functional teams using agile sprints to scope MVPs, wire data/API layers, and present functional prototypes.',
     impact: 'Strengthened rapid problem-solving, technical pitching, and resilient delivery under tight time constraints.',
+    architecture: [
+      { layer: '01 Discovery', detail: 'Rapid Problem Scoping & MVP Spec' },
+      { layer: '02 Build', detail: 'Agile UI & API Sprint Integration' },
+      { layer: '03 Data', detail: 'Live Demo Datasets & Validation' },
+      { layer: '04 Pitch', detail: 'Stakeholder & Judge Walkthrough' }
+    ],
     stack: ['Agile Sprints', 'Rapid Prototyping', 'APIs & Data', 'Team Collaboration'],
     liveUrl: null,
     githubUrl: 'https://github.com/whildady'
+  }
+};
+
+const TRANSLATIONS = {
+  en: {
+    nav_home: 'Home',
+    nav_comp: 'Competencies',
+    nav_talk: "Let's Talk",
+    hero_badge: 'Data Science & Cloud',
+    hero_tagline: 'Building intelligent, scalable systems at the intersection of data science, cloud computing, and modern web development.',
+    hero_work_btn: 'View My Work',
+    hero_touch_btn: 'Get In Touch',
+    hero_cv_btn: 'Download CV',
+    hero_preview_cv: 'Preview CV',
+    hero_available: 'Available for new opportunities',
+    sec_what_i_do: 'What I Do',
+    sec_spotlight: 'Featured Work Spotlight',
+    sec_about: "Hey, I'm Jimson John, a Data Scientist",
+    sec_process: 'My Working Process',
+    sec_ethos: 'Professional Ethos',
+    comp_title: 'Core Competencies',
+    comp_tech: 'Technical Expertise',
+    comp_projects: 'Featured Projects Portfolio',
+    comp_ml_demo: 'Live Telecom Churn ML Simulator',
+    comp_github: 'Live GitHub Activity & Repositories',
+    contact_title: "Let's Talk Business",
+    contact_info: 'Contact Information',
+    contact_send: 'Send a Message',
+    contact_faq: 'Frequently Asked Questions'
+  },
+  sw: {
+    nav_home: 'Nyumbani',
+    nav_comp: 'Ujuzi & Miradi',
+    nav_talk: 'Tuwasiliane',
+    hero_badge: 'Sayansi ya Data & Cloud',
+    hero_tagline: 'Ninajenga mifumo mahiri inayokua kwa urahisi katika Sayansi ya Data, Cloud Computing, na Web Development ya kisasa.',
+    hero_work_btn: 'Angalia Kazi Zangu',
+    hero_touch_btn: 'Wasiliana Nami',
+    hero_cv_btn: 'Pakua CV',
+    hero_preview_cv: 'Tazama CV',
+    hero_available: 'Napatikana kwa fursa mpya',
+    sec_what_i_do: 'Ninachofanya',
+    sec_spotlight: 'Miradi Iliyoangaziwa',
+    sec_about: 'Hujambo, Mimi ni Jimson John, Data Scientist',
+    sec_process: 'Mchakato Wangu wa Kazi',
+    sec_ethos: 'Maadili ya Kitaaluma',
+    comp_title: 'Uwezo na Ujuzi Mkuu',
+    comp_tech: 'Utaalamu wa Kiufundi',
+    comp_projects: 'Orodha ya Miradi Bora',
+    comp_ml_demo: 'Jaribu Model ya Telecom Churn Moja kwa Moja',
+    comp_github: 'Shughuli za Moja kwa Moja za GitHub',
+    contact_title: 'Tuzungumze Biashara',
+    contact_info: 'Taarifa za Mawasiliano',
+    contact_send: 'Tuma Ujumbe',
+    contact_faq: 'Maswali Yanayoulizwa Mara kwa Mara'
+  },
+  fr: {
+    nav_home: 'Accueil',
+    nav_comp: 'Compétences',
+    nav_talk: 'Discutons',
+    hero_badge: 'Science des Données & Cloud',
+    hero_tagline: 'Conception de systèmes intelligents et évolutifs à la croisée de la data science, du cloud et du développement web.',
+    hero_work_btn: 'Voir Mes Projets',
+    hero_touch_btn: 'Me Contacter',
+    hero_cv_btn: 'Télécharger CV',
+    hero_preview_cv: 'Aperçu CV',
+    hero_available: 'Disponible pour de nouvelles opportunités',
+    sec_what_i_do: 'Ce Que Je Fais',
+    sec_spotlight: 'Projets en Vedette',
+    sec_about: 'Bonjour, je suis Jimson John, Data Scientist',
+    sec_process: 'Ma Méthodologie',
+    sec_ethos: 'Éthique Professionnelle',
+    comp_title: 'Compétences Clés',
+    comp_tech: 'Expertise Technique',
+    comp_projects: 'Portfolio des Projets',
+    comp_ml_demo: 'Simulateur ML de Churn Télécom en Direct',
+    comp_github: 'Activité GitHub en Direct',
+    contact_title: 'Parlons Projets',
+    contact_info: 'Coordonnées',
+    contact_send: 'Envoyer un Message',
+    contact_faq: 'Questions Fréquentes'
   }
 };
 
@@ -570,10 +693,11 @@ function getAssistantResponse(query) {
   if (hasWord(['cv', 'resume']) || hasAny(['download'])) {
     return {
       text: isSwahili
-        ? 'Unaweza kupakua CV kamili ya Jimson John Kitinusa moja kwa moja kwa kubofya kitufe hapa chini!'
-        : "You can download Jimson John Kitinusa's full Curriculum Vitae directly below!",
+        ? 'Unaweza kutazama CV moja kwa moja hapa (na kuhifadhi kama PDF) au kupakua faili la DOCX!'
+        : "Preview Jimson's Curriculum Vitae right here (with Save as PDF) or download the DOCX file!",
       actions: [
-        { label: 'Download Jimson CV (DOCX)', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
+        { label: isSwahili ? 'Tazama CV (PDF)' : 'Preview CV (PDF)', cmd: 'open-cv' },
+        { label: 'Download DOCX', href: 'assets/docs/Jimson-John-CV.docx', download: 'Jimson-John-CV.docx' }
       ]
     };
   }
@@ -991,6 +1115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const problemEl = document.getElementById('caseModalProblem');
     const solutionEl = document.getElementById('caseModalSolution');
     const impactEl = document.getElementById('caseModalImpact');
+    const archEl = document.getElementById('caseModalArch');
     const tagsEl = document.getElementById('caseModalTags');
     const liveLinkEl = document.getElementById('caseModalLive');
     const githubLinkEl = document.getElementById('caseModalGithub');
@@ -1005,6 +1130,29 @@ document.addEventListener('DOMContentLoaded', () => {
       problemEl.textContent = item.problem;
       solutionEl.textContent = item.solution;
       impactEl.textContent = item.impact;
+
+      if (archEl) {
+        archEl.textContent = '';
+        if (Array.isArray(item.architecture) && item.architecture.length) {
+          const heading = document.createElement('div');
+          heading.className = 'case-arch-title';
+          heading.textContent = 'System Architecture Blueprint';
+
+          const flow = document.createElement('div');
+          flow.className = 'case-arch-flow';
+          item.architecture.forEach(node => {
+            const box = document.createElement('div');
+            box.className = 'case-arch-node';
+            const lbl = document.createElement('span');
+            lbl.textContent = node.layer;
+            const val = document.createElement('strong');
+            val.textContent = node.detail;
+            box.append(lbl, val);
+            flow.appendChild(box);
+          });
+          archEl.append(heading, flow);
+        }
+      }
 
       tagsEl.textContent = '';
       item.stack.forEach(tech => {
@@ -1215,7 +1363,7 @@ document.addEventListener('DOMContentLoaded', () => {
     aiMessages.scrollTop = aiMessages.scrollHeight;
   }
 
-  function renderBotReply(res) {
+  function renderBotReply(res, sourceLabel) {
     if (res.effect === 'clear-chat') {
       clearAiChat();
       return;
@@ -1227,6 +1375,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const txt = document.createElement('div');
     txt.textContent = res.text;
     bMsg.appendChild(txt);
+
+    if (sourceLabel) {
+      const tag = document.createElement('div');
+      tag.style.fontSize = '0.66rem';
+      tag.style.color = '#6ee7b7';
+      tag.style.marginTop = '0.35rem';
+      tag.style.fontFamily = "'Roboto Mono', monospace";
+      tag.textContent = sourceLabel;
+      bMsg.appendChild(tag);
+    }
 
     if (Array.isArray(res.actions) && res.actions.length) {
       const row = document.createElement('div');
@@ -1245,6 +1403,13 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.className = 'ai-action-link';
           btn.textContent = act.label;
           btn.addEventListener('click', () => sendAiQuery('Ping live API'));
+          row.appendChild(btn);
+        } else if (act.cmd === 'open-cv') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ai-action-link';
+          btn.textContent = act.label;
+          btn.addEventListener('click', openCvModal);
           row.appendChild(btn);
         } else if (act.href) {
           const link = document.createElement('a');
@@ -1274,7 +1439,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function sendAiQuery(text) {
+  async function sendAiQuery(text) {
     const clean = text.trim();
     if (!clean) return;
     const uMsg = document.createElement('div');
@@ -1288,10 +1453,39 @@ document.addEventListener('DOMContentLoaded', () => {
     aiMessages.appendChild(typing);
     aiMessages.scrollTop = aiMessages.scrollHeight;
 
-    setTimeout(() => {
-      typing.remove();
-      renderBotReply(getAssistantResponse(clean));
-    }, 300);
+    const localRes = getAssistantResponse(clean);
+    if (localRes.effect) {
+      setTimeout(() => {
+        typing.remove();
+        renderBotReply(localRes);
+      }, 260);
+      return;
+    }
+
+    // Try live Gemini endpoint on Render (3.5s timeout), fall back cleanly to local AI brain
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      const activeLang = document.documentElement.getAttribute('lang') || 'en';
+      const resp = await fetch('https://jimson-portfolio-api.onrender.com/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: clean, lang: activeLang }),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.status === 'ok' && data.reply) {
+          typing.remove();
+          renderBotReply({ text: data.reply, actions: localRes.actions }, 'Powered by Gemini Live API');
+          return;
+        }
+      }
+    } catch {}
+
+    typing.remove();
+    renderBotReply(localRes);
   }
 
   if (aiClearBtn) aiClearBtn.addEventListener('click', clearAiChat);
@@ -1332,6 +1526,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Go to Home', tag: 'Page', action: () => { window.location.href = 'index.html'; } },
     { label: 'Go to Competencies & Projects', tag: 'Page', action: () => { window.location.href = 'about.html'; } },
     { label: 'Go to Contact Page', tag: 'Page', action: () => { window.location.href = 'contact.html'; } },
+    { label: 'Preview CV (Web / Save as PDF)', tag: 'CV', action: () => openCvModal() },
     { label: 'Download Jimson John CV (DOCX)', tag: 'CV', action: () => { const a = document.createElement('a'); a.href = 'assets/docs/Jimson-John-CV.docx'; a.download = 'Jimson-John-CV.docx'; a.click(); } },
     { label: 'Copy Email (jimsonjohn014@gmail.com)', tag: 'Action', action: () => copyTextWithToast('jimsonjohn014@gmail.com', 'Email copied') },
     { label: 'Chat on WhatsApp (+255 738 050 514)', tag: 'External', action: () => window.open('https://wa.me/255738050514', '_blank', 'noopener,noreferrer') },
@@ -1469,6 +1664,308 @@ document.addEventListener('DOMContentLoaded', () => {
       if (aiDrawer.classList.contains('open')) setAiOpen(false);
     }
   });
+
+  /* Web CV Preview Modal + Print/Save as PDF */
+  const cvBackdrop = document.createElement('div');
+  cvBackdrop.id = 'cvModalBackdrop';
+  cvBackdrop.className = 'cv-modal-backdrop';
+  cvBackdrop.setAttribute('role', 'dialog');
+  cvBackdrop.setAttribute('aria-modal', 'true');
+  cvBackdrop.setAttribute('aria-label', 'Curriculum Vitae Preview');
+  cvBackdrop.innerHTML = `
+    <div class="cv-modal">
+      <div class="cv-modal-toolbar">
+        <strong>Curriculum Vitae &mdash; Jimson John Kitinusa</strong>
+        <div class="cv-toolbar-actions">
+          <button type="button" id="cvPrintBtn" class="btn-primary" style="padding:0.45rem 0.9rem;font-size:0.8rem;">Print / Save as PDF</button>
+          <a href="assets/docs/Jimson-John-CV.docx" download="Jimson-John-CV.docx" class="bento-mini-btn">Download DOCX</a>
+          <button type="button" id="cvCloseBtn" class="case-modal-close" aria-label="Close CV preview">&times;</button>
+        </div>
+      </div>
+      <div class="cv-sheet-scroll">
+        <article class="cv-sheet">
+          <header class="cv-sheet-header">
+            <h2>JIMSON JOHN KITINUSA</h2>
+            <div class="cv-sheet-role">Data Scientist &bull; GenAI &amp; ML Engineer &bull; Cloud Architect</div>
+            <div class="cv-sheet-meta">
+              <span>Dar es Salaam, Tanzania (EAT / UTC+3)</span>
+              <span>Email: jimsonjohn014@gmail.com</span>
+              <span>WhatsApp: +255 738 050 514</span>
+              <span>GitHub: github.com/whildady</span>
+            </div>
+          </header>
+
+          <section class="cv-sheet-section">
+            <h3>Professional Profile</h3>
+            <p>Dedicated Data Science scholar and full-stack cloud builder combining statistical modeling, machine learning, Generative AI (Gemini / RAG), and production web APIs to turn complex data into measurable business value.</p>
+          </section>
+
+          <section class="cv-sheet-section">
+            <h3>Experience &amp; Practical Training</h3>
+            <ul>
+              <li><strong>Statistics Practical Training &mdash; Kinondoni Municipal Council:</strong> Collected, cleaned, validated, and analyzed municipal datasets under the Statistics Department to support statistical reporting and evidence-based planning.</li>
+              <li><strong>Professional Training &mdash; CRDB Bank (2024):</strong> Gained hands-on enterprise experience in data collection, validation, analytical reporting, and decision support.</li>
+            </ul>
+          </section>
+
+          <div class="cv-sheet-grid">
+            <section class="cv-sheet-section">
+              <h3>Education</h3>
+              <ul>
+                <li><strong>BSc. Data Science</strong> &mdash; Eastern Africa Statistical Training Centre (EASTC)</li>
+                <li><strong>AWS Cloud Practitioner &amp; Full-Stack Web Dev Bootcamps</strong> (2024&ndash;2025)</li>
+              </ul>
+            </section>
+            <section class="cv-sheet-section">
+              <h3>Languages</h3>
+              <ul>
+                <li><strong>English</strong> &mdash; Fluent (Speaking, Reading, Writing)</li>
+                <li><strong>Kiswahili</strong> &mdash; Fluent (Speaking, Reading, Writing)</li>
+                <li><strong>French</strong> &mdash; Fluent (Speaking, Reading, Writing)</li>
+              </ul>
+            </section>
+          </div>
+
+          <section class="cv-sheet-section">
+            <h3>Core Technical Stack</h3>
+            <div class="cv-sheet-tags">
+              <span>Python (Pandas, NumPy, Scikit-learn)</span><span>Gemini AI / LangChain / RAG</span>
+              <span>AWS (SageMaker, Lambda, S3)</span><span>Flask &amp; FastAPI</span>
+              <span>MySQL / PostgreSQL / Firestore</span><span>R &amp; Stata</span>
+              <span>Docker &amp; MLOps</span><span>HTML5 / CSS3 / JS / PHP / C++</span>
+            </div>
+          </section>
+
+          <section class="cv-sheet-section" style="margin-bottom:0;">
+            <h3>Key Engineering Projects</h3>
+            <ul>
+              <li><strong>EGM MUSIC ACADEMY:</strong> Live EdTech management platform with Google Firestore real-time synchronization.</li>
+              <li><strong>Smart Landlord AI:</strong> Live PropTech platform integrating Gemini API &amp; Firebase for automated property document parsing.</li>
+              <li><strong>Tanzania Telecom Customer Churn Prediction:</strong> Supervised ML pipeline using Python, Scikit-learn, and MySQL.</li>
+              <li><strong>Fraud Detection &amp; Customer Segmentation:</strong> Anomaly detection and K-Means RFM clustering solutions.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(cvBackdrop);
+
+  function openCvModal() {
+    cvBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCvModal() {
+    cvBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  cvBackdrop.querySelector('#cvCloseBtn').addEventListener('click', closeCvModal);
+  cvBackdrop.querySelector('#cvPrintBtn').addEventListener('click', () => window.print());
+  cvBackdrop.addEventListener('click', e => {
+    if (e.target === cvBackdrop) closeCvModal();
+  });
+  document.querySelectorAll('[data-open-cv]').forEach(btn => {
+    btn.addEventListener('click', openCvModal);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && cvBackdrop.classList.contains('open')) closeCvModal();
+  });
+
+  /* Trilingual Switcher (EN | SW | FR) */
+  function applyLanguage(lang) {
+    const chosen = TRANSLATIONS[lang] ? lang : 'en';
+    const dict = TRANSLATIONS[chosen];
+    document.documentElement.setAttribute('lang', chosen);
+    try { localStorage.setItem('portfolio-lang', chosen); } catch {}
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const isAct = btn.dataset.lang === chosen;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', String(isAct));
+    });
+  }
+
+  let initialLang = 'en';
+  try { initialLang = localStorage.getItem('portfolio-lang') || 'en'; } catch {}
+  applyLanguage(initialLang);
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang);
+      const labels = { en: 'English selected', sw: 'Kiswahili kimechaguliwa', fr: 'Français sélectionné' };
+      showToast(labels[btn.dataset.lang] || 'Language updated');
+    });
+  });
+
+  /* Live Interactive Telecom Churn ML Simulator (about.html) */
+  const mlSpend = document.getElementById('mlSpend');
+  const mlTenure = document.getElementById('mlTenure');
+  const mlCalls = document.getElementById('mlCalls');
+  const mlDrops = document.getElementById('mlDrops');
+
+  if (mlSpend && mlTenure && mlCalls && mlDrops) {
+    const mlSpendVal = document.getElementById('mlSpendVal');
+    const mlTenureVal = document.getElementById('mlTenureVal');
+    const mlCallsVal = document.getElementById('mlCallsVal');
+    const mlDropsVal = document.getElementById('mlDropsVal');
+    const mlGaugeFill = document.getElementById('mlGaugeFill');
+    const mlGaugeText = document.getElementById('mlGaugeValue');
+    const mlRiskBadge = document.getElementById('mlRiskBadge');
+    const mlFactorsEl = document.getElementById('mlFactors');
+    const mlAdviceEl = document.getElementById('mlAdvice');
+
+    const CIRCUMFERENCE = 2 * Math.PI * 56;
+    if (mlGaugeFill) {
+      mlGaugeFill.style.strokeDasharray = String(CIRCUMFERENCE);
+    }
+
+    function updateChurnDemo() {
+      const spend = Number(mlSpend.value);
+      const tenure = Number(mlTenure.value);
+      const calls = Number(mlCalls.value);
+      const drops = Number(mlDrops.value);
+
+      if (mlSpendVal) mlSpendVal.textContent = spend.toLocaleString() + ' TZS';
+      if (mlTenureVal) mlTenureVal.textContent = tenure + ' mo';
+      if (mlCallsVal) mlCallsVal.textContent = calls + ' calls';
+      if (mlDropsVal) mlDropsVal.textContent = drops + '%';
+
+      // Logistic risk scoring grounded in telco churn drivers
+      const z = -1.35 + (calls * 0.42) + (drops * 0.11) - (tenure * 0.055) - ((spend - 15000) / 38000);
+      const prob = Math.min(96, Math.max(5, Math.round((1 / (1 + Math.exp(-z))) * 100)));
+
+      if (mlGaugeFill) {
+        const offset = CIRCUMFERENCE * (1 - prob / 100);
+        mlGaugeFill.style.strokeDashoffset = String(offset);
+        mlGaugeFill.style.stroke = prob >= 65 ? '#ef4444' : prob >= 35 ? '#f59e0b' : '#10b981';
+      }
+      if (mlGaugeText) mlGaugeText.textContent = prob + '%';
+
+      if (mlRiskBadge) {
+        if (prob >= 65) {
+          mlRiskBadge.textContent = 'High Churn Risk';
+          mlRiskBadge.style.background = 'rgba(239, 68, 68, 0.2)';
+          mlRiskBadge.style.color = '#fca5a5';
+        } else if (prob >= 35) {
+          mlRiskBadge.textContent = 'Moderate Churn Risk';
+          mlRiskBadge.style.background = 'rgba(245, 158, 11, 0.2)';
+          mlRiskBadge.style.color = '#fcd34d';
+        } else {
+          mlRiskBadge.textContent = 'Low Risk (Loyal)';
+          mlRiskBadge.style.background = 'rgba(16, 185, 129, 0.2)';
+          mlRiskBadge.style.color = '#6ee7b7';
+        }
+      }
+
+      const drivers = [];
+      if (calls >= 3) drivers.push(`frequent support calls (${calls}/mo)`);
+      if (drops >= 8) drivers.push(`elevated call-drop rate (${drops}%)`);
+      if (tenure <= 8) drivers.push(`early subscriber tenure (${tenure} mo)`);
+      if (spend < 15000) drivers.push(`low monthly ARPU (${spend.toLocaleString()} TZS)`);
+      if (!drivers.length) drivers.push('strong tenure, low complaints & stable network quality');
+
+      if (mlFactorsEl) {
+        mlFactorsEl.textContent = 'Top Model Signals: ' + drivers.join(', ') + '.';
+      }
+      if (mlAdviceEl) {
+        mlAdviceEl.textContent = prob >= 65
+          ? 'Recommended Action: Trigger proactive retention bundle (bonus data + priority care callback) within 24h.'
+          : prob >= 35
+            ? 'Recommended Action: Enroll subscriber in loyalty check-in & targeted tariff optimization.'
+            : 'Recommended Action: Maintain standard engagement; candidate for value-added upsell.';
+      }
+    }
+
+    [mlSpend, mlTenure, mlCalls, mlDrops].forEach(input => input.addEventListener('input', updateChurnDemo));
+
+    document.querySelectorAll('.ml-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ml-preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = btn.dataset.preset;
+        if (p === 'loyal') { mlSpend.value = 55000; mlTenure.value = 36; mlCalls.value = 0; mlDrops.value = 2; }
+        else if (p === 'at-risk') { mlSpend.value = 22000; mlTenure.value = 9; mlCalls.value = 3; mlDrops.value = 10; }
+        else if (p === 'critical') { mlSpend.value = 9000; mlTenure.value = 3; mlCalls.value = 6; mlDrops.value = 18; }
+        updateChurnDemo();
+      });
+    });
+
+    updateChurnDemo();
+  }
+
+  /* Live GitHub Activity & Repositories Feed (about.html) */
+  const ghReposGrid = document.getElementById('ghReposGrid');
+  const ghStatsBar = document.getElementById('ghStatsBar');
+  if (ghReposGrid && ghStatsBar) {
+    (async () => {
+      try {
+        const [uRes, rRes] = await Promise.all([
+          fetch('https://api.github.com/users/whildady'),
+          fetch('https://api.github.com/users/whildady/repos?sort=updated&per_page=6')
+        ]);
+        if (!uRes.ok || !rRes.ok) throw new Error('GitHub API limit');
+        const user = await uRes.json();
+        const repos = await rRes.json();
+
+        ghStatsBar.textContent = '';
+        [
+          `GitHub: @${user.login || 'whildady'}`,
+          `Public Repos: ${user.public_repos ?? repos.length}`,
+          `Followers: ${user.followers ?? 0}`
+        ].forEach(label => {
+          const pill = document.createElement('span');
+          pill.className = 'gh-stat-pill';
+          pill.textContent = label;
+          ghStatsBar.appendChild(pill);
+        });
+
+        ghReposGrid.textContent = '';
+        repos.slice(0, 6).forEach(repo => {
+          const card = document.createElement('a');
+          card.className = 'gh-repo-card';
+          card.href = repo.html_url || 'https://github.com/whildady';
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+
+          const top = document.createElement('div');
+          const title = document.createElement('h4');
+          title.textContent = repo.name;
+          const desc = document.createElement('p');
+          desc.textContent = repo.description || 'Data Science, Cloud, or Full-Stack engineering repository.';
+          top.append(title, desc);
+
+          const meta = document.createElement('div');
+          meta.className = 'gh-repo-meta';
+          const langSpan = document.createElement('span');
+          const dot = document.createElement('span');
+          dot.className = 'gh-lang-dot';
+          langSpan.append(dot, document.createTextNode(repo.language || 'Code'));
+          const starsSpan = document.createElement('span');
+          starsSpan.textContent = '★ ' + (repo.stargazers_count || 0);
+          meta.append(langSpan, starsSpan);
+
+          card.append(top, meta);
+          ghReposGrid.appendChild(card);
+        });
+      } catch {
+        ghStatsBar.textContent = '';
+        const fallbackPill = document.createElement('span');
+        fallbackPill.className = 'gh-stat-pill';
+        fallbackPill.textContent = 'GitHub Profile: github.com/whildady (Live Feed Ready)';
+        ghStatsBar.appendChild(fallbackPill);
+      }
+    })();
+  }
+
+  /* PWA Service Worker Registration */
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 
   /* Nav Entrance Animation */
   const navItems = document.querySelectorAll('.nav-links li');
