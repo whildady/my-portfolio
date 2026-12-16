@@ -887,12 +887,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* Ask Jimson AI Assistant Drawer (dynamically injected once) */
+  /* Ask Jimson AI Assistant Floating Avatar & Drawer (dynamically injected once) */
+  const aiLauncherWrap = document.createElement('div');
+  aiLauncherWrap.className = 'ai-launcher-wrap';
+
+  const aiGreeting = document.createElement('div');
+  aiGreeting.className = 'ai-greeting-bubble';
+  aiGreeting.textContent = 'Hi! Ask me anything';
+
   const aiLauncher = document.createElement('button');
   aiLauncher.type = 'button';
   aiLauncher.className = 'ai-launcher';
   aiLauncher.setAttribute('aria-label', 'Ask Jimson AI Assistant');
-  aiLauncher.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/><path d="M5 18l.8 1.8L7.5 20l-1.7.6L5 22l-.8-1.4L2.5 20l1.7-.2L5 18z"/></svg><span>Ask AI</span>';
+  aiLauncher.innerHTML = `
+    <span class="ai-avatar-ring">
+      <span class="ai-avatar-inner">
+        <img src="assets/images/profile2.jpg" alt="Jimson John AI" class="ai-avatar-img" width="44" height="44">
+      </span>
+      <span class="ai-sparkle-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/></svg>
+      </span>
+      <span class="ai-online-dot" aria-hidden="true"></span>
+    </span>
+    <span class="ai-launcher-text">
+      <span class="ai-launcher-title">Ask Jimson AI</span>
+      <span class="ai-launcher-sub">Online &bull; Tap to chat</span>
+    </span>
+  `;
+
+  aiLauncherWrap.append(aiGreeting, aiLauncher);
 
   const aiDrawer = document.createElement('div');
   aiDrawer.className = 'ai-drawer';
@@ -900,7 +923,13 @@ document.addEventListener('DOMContentLoaded', () => {
   aiDrawer.setAttribute('aria-label', 'Ask Jimson AI');
   aiDrawer.innerHTML = `
     <div class="ai-drawer-header">
-      <strong>Ask Jimson AI</strong>
+      <div class="ai-drawer-identity">
+        <img src="assets/images/profile2.jpg" alt="Jimson John" class="ai-drawer-avatar" width="32" height="32">
+        <div>
+          <strong>Ask Jimson AI</strong>
+          <span class="ai-drawer-sub">AI Portfolio Twin &bull; Online</span>
+        </div>
+      </div>
       <button type="button" class="case-modal-close" style="width:28px;height:28px;font-size:1rem;" aria-label="Close assistant">&times;</button>
     </div>
     <div class="ai-messages" id="aiMessages">
@@ -919,7 +948,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </form>
   `;
 
-  document.body.append(aiDrawer, aiLauncher);
+  document.body.append(aiDrawer, aiLauncherWrap);
 
   const aiMessages = aiDrawer.querySelector('#aiMessages');
   const aiForm = aiDrawer.querySelector('#aiForm');
@@ -985,11 +1014,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 300);
   }
 
-  aiLauncher.addEventListener('click', () => {
-    const open = aiDrawer.classList.toggle('open');
-    if (open && aiInput) aiInput.focus();
+  function setAiOpen(isOpen) {
+    aiDrawer.classList.toggle('open', isOpen);
+    aiLauncherWrap.classList.toggle('drawer-open', isOpen);
+    if (isOpen && aiInput) aiInput.focus();
+  }
+
+  aiLauncher.addEventListener('click', e => {
+    const rect = aiLauncher.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ai-ripple';
+    ripple.style.left = (e.clientX ? e.clientX - rect.left : rect.width / 2) + 'px';
+    ripple.style.top = (e.clientY ? e.clientY - rect.top : rect.height / 2) + 'px';
+    aiLauncher.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+
+    aiLauncher.classList.remove('ai-pop');
+    void aiLauncher.offsetWidth;
+    aiLauncher.classList.add('ai-pop');
+
+    setAiOpen(!aiDrawer.classList.contains('open'));
   });
-  if (aiClose) aiClose.addEventListener('click', () => aiDrawer.classList.remove('open'));
+  if (aiClose) aiClose.addEventListener('click', () => setAiOpen(false));
   aiDrawer.querySelectorAll('.ai-chip').forEach(ch => {
     ch.addEventListener('click', () => sendAiQuery(ch.dataset.ask || ch.textContent));
   });
@@ -1008,7 +1054,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Copy Email (jimsonjohn014@gmail.com)', tag: 'Action', action: () => copyTextWithToast('jimsonjohn014@gmail.com', 'Email copied') },
     { label: 'Chat on WhatsApp (+255 738 050 514)', tag: 'External', action: () => window.open('https://wa.me/255738050514', '_blank', 'noopener,noreferrer') },
     { label: 'Open GitHub (github.com/whildady)', tag: 'External', action: () => window.open('https://github.com/whildady', '_blank', 'noopener,noreferrer') },
-    { label: 'Open Ask Jimson AI Assistant', tag: 'AI', action: () => { aiDrawer.classList.add('open'); if (aiInput) aiInput.focus(); } },
+    { label: 'Open Ask Jimson AI Assistant', tag: 'AI', action: () => setAiOpen(true) },
     { label: 'Case Study: EGM MUSIC ACADEMY', tag: 'Project', action: () => openCaseOrGo('egm-music') },
     { label: 'Case Study: Smart Landlord AI', tag: 'Project', action: () => openCaseOrGo('smart-landlord') },
     { label: 'Case Study: Tanzania Telecom Churn ML', tag: 'Project', action: () => openCaseOrGo('telecom-churn') },
@@ -1138,7 +1184,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else openCmd();
     } else if (e.key === 'Escape') {
       if (cmdBackdrop.classList.contains('open')) closeCmd();
-      if (aiDrawer.classList.contains('open')) aiDrawer.classList.remove('open');
+      if (aiDrawer.classList.contains('open')) setAiOpen(false);
     }
   });
 
