@@ -54,6 +54,8 @@ PORTFOLIO_SYSTEM_PROMPT = (
     "Projects: 1) EGM MUSIC ACADEMY (live Firestore EdTech app), 2) Smart Landlord AI (live Gemini API + Firebase PropTech), "
     "3) Tanzania Telecom Customer Churn Prediction (Python, Scikit-learn, MySQL), 4) Fraud Detection System, "
     "5) Customer Segmentation Engine (SQL, K-Means), 6) Cloud Web Application (Flask/AWS/Render), 7) Hackathon Solutions. "
+    "Portfolio Features: TZS/USD Project Cost & Timeline Estimator (contact.html#estimator), Tanzania FinTech ML Lab — Mobile Money Fraud & SME/VICOBA Credit Scoring (about.html#fintech-demo), "
+    "Tanzania Regional BI Dashboard (about.html#tz-bi-dashboard), Digital Business Card QR & .vcf, Discovery Call Scheduler EAT (contact.html#book-call), and Tech Insights (index.html#insights). "
     "Contact: Email jimsonjohn014@gmail.com, WhatsApp +255 738 050 514, GitHub github.com/whildady. "
     "Rules: Answer concisely (2-4 sentences) in the user's language (English, Swahili, or French). "
     "STRICT GUARDRAIL: Only answer questions related to Jimson John, his portfolio, skills, projects, experience, CV, or hiring/collaborating with him. "
@@ -74,12 +76,13 @@ def chat_assistant():
     if not api_key:
         return jsonify({"status": "fallback", "reason": "no_api_key"}), 200
 
+    model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
     endpoint = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.5-flash:generateContent?key={api_key}"
+        f"{model_name}:generateContent"
     )
     payload = json.dumps({
-        "system_instruction": {"parts": [{"text": PORTFOLIO_SYSTEM_PROMPT}]},
+        "systemInstruction": {"parts": [{"text": PORTFOLIO_SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": f"[Preferred UI language: {lang}]\n{user_message[:600]}"}]}],
         "generationConfig": {"temperature": 0.4, "maxOutputTokens": 260}
     }).encode("utf-8")
@@ -87,7 +90,10 @@ def chat_assistant():
     req = urllib.request.Request(
         endpoint,
         data=payload,
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key
+        },
         method="POST"
     )
     try:

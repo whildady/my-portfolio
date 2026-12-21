@@ -35,6 +35,23 @@ function fallbackCopy(text, cb) {
   if (cb) cb();
 }
 
+window.getPortfolioApiBase = function () {
+  const h = window.location.hostname;
+  if (
+    h === '138.68.145.80' ||
+    (h &&
+      h !== 'localhost' &&
+      h !== '127.0.0.1' &&
+      !h.endsWith('.github.io') &&
+      !h.endsWith('.vercel.app') &&
+      !h.endsWith('.netlify.app') &&
+      !h.endsWith('.onrender.com'))
+  ) {
+    return window.location.origin;
+  }
+  return 'https://jimson-portfolio-api.onrender.com';
+};
+
 // Always keep the single signature dark theme
 try {
   localStorage.removeItem('portfolio-theme');
@@ -700,7 +717,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     renderHomeApiText();
     try {
-      const res = await fetch('https://jimson-portfolio-api.onrender.com/api/status');
+      const res = await fetch(window.getPortfolioApiBase() + '/api/status');
       const data = await res.json();
       homeApiMs = Math.round(performance.now() - t0);
       homeApiStatusText = data.status || 'Online';
@@ -1447,7 +1464,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusMsg = document.createElement('div');
     statusMsg.className = 'ai-msg bot';
     try {
-      const res = await fetch('https://jimson-portfolio-api.onrender.com/api/status');
+      const res = await fetch(window.getPortfolioApiBase() + '/api/status');
       const data = await res.json();
       const ms = Math.round(performance.now() - t0);
       statusMsg.textContent = t('ai_ping_live')
@@ -1574,7 +1591,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 3500);
-      const resp = await fetch('https://jimson-portfolio-api.onrender.com/api/chat', {
+      const resp = await fetch(window.getPortfolioApiBase() + '/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: clean, lang: getLang() }),

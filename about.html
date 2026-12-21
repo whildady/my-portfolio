@@ -817,10 +817,10 @@
 
   <script src="js/i18n.js?v=2026v9"></script>
   <script src="js/tz-features-i18n.js?v=2026v9"></script>
-  <script src="js/main.js?v=2026v9"></script>
+  <script src="js/main.js?v=2026v10"></script>
   <script src="js/tz-features.js?v=2026v9"></script>
   <script>
-    const apiEndpoint = "https://jimson-portfolio-api.onrender.com/api/status";
+    const apiEndpoint = (typeof window.getPortfolioApiBase === "function" ? window.getPortfolioApiBase() : "https://jimson-portfolio-api.onrender.com") + "/api/status";
     const pingBtn = document.getElementById("ping-api-btn");
     const latencyEl = document.getElementById("api-latency");
     let apiConsoleState = "checking";
