@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jimson-portfolio-2026v10';
+const CACHE_NAME = 'jimson-portfolio-2026v11';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,7 @@ const SHELL_ASSETS = [
   './js/i18n.js?v=2026v9',
   './js/tz-features-i18n.js?v=2026v9',
   './js/main.js?v=2026v10',
-  './js/tz-features.js?v=2026v9',
+  './js/tz-features.js?v=2026v11',
   './assets/images/favicon.svg',
   './assets/images/profile1.jpg'
 ];

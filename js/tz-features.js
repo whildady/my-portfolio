@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.location.protocol === 'https:') {
       return window.location.origin + '/';
     }
-    return 'https://github.com/whildady';
+    return 'https://jimson.top/';
   }
 
   function renderVCardModal() {
@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'TEL;TYPE=CELL,VOICE:+255738050514',
         'EMAIL;TYPE=INTERNET:jimsonjohn014@gmail.com',
         'ADR;TYPE=WORK:;;Dar es Salaam;;;Tanzania',
-        'URL:https://github.com/whildady',
+        'URL:https://jimson.top',
         'NOTE:Bilingual Data Science, Machine Learning, Gemini AI & Cloud Systems (Dar es Salaam, EAT).',
         'END:VCARD'
       ].join('\r\n');

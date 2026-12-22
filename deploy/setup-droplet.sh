@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SERVER_NAME="${1:-138.68.145.80}"
+SERVER_NAME="${1:-jimson.top www.jimson.top 138.68.145.80}"
 APP_DIR="/var/www/portfolio"
 REPO_URL="https://github.com/whildady/my-portfolio.git"
 
